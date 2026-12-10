@@ -10,10 +10,16 @@ class LocalEngine:
         self.threads=threads
         self.kind=model['runtime']
         base=Path(model['path'])
-        if self.kind.startswith('sherpa'):
+        if self.kind=='chatterbox-onnx':
+            from .chatterbox_onnx import ChatterboxONNX
+            self.model=ChatterboxONNX(model,threads)
+        elif self.kind=='openvoice':
+            from .openvoice import OpenVoiceConverter
+            self.model=OpenVoiceConverter(model,threads)
+        elif self.kind.startswith('sherpa'):
             import sherpa_onnx as s
             if self.kind=='sherpa-vits':
-                voice=s.OfflineTtsVitsModelConfig(model=str(base/model['model']),tokens=str(base/'tokens.txt'),data_dir=str(base/'espeak-ng-data'))
+                voice=s.OfflineTtsVitsModelConfig(model=str(base/model['model']),tokens=str(base/'tokens.txt'),data_dir=model.get('espeak_data',str(base/'espeak-ng-data')))
                 config=s.OfflineTtsModelConfig(vits=voice,num_threads=threads,provider='cpu')
             else:
                 voice=s.OfflineTtsKokoroModelConfig(model=str(base/model['model']),voices=str(base/'voices.bin'),tokens=str(base/'tokens.txt'),data_dir=str(base/'espeak-ng-data'),lang='pt-br')
@@ -37,9 +43,11 @@ class LocalEngine:
             self.model=None
         else: raise ValueError('Unsupported runtime')
 
-    def synthesize(self,text,voice,speed,path):
+    def synthesize(self,text,voice,speed,path,reference=None):
         if voice not in self.spec['voices']: raise ValueError('Voice does not belong to selected model')
-        if self.kind.startswith('sherpa'):
+        if self.kind=='chatterbox-onnx':
+            x,sr=self.model.synthesize(text,reference)
+        elif self.kind.startswith('sherpa'):
             a=self.model.generate(text,sid=self.spec['voices'][voice],speed=speed)
             x,sr=a.samples,a.sample_rate
         elif self.kind=='piper':

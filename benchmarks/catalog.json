@@ -299,5 +299,287 @@
     "source": "https://github.com/espeak-ng/espeak-ng",
     "files": [],
     "estimated_mb": 0
+  },
+  {
+    "id": "openvoice-v2",
+    "runtime": "openvoice",
+    "path": "\$PROJECT_ROOT/models/OpenVoiceV2",
+    "model": "converter/checkpoint.pth",
+    "voices": {},
+    "languages": [
+      "language-independent conversion"
+    ],
+    "format": "PyTorch FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "conversion",
+      "conditioning-cache"
+    ],
+    "license": "MIT code and weights; authorized target reference required",
+    "source": "https://huggingface.co/myshell-ai/OpenVoiceV2",
+    "estimated_mb": 150,
+    "files": [
+      {
+        "name": "converter/config.json",
+        "url": "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/config.json"
+      },
+      {
+        "name": "converter/checkpoint.pth",
+        "url": "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/checkpoint.pth"
+      }
+    ]
+  },
+  {
+    "id": "piper-cadu-int8",
+    "runtime": "piper",
+    "path": "\$JARVIS_MODEL_ROOT/tts/vits-piper-pt_BR-cadu-medium-int8",
+    "model": "pt_BR-cadu-medium.onnx",
+    "voices": {
+      "cadu": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual model card; redistribution gate",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-cadu-medium-int8.tar.bz2",
+    "archive": true,
+    "sha256": "78f1caf0a74cc6cb8dedaff87affd232ee653d5b0394d4cf4d2e97ecbfa5ff3d",
+    "files": [],
+    "estimated_mb": 100
+  },
+  {
+    "id": "piper-miro-int8",
+    "runtime": "piper",
+    "path": "\$JARVIS_MODEL_ROOT/tts/vits-piper-pt_BR-miro-high-int8",
+    "model": "pt_BR-miro-high.onnx",
+    "voices": {
+      "miro": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "CC BY-NC-ND / conversion BY-NC-SA conflict",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-miro-high-int8.tar.bz2",
+    "archive": true,
+    "sha256": "d6bea7c3e4176feb2fd470958fa9c72cbc4b9ed5ff29d1f7b1c935733ce2c08b",
+    "files": [],
+    "estimated_mb": 100
+  },
+  {
+    "id": "piper-jeff-int8",
+    "runtime": "piper",
+    "path": "\$PROJECT_ROOT/models/vits-piper-pt_BR-jeff-medium-int8",
+    "model": "pt_BR-jeff-medium.onnx",
+    "voices": {
+      "jeff": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual model card; redistribution gate",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-jeff-medium-int8.tar.bz2",
+    "archive": true,
+    "sha256": "21a8883f9662c784dd5653fd9d5cb9aaae2551c70e16854e81ff4a9c96470e6a",
+    "files": [],
+    "estimated_mb": 100
+  },
+  {
+    "id": "sherpa-cadu-fp32",
+    "runtime": "sherpa-vits",
+    "path": "\$PROJECT_ROOT/models/piper-cadu",
+    "model": "sherpa-fp32.onnx",
+    "voices": {
+      "cadu": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32; metadata added, graph unchanged",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium",
+    "files": [
+      {
+        "name": "pt_BR-cadu-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx"
+      },
+      {
+        "name": "pt_BR-cadu-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx.json"
+      },
+      {
+        "name": "MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/MODEL_CARD"
+      }
+    ],
+    "estimated_mb": 100,
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+  },
+  {
+    "id": "sherpa-faber-fp32",
+    "runtime": "sherpa-vits",
+    "path": "\$PROJECT_ROOT/models/piper-faber",
+    "model": "sherpa-fp32.onnx",
+    "voices": {
+      "faber": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32; metadata added, graph unchanged",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium",
+    "files": [
+      {
+        "name": "pt_BR-faber-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx"
+      },
+      {
+        "name": "pt_BR-faber-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json"
+      },
+      {
+        "name": "MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/MODEL_CARD"
+      }
+    ],
+    "estimated_mb": 100,
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+  },
+  {
+    "id": "sherpa-jeff-fp32",
+    "runtime": "sherpa-vits",
+    "path": "\$PROJECT_ROOT/models/piper-jeff",
+    "model": "sherpa-fp32.onnx",
+    "voices": {
+      "jeff": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32; metadata added, graph unchanged",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium",
+    "files": [
+      {
+        "name": "pt_BR-jeff-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx"
+      },
+      {
+        "name": "pt_BR-jeff-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx.json"
+      },
+      {
+        "name": "MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/MODEL_CARD"
+      }
+    ],
+    "estimated_mb": 100,
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+  },
+  {
+    "id": "chatterbox-onnx-q4",
+    "runtime": "chatterbox-onnx",
+    "path": "\$PROJECT_ROOT/models/chatterbox-onnx-q4",
+    "model": "onnx/language_model_q4.onnx_data",
+    "voices": {
+      "authorized-reference": 0
+    },
+    "languages": [
+      "pt"
+    ],
+    "format": "ONNX mixed FP32/Q4",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts",
+      "clone"
+    ],
+    "license": "MIT; target reference authorization required",
+    "source": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/",
+    "estimated_mb": 1600,
+    "files": [
+      {
+        "name": "onnx/conditional_decoder.onnx",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/conditional_decoder.onnx"
+      },
+      {
+        "name": "onnx/conditional_decoder.onnx_data",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/conditional_decoder.onnx_data"
+      },
+      {
+        "name": "onnx/embed_tokens.onnx",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/embed_tokens.onnx"
+      },
+      {
+        "name": "onnx/embed_tokens.onnx_data",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/embed_tokens.onnx_data"
+      },
+      {
+        "name": "onnx/language_model_q4.onnx",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/language_model_q4.onnx"
+      },
+      {
+        "name": "onnx/language_model_q4.onnx_data",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/language_model_q4.onnx_data"
+      },
+      {
+        "name": "onnx/speech_encoder.onnx",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/speech_encoder.onnx"
+      },
+      {
+        "name": "onnx/speech_encoder.onnx_data",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/speech_encoder.onnx_data"
+      },
+      {
+        "name": "tokenizer.json",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/tokenizer.json"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/tokenizer_config.json"
+      }
+    ]
   }
 ]

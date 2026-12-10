@@ -13,6 +13,8 @@ def import_reference(source, rights, consent=False, transcript=''):
     if not consent or len(rights.strip())<8:raise ValueError('Document authorization or license and explicitly confirm consent')
     source=Path(source).resolve()
     if source.stat().st_size>40*2**20:raise ValueError('Maximum reference file size: 40 MB')
+    info=sf.info(source)
+    if not 1<=info.duration<=120 or info.channels>8:raise ValueError('Use 1–120 seconds, at most 8 channels')
     x,sr=sf.read(source,dtype='float32',always_2d=True)
     if not 1<=len(x)/sr<=120 or not np.isfinite(x).all():raise ValueError('Use 1–120 seconds of finite audio')
     x=x.mean(axis=1)

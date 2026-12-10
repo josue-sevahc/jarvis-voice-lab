@@ -20,7 +20,7 @@ class Jobs:
     def submit(self,kind,fn):
         with self.lock:
             if sum(j['status'] in ['queued','running'] for j in self.jobs.values())>=8:raise ValueError('Queue full (8 jobs)')
-            jid=uuid.uuid4().hex;event=threading.Event();self.events[jid]=event
+            jid=uuid.uuid4().hex;event=threading.Event();event.job_id=jid;self.events[jid]=event
             job={'id':jid,'kind':kind,'status':'queued','created':time.time(),'progress':0}
             self.jobs[jid]=job;self.persist(job)
         def progress(done,total):

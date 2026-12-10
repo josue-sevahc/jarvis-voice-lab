@@ -26,13 +26,20 @@ def main():
                     t=time.perf_counter(); first=None; arrays=[]; chunks=[]
                     for i,part in enumerate(parts):
                         path=out.with_name(out.stem+f'.chunk{i}.wav')
-                        engine.synthesize(part,msg['voice'],msg['speed'],path)
+                        engine.synthesize(part,msg['voice'],msg['speed'],path,msg.get('reference'))
                         if first is None: first=time.perf_counter()-t
                         x,sr=sf.read(path,dtype='float32');arrays.append(x)
                         chunks.append(str(path))
+                        if msg.get('emit_chunks'):
+                            sys.__stdout__.write(json.dumps({'event':'chunk','path':str(path),'index':i,'elapsed_seconds':time.perf_counter()-t})+'\n');sys.__stdout__.flush()
                         if msg.get('pause_ms',120) and i<len(parts)-1: arrays.append(np.zeros(round(sr*msg.get('pause_ms',120)/1000),np.float32))
                     sf.write(out,np.concatenate(arrays),sr,subtype='PCM_16')
-                    result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,'chunks':chunks}
+                    result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,'chunks':chunks,
+                            'conditioning':getattr(engine.model,'last',{})}
+                elif msg['op']=='convert':
+                    from .processing.dsp import analyze
+                    source=inside(msg['source'],'outputs');reference=inside(msg['reference'],'references');target=inside(msg['path'],'outputs')
+                    result={**engine.model.convert(source,reference,target,msg['tau']),**analyze(target)}
                 elif msg['op']=='health': result={'loaded':engine is not None}
                 else: raise ValueError('Unknown operation')
             print(json.dumps({'ok':True,'result':result}),flush=True)

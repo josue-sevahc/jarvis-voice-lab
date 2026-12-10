@@ -43,5 +43,11 @@ for kind, file in [("fp32","kokoro-v1.0.onnx"),("int8","kokoro-v1.0.int8.onnx")]
         files=[dict(name=file,url=f"{base}/{file}"),dict(name="voices-v1.0.bin",url=f"{base}/voices-v1.0.bin")], estimated_mb=400 if kind=="fp32" else 150))
 entries.append(dict(id="espeak",runtime="espeak",path="/usr/bin/espeak-ng",model="",voices={"pt-br":0},languages=["pt-BR"],
                     format="formant",devices=["cpu"],capabilities=["tts"],license="GPL-3.0",source="https://github.com/espeak-ng/espeak-ng",files=[],estimated_mb=0))
-(ROOT/"benchmarks/catalog.json").write_text(json.dumps(entries,indent=2,ensure_ascii=False))
+entries.append(dict(id='openvoice-v2',runtime='openvoice',path=str(ROOT/'models/OpenVoiceV2'),model='converter/checkpoint.pth',voices={},languages=['language-independent conversion'],
+    format='PyTorch FP32',devices=['cpu'],capabilities=['conversion','conditioning-cache'],license='MIT code and weights; authorized target reference required',
+    source='https://huggingface.co/myshell-ai/OpenVoiceV2',estimated_mb=150,
+    files=[dict(name=f,url='https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/'+f) for f in ['converter/config.json','converter/checkpoint.pth']]))
+prior=json.loads((ROOT/'benchmarks/catalog.json').read_text()) if (ROOT/'benchmarks/catalog.json').exists() else []
+entries += [m for m in prior if m['id'] not in {x['id'] for x in entries}]
+(ROOT/'benchmarks/catalog.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False))
 print(f"Catalog: {len(entries)} configurations")

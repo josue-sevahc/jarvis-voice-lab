@@ -41,6 +41,7 @@ class Synthesis(BaseModel):
     custom:dict|None=None
     segment:bool=True
     pause_ms:int=Field(default=120,ge=0,le=2000)
+    reference:str|None=None
 
 class Benchmark(BaseModel):
     model_id:str='sherpa-cadu'
@@ -83,7 +84,7 @@ def model_unload(model_id:str):
 @app.post('/synthesize',status_code=202)
 def synthesize(body:Synthesis):
     get(body.model_id)
-    return jobs.submit('synthesize',lambda p,c:runtime.synthesize(**body.model_dump()))
+    return jobs.submit('synthesize',lambda p,c:runtime.synthesize(**body.model_dump(),request_id=c.job_id,cancel_event=c))
 
 @app.post('/batch',status_code=202)
 def batch(body:list[Synthesis]):
@@ -104,10 +105,28 @@ def benchmark(body:Benchmark):
 @app.get('/jobs')
 def list_jobs():return sorted(jobs.jobs.values(),key=lambda j:j['created'],reverse=True)[:100]
 
+class Conversion(BaseModel):
+    source:str
+    reference:str
+    threads:int=Field(default=2,ge=1,le=6)
+    tau:float=Field(default=.3,ge=.1,le=.5)
+
+@app.post('/convert',status_code=202)
+def convert(body:Conversion):
+    from .references import authorized
+    inside(body.source,'outputs');authorized(body.reference)
+    return jobs.submit('convert',lambda p,c:runtime.convert(**body.model_dump()))
+
 @app.get('/jobs/{jid}')
 def job(jid:str):
     if jid not in jobs.jobs:raise HTTPException(404,'Unknown job')
     return jobs.jobs[jid]
+
+@app.get('/jobs/{jid}/chunks')
+def job_chunks(jid:str):
+    if not jid.isalnum() or jid not in jobs.jobs:raise HTTPException(404,'Unknown job')
+    return {'chunks':read_json(ROOT/'reports/progress'/f'{jid}.json',[]),'dsp_applied':False,
+            'note':'Native sentence chunks are available before final WAV; DSP is applied to final output only'}
 
 @app.post('/jobs/{jid}/cancel')
 def cancel(jid:str):return jobs.cancel(jid)
@@ -170,4 +189,4 @@ def ratings():return read_json(ROOT/'reports/ratings.json',{})
 def capabilities():return {'tts':True,'dsp':True,'batch':True,'benchmark':True,'reference_import':True,'dataset_preparation':True,
     'voice_design':{'supported':False,'reason':'No validated local voice-design engine yet'},
     'training':{'supported':False,'reason':'See training report; dataset preparation is available'},
-    'voice_conversion':{'supported':False,'reason':'OpenVoice experiment pending'}}
+    'voice_conversion':{'supported':(ROOT/'models/OpenVoiceV2/converter/checkpoint.pth').exists() and (ROOT/'reports/openvoice.json').exists(),'reason':'OpenVoice V2 requires installed checkpoint, dependencies, authorized reference and validated smoke'}}

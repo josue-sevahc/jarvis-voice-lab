@@ -10,7 +10,7 @@ from .paths import ROOT, read_json, atomic_json
 def summarize(rows):
     good=[r for r in rows if 'error' not in r and not r.get('cold')]
     result={'n':len(good),'failures':sum('error' in r for r in rows),'human_validated':False}
-    for key in ['rtf','synthesis_seconds','first_audio_seconds','worker_peak_rss_mb','dsp_seconds','total_seconds']:
+    for key in ['rtf','synthesis_seconds','first_audio_seconds','worker_peak_rss_mb','runtime_tree_peak_rss_mb','worker_cpu_seconds','dsp_seconds','total_seconds']:
         values=[r[key] for r in good if key in r]
         if values:result[key]={'median':statistics.median(values),'p95':float(np.percentile(values,95)),'min':min(values),'max':max(values),'stdev':statistics.stdev(values) if len(values)>1 else 0,'n':len(values)}
     # Eligibility is deliberately provisional; continuous playback + human gate remains.
