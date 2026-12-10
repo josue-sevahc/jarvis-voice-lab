@@ -1,0 +1,303 @@
+[
+  {
+    "id": "sherpa-cadu",
+    "runtime": "sherpa-vits",
+    "path": "\$JARVIS_MODEL_ROOT/tts/vits-piper-pt_BR-cadu-medium-int8",
+    "model": "pt_BR-cadu-medium.onnx",
+    "voices": {
+      "cadu": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual model card; redistribution gate",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-cadu-medium-int8.tar.bz2",
+    "archive": true,
+    "sha256": "78f1caf0a74cc6cb8dedaff87affd232ee653d5b0394d4cf4d2e97ecbfa5ff3d",
+    "files": [],
+    "estimated_mb": 100
+  },
+  {
+    "id": "sherpa-miro",
+    "runtime": "sherpa-vits",
+    "path": "\$JARVIS_MODEL_ROOT/tts/vits-piper-pt_BR-miro-high-int8",
+    "model": "pt_BR-miro-high.onnx",
+    "voices": {
+      "miro": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "CC BY-NC-ND / conversion BY-NC-SA conflict",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-miro-high-int8.tar.bz2",
+    "archive": true,
+    "sha256": "d6bea7c3e4176feb2fd470958fa9c72cbc4b9ed5ff29d1f7b1c935733ce2c08b",
+    "files": [],
+    "estimated_mb": 100
+  },
+  {
+    "id": "sherpa-jeff",
+    "runtime": "sherpa-vits",
+    "path": "\$PROJECT_ROOT/models/vits-piper-pt_BR-jeff-medium-int8",
+    "model": "pt_BR-jeff-medium.onnx",
+    "voices": {
+      "jeff": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual model card; redistribution gate",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-jeff-medium-int8.tar.bz2",
+    "archive": true,
+    "sha256": "21a8883f9662c784dd5653fd9d5cb9aaae2551c70e16854e81ff4a9c96470e6a",
+    "files": [],
+    "estimated_mb": 100
+  },
+  {
+    "id": "piper-cadu",
+    "runtime": "piper",
+    "path": "\$PROJECT_ROOT/models/piper-cadu",
+    "model": "pt_BR-cadu-medium.onnx",
+    "voices": {
+      "cadu": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium",
+    "files": [
+      {
+        "name": "pt_BR-cadu-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx"
+      },
+      {
+        "name": "pt_BR-cadu-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx.json"
+      },
+      {
+        "name": "MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/MODEL_CARD"
+      }
+    ],
+    "estimated_mb": 100
+  },
+  {
+    "id": "piper-faber",
+    "runtime": "piper",
+    "path": "\$PROJECT_ROOT/models/piper-faber",
+    "model": "pt_BR-faber-medium.onnx",
+    "voices": {
+      "faber": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium",
+    "files": [
+      {
+        "name": "pt_BR-faber-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx"
+      },
+      {
+        "name": "pt_BR-faber-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json"
+      },
+      {
+        "name": "MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/MODEL_CARD"
+      }
+    ],
+    "estimated_mb": 100
+  },
+  {
+    "id": "piper-jeff",
+    "runtime": "piper",
+    "path": "\$PROJECT_ROOT/models/piper-jeff",
+    "model": "pt_BR-jeff-medium.onnx",
+    "voices": {
+      "jeff": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "See individual MODEL_CARD",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium",
+    "files": [
+      {
+        "name": "pt_BR-jeff-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx"
+      },
+      {
+        "name": "pt_BR-jeff-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx.json"
+      },
+      {
+        "name": "MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/MODEL_CARD"
+      }
+    ],
+    "estimated_mb": 100
+  },
+  {
+    "id": "sherpa-kokoro",
+    "runtime": "sherpa-kokoro",
+    "path": "\$PROJECT_ROOT/models/kokoro-int8-multi-lang-v1_0",
+    "model": "model.int8.onnx",
+    "voices": {
+      "pm_alex": 43,
+      "pm_santa": 44,
+      "pf_dora": 42
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Apache-2.0 weights; voice/data attribution review",
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+    "archive": true,
+    "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+    "files": [],
+    "estimated_mb": 350
+  },
+  {
+    "id": "kokoro-onnx-fp32",
+    "runtime": "kokoro-onnx",
+    "path": "\$PROJECT_ROOT/models/kokoro-onnx-fp32",
+    "model": "kokoro-v1.0.onnx",
+    "voices": {
+      "pm_alex": 0,
+      "pm_santa": 0,
+      "pf_dora": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Apache-2.0 weights; MIT wrapper",
+    "source": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1",
+    "files": [
+      {
+        "name": "kokoro-v1.0.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx"
+      },
+      {
+        "name": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
+      }
+    ],
+    "estimated_mb": 400
+  },
+  {
+    "id": "kokoro-onnx-int8",
+    "runtime": "kokoro-onnx",
+    "path": "\$PROJECT_ROOT/models/kokoro-onnx-int8",
+    "model": "kokoro-v1.0.int8.onnx",
+    "voices": {
+      "pm_alex": 0,
+      "pm_santa": 0,
+      "pf_dora": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Apache-2.0 weights; MIT wrapper",
+    "source": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1",
+    "files": [
+      {
+        "name": "kokoro-v1.0.int8.onnx",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx"
+      },
+      {
+        "name": "voices-v1.0.bin",
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
+      }
+    ],
+    "estimated_mb": 150
+  },
+  {
+    "id": "espeak",
+    "runtime": "espeak",
+    "path": "/usr/bin/espeak-ng",
+    "model": "",
+    "voices": {
+      "pt-br": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "formant",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "GPL-3.0",
+    "source": "https://github.com/espeak-ng/espeak-ng",
+    "files": [],
+    "estimated_mb": 0
+  }
+]

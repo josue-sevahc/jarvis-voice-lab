@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-voice-lab"
+version = "0.1.0"
+description = "Local CPU voice engineering and reproducible experiments"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "soundfile", "psutil", "requests", "piper-tts", "kokoro-onnx", "sherpa-onnx==1.13.8", "fastapi", "uvicorn", "python-multipart"]
+
+[project.scripts]
+voice-lab = "voice_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

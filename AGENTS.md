@@ -1,0 +1,3 @@
+# JVL-01
+
+Use `rtk` for shell commands. Work only inside this laboratory. JARVIS and its installed models are read-only; no remote writes, paid services, sudo, or global installs. Bind servers to 127.0.0.1 only. See reports/CHECKPOINT.md before resuming. Download artifacts only from recorded upstream sources; no untrusted pickle execution. Use CPU baseline, dynamic RAM/disk guards, one loaded neural engine, process timeouts. Distinguish measurements, mocks and human judgments. No audio/model/private-reference files in Git. Convert non-plain documents through MarkItDown before reading. Persist reproducible scripts and findings.
