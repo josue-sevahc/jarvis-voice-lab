@@ -1,5 +1,6 @@
 """Concrete engines. Imported only inside an isolated worker."""
 from pathlib import Path
+import json
 import subprocess
 import numpy as np
 import soundfile as sf
@@ -25,14 +26,16 @@ class LocalEngine:
         elif self.kind.startswith('sherpa'):
             import sherpa_onnx as s
             if self.kind=='sherpa-vits':
-                voice=s.OfflineTtsVitsModelConfig(model=str(base/model['model']),tokens=str(base/'tokens.txt'),data_dir=model.get('espeak_data',str(base/'espeak-ng-data')))
+                config_path=base/model.get('config',model['model']+'.json')
+                inference=json.loads(config_path.read_text()).get('inference',{}) if config_path.exists() else {}
+                voice=s.OfflineTtsVitsModelConfig(model=str(base/model['model']),tokens=str(base/'tokens.txt'),data_dir=model.get('espeak_data',str(base/'espeak-ng-data')),
+                    noise_scale=inference.get('noise_scale',.667),noise_scale_w=inference.get('noise_w',.8),length_scale=inference.get('length_scale',1.0))
                 config=s.OfflineTtsModelConfig(vits=voice,num_threads=threads,provider='cpu')
             else:
                 voice=s.OfflineTtsKokoroModelConfig(model=str(base/model['model']),voices=str(base/'voices.bin'),tokens=str(base/'tokens.txt'),data_dir=str(base/'espeak-ng-data'),lang='pt-br')
                 config=s.OfflineTtsModelConfig(kokoro=voice,num_threads=threads,provider='cpu')
             self.model=s.OfflineTts(s.OfflineTtsConfig(model=config,max_num_sentences=1))
         elif self.kind=='piper':
-            import json
             import onnxruntime as ort
             from piper_tts import PiperVoice, PiperConfig
             from piper_tts.voice import ESPEAK_DATA_DIR
@@ -48,6 +51,11 @@ class LocalEngine:
         elif self.kind=='espeak':
             self.model=None
         else: raise ValueError('Unsupported runtime')
+        import importlib.metadata as md
+        self.environment={name:md.version(name) for name in ['piper-tts','sherpa-onnx','onnxruntime','kokoro-onnx','numpy']}
+        if self.kind=='kokoro-onnx':
+            import phonemizer
+            self.environment['phonemizer_module']=getattr(phonemizer,'__version__','unknown')
 
     def synthesize(self,text,voice,speed,path,reference=None):
         if voice not in self.spec['voices']: raise ValueError('Voice does not belong to selected model')

@@ -441,6 +441,7 @@
       }
     ],
     "estimated_mb": 100,
+    "config": "pt_BR-cadu-medium.onnx.json",
     "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
   },
   {
@@ -478,6 +479,7 @@
       }
     ],
     "estimated_mb": 100,
+    "config": "pt_BR-faber-medium.onnx.json",
     "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
   },
   {
@@ -515,6 +517,7 @@
       }
     ],
     "estimated_mb": 100,
+    "config": "pt_BR-jeff-medium.onnx.json",
     "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
   },
   {

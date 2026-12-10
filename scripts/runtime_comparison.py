@@ -24,10 +24,10 @@ for name in ['cadu','faber','jeff']:
     assert before==after
     tokens='\n'.join(f'{p} {ids[0]}' for p,ids in config['phoneme_id_map'].items())+'\n'
     (base/'tokens.txt').write_text(tokens)
-    data.append({**old,'id':'sherpa-'+name+'-fp32','runtime':'sherpa-vits','model':target.name,'espeak_data':str(ESPEAK_DATA_DIR),
+    data.append({**old,'id':'sherpa-'+name+'-fp32','runtime':'sherpa-vits','model':target.name,'config':old['model']+'.json','espeak_data':str(ESPEAK_DATA_DIR),
                  'source':old['source'],'format':'ONNX FP32; metadata added, graph unchanged'})
     records.append({'voice':name,'input':str(original.relative_to(ROOT)),'output':str(target.relative_to(ROOT)),
-                    'graph_sha256':before,'graph_unchanged':before==after})
+                    'graph_sha256':before,'graph_unchanged':before==after,'inference':config.get('inference',{})})
 atomic_json(ROOT/'benchmarks/catalog.json',list({m['id']:m for m in data}.values()))
 atomic_json(ROOT/'reports/runtime-comparison-provenance.json',records)
 print(records)

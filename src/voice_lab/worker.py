@@ -38,7 +38,7 @@ def main():
                         out.unlink(missing_ok=True);os.link(chunks[0],out)
                     else:sf.write(out,np.concatenate(arrays),sr,subtype='PCM_16')
                     result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,'chunks':chunks,
-                            'conditioning':getattr(engine.model,'last',{})}
+                            'conditioning':getattr(engine.model,'last',{}),'engine_environment':engine.environment}
                 elif msg['op']=='convert':
                     from .processing.dsp import analyze
                     source=inside(msg['source'],'outputs');reference=inside(msg['reference'],'references');target=inside(msg['path'],'outputs')
