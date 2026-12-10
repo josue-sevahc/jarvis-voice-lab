@@ -10,6 +10,7 @@ def main():
     synth=s.add_parser('synthesize');synth.add_argument('text');synth.add_argument('--model',default='sherpa-cadu');synth.add_argument('--voice',default='');synth.add_argument('--threads',type=int,default=2);synth.add_argument('--speed',type=float,default=1);synth.add_argument('--preset',default='original')
     bench=s.add_parser('benchmark');bench.add_argument('--model',default='sherpa-cadu');bench.add_argument('--voice',default='');bench.add_argument('--threads',type=int,default=2);bench.add_argument('--repetitions',type=int,default=3);bench.add_argument('--limit',type=int,default=0)
     ref=s.add_parser('import-reference');ref.add_argument('path');ref.add_argument('--rights',required=True);ref.add_argument('--consent',action='store_true');ref.add_argument('--transcript',default='')
+    synth.add_argument('--reference',default=None);bench.add_argument('--reference',default=None)
     args=p.parse_args()
     if args.command=='serve':
         import uvicorn
@@ -25,10 +26,10 @@ def main():
         r=prepare(args.model_id)
     elif args.command=='synthesize':
         from .runtime import runtime
-        r=runtime.synthesize(args.text,args.model,args.voice,args.threads,args.speed,args.preset)
+        r=runtime.synthesize(args.text,args.model,args.voice,args.threads,args.speed,args.preset,reference=args.reference)
     elif args.command=='benchmark':
         from .bench import run
-        r=run(args.model,args.voice,args.threads,args.repetitions,args.limit,progress=lambda d,t:print(f'{d}/{t}',flush=True))
+        r=run(args.model,args.voice,args.threads,args.repetitions,args.limit,progress=lambda d,t:print(f'{d}/{t}',flush=True),reference=args.reference)
     elif args.command=='results':
         from .bench import summaries
         r=summaries()

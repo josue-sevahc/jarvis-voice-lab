@@ -19,7 +19,7 @@ def summarize(rows):
         result['classification']='DAILY_CANDIDATE' if rtf<=0.8 and lat<=1.5 and rss<=2048 and not result['failures'] else 'EXPERIMENTAL' if rtf<=2 else 'OFFLINE_BATCH'
     return result
 
-def run(model_id,voice='',threads=2,repetitions=3,limit=0,progress=None,cancel=None):
+def run(model_id,voice='',threads=2,repetitions=3,limit=0,progress=None,cancel=None,reference=None):
     if not 1<=repetitions<=20:raise ValueError('Invalid repetitions')
     corpus=read_json(ROOT/'benchmarks/corpus.json')[:limit or None]
     bid=f'{model_id}-{voice or "default"}-{threads}t-{uuid.uuid4().hex[:8]}'
@@ -29,7 +29,7 @@ def run(model_id,voice='',threads=2,repetitions=3,limit=0,progress=None,cancel=N
     for index,text in enumerate([corpus[0]]+[x for x in corpus for _ in range(repetitions)]):
         if cancel and cancel.is_set():raise Cancelled('Benchmark cancelled')
         try:
-            r=runtime.synthesize(text,model_id,voice,threads)
+            r=runtime.synthesize(text,model_id,voice,threads,reference=reference,cancel_event=cancel)
             r['phrase_index']=0 if index==0 else (index-1)//repetitions
             r['repetition']=-1 if index==0 else (index-1)%repetitions
         except Cancelled:raise

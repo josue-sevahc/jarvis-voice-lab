@@ -10,7 +10,13 @@ class LocalEngine:
         self.threads=threads
         self.kind=model['runtime']
         base=Path(model['path'])
-        if self.kind=='chatterbox-onnx':
+        if self.kind=='kokoro-native':
+            import torch
+            torch.set_num_threads(threads);torch.set_num_interop_threads(1)
+            from kokoro import KModel,KPipeline
+            self.model=KPipeline(lang_code='p',model=KModel(config=str(base/'config.json'),model=str(base/model['model'])).to('cpu'),repo_id='hexgrad/Kokoro-82M')
+            self.styles={v:torch.load(base/'voices'/f'{v}.pt',map_location='cpu',weights_only=True) for v in model['voices']}
+        elif self.kind=='chatterbox-onnx':
             from .chatterbox_onnx import ChatterboxONNX
             self.model=ChatterboxONNX(model,threads)
         elif self.kind=='openvoice':
@@ -45,7 +51,12 @@ class LocalEngine:
 
     def synthesize(self,text,voice,speed,path,reference=None):
         if voice not in self.spec['voices']: raise ValueError('Voice does not belong to selected model')
-        if self.kind=='chatterbox-onnx':
+        if self.kind=='kokoro-native':
+            import torch
+            with torch.inference_mode():
+                chunks=list(self.model(text,voice=self.styles[voice],speed=speed))
+            x=np.concatenate([c.audio.detach().cpu().numpy() for c in chunks]);sr=24000
+        elif self.kind=='chatterbox-onnx':
             x,sr=self.model.synthesize(text,reference)
         elif self.kind.startswith('sherpa'):
             a=self.model.generate(text,sid=self.spec['voices'][voice],speed=speed)

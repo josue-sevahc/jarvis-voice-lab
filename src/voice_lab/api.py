@@ -49,6 +49,7 @@ class Benchmark(BaseModel):
     threads:int=Field(default=2,ge=1,le=6)
     repetitions:int=Field(default=3,ge=1,le=20)
     limit:int=Field(default=0,ge=0,le=15)
+    reference:str|None=None
 
 @app.get('/')
 def home():return FileResponse(ROOT/'studio/index.html')
@@ -176,6 +177,16 @@ def dataset(body:dict):
 @app.get('/datasets')
 def datasets():return [{'path':str(p.parent.relative_to(ROOT)),**read_json(p)} for p in (ROOT/'datasets').glob('*/manifest.json')]
 
+@app.get('/training-state')
+def training_state():
+    logs={}
+    for name in ['stage2-piper-training.log','piper-export.log','monotonic-build.log']:
+        path=ROOT/'reports/logs'/name
+        if path.exists():
+            with path.open('rb') as f:
+                f.seek(max(0,path.stat().st_size-6000));logs[name]=f.read().decode('utf-8',errors='replace')
+    return {'result':read_json(ROOT/'reports/piper-training.json',{}),'export':read_json(ROOT/'reports/piper-export.json',{}),'logs':logs}
+
 @app.post('/ratings/{rid}')
 def rate(rid:str,body:dict):
     inside(ROOT/'outputs'/f'{rid}.json','outputs')
@@ -191,5 +202,5 @@ def ratings():return read_json(ROOT/'reports/ratings.json',{})
 @app.get('/capabilities')
 def capabilities():return {'tts':True,'dsp':True,'batch':True,'benchmark':True,'reference_import':True,'dataset_preparation':True,
     'voice_design':{'supported':False,'reason':'No validated local voice-design engine yet'},
-    'training':{'supported':False,'reason':'See training report; dataset preparation is available'},
+    'training':{'supported':False,'reason':'Dataset preparation available. Bounded experimental training is run by scripts/train_piper.py; state/export/logs shown below, no unrestricted browser training launcher.'},
     'voice_conversion':{'supported':(ROOT/'models/OpenVoiceV2/converter/checkpoint.pth').exists() and (ROOT/'reports/openvoice.json').exists(),'reason':'OpenVoice V2 requires installed checkpoint, dependencies, authorized reference and validated smoke'}}

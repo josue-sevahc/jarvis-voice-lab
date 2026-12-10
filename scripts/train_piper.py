@@ -1,6 +1,6 @@
 """Actual upstream Piper/VITS training smoke on authorized synthetic audio.
 
-Uses a reduced-width architecture from scratch, not a fine-tuned production voice.
+Uses the default medium architecture from scratch, not a fine-tuned production voice.
 No external MOS/download hooks. Run isolated after other neural workers unload.
 """
 import argparse
@@ -39,8 +39,7 @@ def train():
     data=VitsDataModule(csv_path=d/'metadata.csv',audio_dir=d/'audio',cache_dir=d/'cache',espeak_voice='pt-br',
                        config_path=out/'pt_BR-lab-smoke.onnx.json',voice_name='lab-smoke',batch_size=1,
                        validation_split=.2,num_test_examples=1,num_workers=0,trim_silence=False)
-    config=dict(batch_size=1,inter_channels=32,hidden_channels=32,filter_channels=128,n_layers=2,n_layers_q=2,
-                upsample_initial_channel=32,segment_size=8192,mos_metric='none',learning_rate=1e-4)
+    config=dict(batch_size=1,segment_size=8192,mos_metric='none',learning_rate=1e-4)
     model=VitsModel(**config)
     trainer=L.Trainer(accelerator='cpu',devices=1,max_steps=4,max_epochs=2,logger=False,enable_checkpointing=False,
                       enable_progress_bar=False,num_sanity_val_steps=0,limit_val_batches=1,default_root_dir=out)
@@ -49,7 +48,7 @@ def train():
     report={'status':'TRAINING_SMOKE_PASS','seconds':elapsed,'global_step':trainer.global_step,
             'manual_optimization_steps_per_batch':2,'config':config,'checkpoint':str(checkpoint.relative_to(ROOT)),
             'metrics':{k:float(v) for k,v in trainer.callback_metrics.items()},
-            'purpose':'Reduced-width Piper/VITS from scratch; not a fine-tune or quality voice',
+            'purpose':'Default medium Piper/VITS from scratch; two batches only, not a fine-tune or quality voice',
             'production_quality':False,'exported':False}
     atomic_json(ROOT/'reports/piper-training.json',report);print(json.dumps(report,indent=2))
 

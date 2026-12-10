@@ -33,7 +33,10 @@ def main():
                         if msg.get('emit_chunks'):
                             sys.__stdout__.write(json.dumps({'event':'chunk','path':str(path),'index':i,'elapsed_seconds':time.perf_counter()-t})+'\n');sys.__stdout__.flush()
                         if msg.get('pause_ms',120) and i<len(parts)-1: arrays.append(np.zeros(round(sr*msg.get('pause_ms',120)/1000),np.float32))
-                    sf.write(out,np.concatenate(arrays),sr,subtype='PCM_16')
+                    if len(chunks)==1:
+                        import os
+                        out.unlink(missing_ok=True);os.link(chunks[0],out)
+                    else:sf.write(out,np.concatenate(arrays),sr,subtype='PCM_16')
                     result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,'chunks':chunks,
                             'conditioning':getattr(engine.model,'last',{})}
                 elif msg['op']=='convert':

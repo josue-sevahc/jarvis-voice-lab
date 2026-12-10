@@ -17,3 +17,9 @@ Model feasibility metadata: Fish s2-pro exceeds initial free disk (10.26 GiB wei
 Studio development server: localhost:8765. It is a lab-owned process. Only terminate lab-owned PID when restarting. Never stop user processes. Check `reports/logs/studio.log`.
 
 Next: finish benchmarks, validate Kokoro and OpenVoice with licensed synthetic references, bounded heavy model tests, meaningful UI and offline checks, report actual limitations and commit results. Mission remains incomplete until final report.
+
+## Latest evidence
+
+Piper principal complete: six configurations × 45 warm samples; no failures. FP32 Piper Cadu/Jeff/Faber median RTF ~0.054–0.056, p95 first native sentence <331 ms; Sherpa INT8 Cadu/Miro/Jeff ~0.299/0.255/0.320. Matched graph/weight variants prepared by runtime_comparison.py. Kokoro Sherpa Alex/Santa each n=45, median RTF ~1.26; Dora and direct ONNX variants still running. Tests now 10 PASS, including streaming-before-completion and cross-runtime lease. Real Chromium UI PASS, screenshots reports/ui-*.png. Python/Rust integration files exist, Rust compiled but HTTP execution still pending. Piper Cython monotonic alignment compiled; authorized Kokoro 10-clip demo prepared; actual gradient smoke not run yet. Qwen3-tts.cpp CPU built successfully; Vulkan dev SDK/compiler absent. Qwen GGUF Q8 download in progress. Chatterbox mixed ONNX Q4 artifacts complete.
+
+Server now managed by scripts/studio.py, PID in reports/server.pid; localhost:8765. Latest source changes require a controlled restart after experiments before final UI tests. Restored tests caught and fixed a trailing-whitespace extra sentence. Generated benchmark results remain immutable.

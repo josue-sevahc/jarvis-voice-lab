@@ -581,5 +581,51 @@
         "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/tokenizer_config.json"
       }
     ]
+  },
+  {
+    "id": "kokoro-native",
+    "runtime": "kokoro-native",
+    "path": "\$PROJECT_ROOT/models/kokoro-native",
+    "model": "kokoro-v1_0.pth",
+    "voices": {
+      "pm_alex": 0,
+      "pm_santa": 0,
+      "pf_dora": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "PyTorch FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Apache-2.0 weights; individual voice/data attribution review",
+    "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "estimated_mb": 350,
+    "files": [
+      {
+        "name": "config.json",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/config.json"
+      },
+      {
+        "name": "kokoro-v1_0.pth",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/kokoro-v1_0.pth"
+      },
+      {
+        "name": "voices/pm_alex.pt",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pm_alex.pt"
+      },
+      {
+        "name": "voices/pm_santa.pt",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pm_santa.pt"
+      },
+      {
+        "name": "voices/pf_dora.pt",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pf_dora.pt"
+      }
+    ]
   }
 ]

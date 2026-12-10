@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import select
+import signal
 import subprocess
 import sys
 import threading
@@ -28,9 +29,9 @@ class Runtime:
         self.process=None;self.key=None
         if p:
             if p.poll() is None:
-                p.terminate()
+                os.killpg(p.pid,signal.SIGTERM)
                 try:p.wait(timeout=3)
-                except subprocess.TimeoutExpired:p.kill();p.wait(timeout=3)
+                except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=3)
             for pipe in [p.stdin,p.stdout]:
                 if pipe:pipe.close()
         if self.log:self.log.close();self.log=None
@@ -40,7 +41,9 @@ class Runtime:
     def cancel(self):
         self.cancelled.set()
         p=self.process
-        if p and p.poll() is None:p.terminate()
+        if p and p.poll() is None:
+            try:os.killpg(p.pid,signal.SIGTERM)
+            except ProcessLookupError:pass
 
     def request(self,msg,timeout=180):
         p=self.process
@@ -103,7 +106,7 @@ class Runtime:
         (ROOT/'reports/logs').mkdir(parents=True,exist_ok=True)
         self.log=(ROOT/'reports/logs'/f'worker-{model_id}.log').open('a')
         self.process=subprocess.Popen([sys.executable,'-m','voice_lab.worker'],cwd=ROOT,env=env,
-                                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,bufsize=1)
+                                      stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,bufsize=1,start_new_session=True)
         self.buffer=''
         self.key=key
         try:self.load_seconds=self.request({'op':'load','model':m,'threads':threads})['load_seconds']
@@ -161,7 +164,7 @@ class Runtime:
             try:
                 r=self.request({'op':'convert','source':str(source),'reference':str(reference),'path':str(target),'tau':tau},timeout=240)
                 result={**r,'id':rid,'path':str(target.relative_to(ROOT)),'raw_path':str(source.relative_to(ROOT)),
-                        'model_id':'openvoice-v2','voice':authorization['id'],'preset':'original','text':'Conversão autorizada',
+                        'model_id':'openvoice-v2','voice':authorization['id'],'preset':'original','text':__import__('json').loads(source.with_suffix('.json').read_text()).get('text','Conversão autorizada') if source.with_suffix('.json').exists() else 'Conversão autorizada',
                         'reference':str(reference.relative_to(ROOT)),'cold':cold,'load_seconds':self.load_seconds if cold else 0,
                         'rtf':r['conversion_seconds']/r['duration_seconds'],'total_seconds':time.perf_counter()-t,
                         'first_audio_seconds':r['conversion_seconds']+r['conditioning_seconds'],'timestamp':time.time(),'audio_cache':False}
