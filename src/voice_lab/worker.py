@@ -22,7 +22,7 @@ def main():
                     import soundfile as sf
                     from .processing.dsp import analyze
                     out=inside(msg['path'],'outputs');out.parent.mkdir(parents=True,exist_ok=True)
-                    parts=re.split(r'(?<=[.!?])\s+',msg['text']) if msg.get('segment',True) else [msg['text']]
+                    parts=[p.strip() for p in (re.split(r'(?<=[.!?])\s+',msg['text']) if msg.get('segment',True) else [msg['text']]) if p.strip()]
                     t=time.perf_counter(); first=None; arrays=[]; chunks=[]
                     for i,part in enumerate(parts):
                         path=out.with_name(out.stem+f'.chunk{i}.wav')

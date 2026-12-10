@@ -132,10 +132,13 @@ def job_chunks(jid:str):
 def cancel(jid:str):return jobs.cancel(jid)
 
 @app.get('/results')
-def results():return [read_json(p) for p in sorted((ROOT/'outputs').glob('*.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:500]]
+def results(limit:int=2000):
+    if not 1<=limit<=5000:raise ValueError('Result limit 1–5000')
+    return [read_json(p) for p in sorted((ROOT/'outputs').glob('*.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:limit]]
 
 @app.get('/reports')
-def reports():return {'benchmarks':summaries(),'research':read_json(ROOT/'reports/candidate-research.json',[]),'ranking':read_json(ROOT/'reports/ranking.json',{})}
+def reports():return {'benchmarks':summaries(),'research':read_json(ROOT/'reports/candidate-research.json',[]),'ranking':read_json(ROOT/'reports/ranking.json',{}),
+                     'intelligibility':read_json(ROOT/'reports/asr-summary.json',[]),'training':read_json(ROOT/'reports/piper-training.json',{}),'conversion':read_json(ROOT/'reports/openvoice.json',{})}
 
 @app.get('/files/{path:path}')
 def file(path:str):

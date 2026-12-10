@@ -11,6 +11,7 @@ outputs/*
 reports/raw/
 reports/logs/
 reports/jobs/
+reports/progress/
 reports/hardware.json
 reports/server.*
 reports/ui-*.png

@@ -1,0 +1,15 @@
+# Runtime architecture
+
+Studio (static HTML/JS) → loopback FastAPI → single job queue → persistent isolated Python worker → one loaded backend. The CLI uses the same runtime without the HTTP transport. A host-local flock prevents new laboratory runtimes from owning neural workers concurrently. Batch jobs are sequential. Model changes and thread changes unload the old process, returning its memory to the OS.
+
+`LabBackend` implements discovery/capabilities/load/warm-up/synthesis/conversion/cancel/health/unload. Unsupported capabilities raise explicit errors. Registry entries contain format, languages, CPU support, provenance, licensing notes and preparation manifests. Workers import dependencies lazily. No cloud credentials or fallback.
+
+Native mono PCM16 WAV is the interop minimum. Each completed sentence is written as a WAV, announced over JSON-lines, and made available through the job chunks endpoint. Optional browser playback queues those chunks. The final WAV concatenates sentences and configured pauses; FFmpeg DSP runs separately and its cost is recorded. Early chunks are explicitly raw, not processed audio. File-ready latency and HTTP/browser playback latency are different quantities; benchmarks measure file-ready latency.
+
+Runtime controls: bounded job queue, one active model, 1–6 compute threads, request timeouts, dynamic free-memory floor, download disk guards, per-job cancel, worker termination and fresh reload after error. Model preparation is the only network-enabled operation. HF offline flags and an optional Python socket-denial harness validate local inference. Native network syscalls are checked separately using strace.
+
+Paths are canonicalized and resolved before authorization. HTTP serves only WAV/JSON/CSV from outputs, references and benchmark reports. No API endpoint reads arbitrary external paths. Reference uploads require a rights description and consent, are decoded with a duration/channel cap, and receive SHA-256 integrity records. CLI reference import explicitly accepts a user-selected external audio file. All output writes remain inside the laboratory. HTTP Host and same-origin checks prevent cross-origin local mutations; no CORS wildcard.
+
+OpenVoice V2 is conversion, not a PT-BR TTS engine. It consumes local Piper/Kokoro outputs and authorized reference audio, caches speaker conditioning by input+checkpoint hash and never caches finished speech as synthesis performance evidence. Chatterbox ONNX Q4 is a multilingual export, not equivalent to the PT-BR V3 fine-tune. Heavy experimental jobs run in bounded processes.
+
+Integration options: Sherpa native avoids Python but the installed INT8 models are slower in the reproduced Python baseline; direct native measurements are kept separate. Sidecar STDIO can reuse the internal JSON-lines worker. Loopback API has the most complete lab lifecycle, cancellation and telemetry and has standalone Python/Rust clients. The final integration recommendation depends on the controlled runtime comparisons; no production JARVIS contract is changed.
