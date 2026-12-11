@@ -1,0 +1,6 @@
+{
+  "status": "FAILED_ATTEMPT",
+  "error": "TypeError: OpenVoiceBaseClass.__init__() got an unexpected keyword argument 'enable_watermark'",
+  "timestamp": 1796920936.9671178,
+  "resolved_by": "explicit initialization of pinned upstream base class; six real CPU conversions PASS in reports/openvoice.json"
+}

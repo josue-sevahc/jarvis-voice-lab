@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "model": "openvoice-v2",
+      "id": "da550ec94457426cb58245c224b050c3",
+      "path": "outputs/da550ec94457426cb58245c224b050c3.wav",
+      "status": "PASS"
+    },
+    {
+      "model": "chatterbox-onnx-q4",
+      "id": "833093ce7e5c45aa8da819987625cdaa",
+      "path": "outputs/833093ce7e5c45aa8da819987625cdaa.wav",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Worker Python socket.connect/connect_ex denied, local model/conditioning/WAV. Host Internet unchanged; native syscall trace previously validated Piper separately.",
+  "human_validated": false
+}

@@ -1,0 +1,28 @@
+{
+  "attempts": [
+    {
+      "stage": "dependency import",
+      "status": "FAIL",
+      "cause": "torchcodec absent with Torch>=2.9",
+      "log": "reports/logs/xtts-r1-smoke.log"
+    },
+    {
+      "stage": "dependency import",
+      "status": "FAIL",
+      "cause": "undeclared six dependency absent",
+      "log": "reports/logs/xtts-r1-smoke-retry.log"
+    },
+    {
+      "stage": "real official model CPU",
+      "status": "PASS",
+      "samples": 3,
+      "log": "reports/logs/xtts-r1-smoke-final.log"
+    },
+    {
+      "stage": "persistent worker, matched references",
+      "status": "PASS",
+      "samples": 2,
+      "log": "reports/logs/xtts-matched-r1.log"
+    }
+  ]
+}

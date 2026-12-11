@@ -13,6 +13,10 @@ def main():
         try:
             msg=json.loads(line)
             with contextlib.redirect_stdout(sys.stderr):
+                if 'seed' in msg:
+                    import random,numpy as np
+                    random.seed(msg['seed']);np.random.seed(msg['seed'])
+                    if 'torch' in sys.modules:sys.modules['torch'].manual_seed(msg['seed'])
                 if msg['op']=='load':
                     from .adapters.local import LocalEngine
                     t=time.perf_counter(); engine=LocalEngine(msg['model'],msg['threads'])

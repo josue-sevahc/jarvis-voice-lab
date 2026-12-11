@@ -1,0 +1,289 @@
+{
+  "models/vits-piper-pt_BR-jeff-medium-int8.tar.bz2": {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-jeff-medium-int8.tar.bz2",
+    "sha256": "21a8883f9662c784dd5653fd9d5cb9aaae2551c70e16854e81ff4a9c96470e6a",
+    "bytes": 21211448,
+    "seconds": 6.339331777009647,
+    "digest_source": "upstream pinned"
+  },
+  "models/piper-faber/pt_BR-faber-medium.onnx": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx",
+    "sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+    "bytes": 63221984,
+    "seconds": 21.871483399008866,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-faber/pt_BR-faber-medium.onnx.json": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json",
+    "sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261",
+    "bytes": 6257,
+    "seconds": 0.4164537190226838,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-faber/MODEL_CARD": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/MODEL_CARD",
+    "sha256": "a99caaa7e04fea58294ba4dea46a7ba07fa1f7902c6dff65b6ea2be0e98c5132",
+    "bytes": 456,
+    "seconds": 0.34560796403093264,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-cadu/pt_BR-cadu-medium.onnx": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx",
+    "sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+    "bytes": 63221984,
+    "seconds": 20.99067087302683,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-cadu/pt_BR-cadu-medium.onnx.json": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx.json",
+    "sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+    "bytes": 6256,
+    "seconds": 0.3455718700424768,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-cadu/MODEL_CARD": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/MODEL_CARD",
+    "sha256": "ccd97b4369f50e6fba3a4fb730643ef2675f87b43c5d22298404c58f8204a375",
+    "bytes": 420,
+    "seconds": 0.40614872600417584,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-jeff/pt_BR-jeff-medium.onnx": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx",
+    "sha256": "82ddcdb01a0342f078bd89ce2815eda27185818d15e15f06fb9a72ac3bce94e1",
+    "bytes": 63221984,
+    "seconds": 20.051729041035287,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-jeff/pt_BR-jeff-medium.onnx.json": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx.json",
+    "sha256": "8dc6e33760a02bc217ae83f8a8ede973c08b0e46c240f48f7f9fb9f0dbe45e0b",
+    "bytes": 6256,
+    "seconds": 0.34535913600120693,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/piper-jeff/MODEL_CARD": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/jeff/medium/MODEL_CARD",
+    "sha256": "a81ea309434fe2fa23ed89c8ae270bc8aa40908b14e182fae54c021cc368f7a8",
+    "bytes": 420,
+    "seconds": 0.36662372801220044,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-int8-multi-lang-v1_0.tar.bz2": {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+    "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+    "bytes": 132353410,
+    "seconds": 32.78494895098265,
+    "digest_source": "upstream pinned"
+  },
+  "models/kokoro-onnx-int8/kokoro-v1.0.int8.onnx": {
+    "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx",
+    "sha256": "ae315a79b623f244700e4afb9246c46a26066782e049ba174bf3ba433970ee9c",
+    "bytes": 114119327,
+    "seconds": 45.10934481403092,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-onnx-int8/voices-v1.0.bin": {
+    "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin",
+    "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+    "bytes": 28214398,
+    "seconds": 11.501968151016627,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-onnx-fp32/kokoro-v1.0.onnx": {
+    "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx",
+    "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+    "bytes": 325505369,
+    "seconds": 112.77847101096995,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-onnx-fp32/voices-v1.0.bin": {
+    "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin",
+    "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+    "bytes": 28214398,
+    "seconds": 9.8320225069765,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/OpenVoiceV2/converter/config.json": {
+    "url": "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/config.json",
+    "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47",
+    "bytes": 838,
+    "seconds": 0.37964949401794,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/chatterbox-onnx-q4/tokenizer.json": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/tokenizer.json",
+    "sha256": "29d48c4a178f6af3ad5130097c34744639e9294847b38a7b912c8c68027cb819",
+    "bytes": 71798,
+    "seconds": 4.630579921999015,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/chatterbox-onnx-q4/tokenizer_config.json": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/tokenizer_config.json",
+    "sha256": "b35967f93e30313d05fc9d520721ca9f671aaa5b3edbb03059aed3ff68b4c4c0",
+    "bytes": 244,
+    "seconds": 1.0587361340294592,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/chatterbox-onnx-q4/onnx/conditional_decoder.onnx": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/conditional_decoder.onnx",
+    "sha256": "1656d0d31332bae1854839959a3139300ebb67c178651dfa3f8c5fbfa5351351",
+    "bytes": 6350448,
+    "seconds": 6.1407855820143595,
+    "digest_source": "upstream pinned"
+  },
+  "models/chatterbox-onnx-q4/onnx/conditional_decoder.onnx_data": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/conditional_decoder.onnx_data",
+    "sha256": "51d58345a272747665ec9d5bb61e01835258a940e321a288582ac4c18cf01b5a",
+    "bytes": 533970816,
+    "seconds": 155.34481085196603,
+    "digest_source": "upstream pinned"
+  },
+  "models/chatterbox-onnx-q4/onnx/speech_encoder.onnx": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/speech_encoder.onnx",
+    "sha256": "8f1c8a0f89b77bf9cd5dd8f2e034eb2c79dc00fe70d41196b28c257643b00ccb",
+    "bytes": 1184608,
+    "seconds": 2.8508977069868706,
+    "digest_source": "upstream pinned"
+  },
+  "models/chatterbox-onnx-q4/onnx/speech_encoder.onnx_data": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/speech_encoder.onnx_data",
+    "sha256": "92f8f290fc9720e169bc2412c507209e20b03f6564bc3243739e25c56f7dfb8f",
+    "bytes": 591274880,
+    "seconds": 200.3807260049507,
+    "digest_source": "upstream pinned"
+  },
+  "models/chatterbox-onnx-q4/onnx/embed_tokens.onnx": {
+    "url": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX/resolve/452d3f434aa592098f1eedac9099f33642ab2da5/onnx/embed_tokens.onnx",
+    "sha256": "f785819ca4f6271262d5bb8971d62796c3a909e3b031982c113dbe83a4c3b854",
+    "bytes": 13286,
+    "seconds": 0.8740223330096342,
+    "digest_source": "upstream pinned"
+  },
+  "models/qwen3-tts-gguf/qwen3-tts-0.6b-q8_0.gguf": {
+    "url": "https://huggingface.co/TeALO/qwen3-tts-gguf/resolve/ee2fe152f14b4ec8b06c393969c3416246366833/qwen3-tts-0.6b-q8_0.gguf",
+    "sha256": "c6ed09d25e6ce06d5804233fcce3f0c62661cc12ab5549bc25edf3d61f0dd4f8",
+    "bytes": 1342925920,
+    "seconds": 462.0623444239609,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/qwen3-tts-gguf/qwen3-tts-tokenizer-f16.gguf": {
+    "url": "https://huggingface.co/TeALO/qwen3-tts-gguf/resolve/ee2fe152f14b4ec8b06c393969c3416246366833/qwen3-tts-tokenizer-f16.gguf",
+    "sha256": "ce396a0115b9e86c15c6a135c519952e3fcc7aaab91802fff0173d75f027eabb",
+    "bytes": 273327360,
+    "seconds": 77.26466498401714,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-native/config.json": {
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/config.json",
+    "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
+    "bytes": 2351,
+    "seconds": 0.4518606800120324,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-native/kokoro-v1_0.pth": {
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/kokoro-v1_0.pth",
+    "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+    "bytes": 327212226,
+    "seconds": 119.00116149702808,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-native/voices/pm_alex.pt": {
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pm_alex.pt",
+    "sha256": "cf0ba8c573c2480fc54123683a35cf1e2ae130428e441eb91f9149bdb188a526",
+    "bytes": 523425,
+    "seconds": 1.893167965055909,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-native/voices/pm_santa.pt": {
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pm_santa.pt",
+    "sha256": "d42103169c5c872abbafb9129133af7e942bb9d272c3cc3b95c203e7d7198c29",
+    "bytes": 523430,
+    "seconds": 1.602615092007909,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/kokoro-native/voices/pf_dora.pt": {
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pf_dora.pt",
+    "sha256": "07e4ff987c5d5a8c3995efd15cc4f0db7c4c15e881b198d8ab7f67ecf51f5eb7",
+    "bytes": 523425,
+    "seconds": 1.625996200949885,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/fish-speech-1.5/config.json": {
+    "url": "https://huggingface.co/fishaudio/fish-speech-1.5/resolve/275a984d33c33659e39eed41ff5bcd6e67517f4c/config.json",
+    "sha256": "a664db2371b8d3eb1e8caba60b3c4e13c6b82f1192df3f7fa8089141124e521b",
+    "bytes": 697,
+    "seconds": 1.9448692589649,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/fish-speech-1.5/special_tokens.json": {
+    "url": "https://huggingface.co/fishaudio/fish-speech-1.5/resolve/275a984d33c33659e39eed41ff5bcd6e67517f4c/special_tokens.json",
+    "sha256": "4f6b025025ef68186422ce5646a4a7c1bf34f22a61c5bf78c5d501e425932dc4",
+    "bytes": 30964,
+    "seconds": 1.6256917459541,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/fish-speech-1.5/tokenizer.tiktoken": {
+    "url": "https://huggingface.co/fishaudio/fish-speech-1.5/resolve/275a984d33c33659e39eed41ff5bcd6e67517f4c/tokenizer.tiktoken",
+    "sha256": "065011318f0534795a6479fb9640d05ae308eae6a4b590c7c48f71e472bc8dbc",
+    "bytes": 1698810,
+    "seconds": 3.515144956007134,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/fish-speech-1.5/model.pth": {
+    "url": "https://huggingface.co/fishaudio/fish-speech-1.5/resolve/275a984d33c33659e39eed41ff5bcd6e67517f4c/model.pth",
+    "sha256": "918dc960372cc1b77bbafb14c48ef7a1634ecf75d4eb85b78607223b780d6001",
+    "bytes": 1275908030,
+    "seconds": 628.1554443310015,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/fish-speech-1.5/firefly-gan-vq-fsq-8x1024-21hz-generator.pth": {
+    "url": "https://huggingface.co/fishaudio/fish-speech-1.5/resolve/275a984d33c33659e39eed41ff5bcd6e67517f4c/firefly-gan-vq-fsq-8x1024-21hz-generator.pth",
+    "sha256": "01b81dbf753224a156c3fe139b88bf0b9a0f54b11bee864f95e66511c3ccd754",
+    "bytes": 188518579,
+    "seconds": 54.397642709023785,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/xtts-v2/config.json": {
+    "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/config.json",
+    "sha256": "ef262b1454dd2a77e1461b0b2cd53e19b8a7624cc131b837d36df67356bc75e8",
+    "bytes": 4368,
+    "seconds": 0.4391855899593793,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/xtts-v2/vocab.json": {
+    "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/vocab.json",
+    "sha256": "928260878a59da8a72a2a5b7687fea29d5106137669d90945430fe17e415304a",
+    "bytes": 361219,
+    "seconds": 0.4133544170181267,
+    "digest_source": "local TOFU; verify upstream before redistribution"
+  },
+  "models/xtts-v2/speakers_xtts.pth": {
+    "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/speakers_xtts.pth",
+    "sha256": "f0f6137c19a4eab0cbbe4c99b5babacf68b1746e50da90807708c10e645b943b",
+    "bytes": 7754818,
+    "seconds": 4.718186360027175,
+    "digest_source": "upstream pinned"
+  },
+  "models/qwen-voicedesign/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf": {
+    "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf",
+    "sha256": "7605ed0cc5e72059f27468c27f70c070e05d1cc0c7b1c76bfb9cba717a59eee3",
+    "bytes": 1182630816,
+    "seconds": 328.6272980949725,
+    "digest_source": "previous verified local SHA; original TOFU trust"
+  },
+  "models/qwen-voicedesign/qwen-tokenizer-12hz-Q4_K_M.gguf": {
+    "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-tokenizer-12hz-Q4_K_M.gguf",
+    "sha256": "cf3788b4d50aaa665fb6e57c170396aae03a3555fea52d2b5d0cda902d658039",
+    "bytes": 254974752,
+    "seconds": 70.77212421299191,
+    "digest_source": "previous verified local SHA; original TOFU trust"
+  },
+  "models/xtts-v2/model.pth": {
+    "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/model.pth",
+    "sha256": "c7ea20001c6a0a841c77e252d8409f6a74fb423e79b3206a0771ba5989776187",
+    "bytes": 1867929118,
+    "seconds": 763.5283538179938,
+    "digest_source": "upstream pinned"
+  }
+}

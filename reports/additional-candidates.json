@@ -1,0 +1,232 @@
+[
+  {
+    "repo": "fishaudio/openaudio-s1-mini",
+    "status": 200,
+    "revision": "f4b445029346701e082b60bb63fcc2d1bb17a0e2",
+    "license": "cc-by-nc-sa-4.0",
+    "languages": [
+      "zh",
+      "en",
+      "de",
+      "ja",
+      "fr",
+      "es",
+      "ko",
+      "ar",
+      "nl",
+      "ru",
+      "it",
+      "pl",
+      "pt"
+    ],
+    "total_bytes": 3608915416,
+    "files": [
+      {
+        "name": ".gitattributes",
+        "bytes": 1519
+      },
+      {
+        "name": "README.md",
+        "bytes": 2858
+      },
+      {
+        "name": "codec.pth",
+        "bytes": 1871099728
+      },
+      {
+        "name": "config.json",
+        "bytes": 844
+      },
+      {
+        "name": "model.pth",
+        "bytes": 1735122974
+      },
+      {
+        "name": "special_tokens.json",
+        "bytes": 126275
+      },
+      {
+        "name": "tokenizer.tiktoken",
+        "bytes": 2561218
+      }
+    ]
+  },
+  {
+    "repo": "fishaudio/fish-speech-1.5",
+    "status": 200,
+    "revision": "275a984d33c33659e39eed41ff5bcd6e67517f4c",
+    "license": "cc-by-nc-sa-4.0",
+    "languages": [
+      "zh",
+      "en",
+      "de",
+      "ja",
+      "fr",
+      "es",
+      "ko",
+      "ar",
+      "nl",
+      "ru",
+      "it",
+      "pl",
+      "pt"
+    ],
+    "total_bytes": 1466160277,
+    "files": [
+      {
+        "name": ".gitattributes",
+        "bytes": 1519
+      },
+      {
+        "name": "README.md",
+        "bytes": 1678
+      },
+      {
+        "name": "config.json",
+        "bytes": 697
+      },
+      {
+        "name": "firefly-gan-vq-fsq-8x1024-21hz-generator.pth",
+        "bytes": 188518579
+      },
+      {
+        "name": "model.pth",
+        "bytes": 1275908030
+      },
+      {
+        "name": "special_tokens.json",
+        "bytes": 30964
+      },
+      {
+        "name": "tokenizer.tiktoken",
+        "bytes": 1698810
+      }
+    ]
+  },
+  {
+    "repo": "Serveurperso/Qwen3-TTS-GGUF",
+    "status": 200,
+    "revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+    "license": "apache-2.0",
+    "languages": [
+      "zh",
+      "en",
+      "fr",
+      "de",
+      "es",
+      "it",
+      "pt",
+      "ja",
+      "ko",
+      "ru",
+      "ar"
+    ],
+    "total_bytes": 60071368653,
+    "files": [
+      {
+        "name": ".gitattributes",
+        "bytes": 3233
+      },
+      {
+        "name": "README.md",
+        "bytes": 4940
+      },
+      {
+        "name": "qwen-talker-0.6b-base-BF16.gguf",
+        "bytes": 1841716288
+      },
+      {
+        "name": "qwen-talker-0.6b-base-F32.gguf",
+        "bytes": 3664526336
+      },
+      {
+        "name": "qwen-talker-0.6b-base-Q4_K_M.gguf",
+        "bytes": 628905056
+      },
+      {
+        "name": "qwen-talker-0.6b-base-Q8_0.gguf",
+        "bytes": 992615488
+      },
+      {
+        "name": "qwen-talker-0.6b-customvoice-BF16.gguf",
+        "bytes": 1817689344
+      },
+      {
+        "name": "qwen-talker-0.6b-customvoice-F32.gguf",
+        "bytes": 3629104288
+      },
+      {
+        "name": "qwen-talker-0.6b-customvoice-Q4_K_M.gguf",
+        "bytes": 604878080
+      },
+      {
+        "name": "qwen-talker-0.6b-customvoice-Q8_0.gguf",
+        "bytes": 968588544
+      },
+      {
+        "name": "qwen-talker-1.7b-base-BF16.gguf",
+        "bytes": 3876199616
+      },
+      {
+        "name": "qwen-talker-1.7b-base-F32.gguf",
+        "bytes": 7720664192
+      },
+      {
+        "name": "qwen-talker-1.7b-base-Q4_K_M.gguf",
+        "bytes": 1219245248
+      },
+      {
+        "name": "qwen-talker-1.7b-base-Q8_0.gguf",
+        "bytes": 2079448256
+      },
+      {
+        "name": "qwen-talker-1.7b-customvoice-BF16.gguf",
+        "bytes": 3839585664
+      },
+      {
+        "name": "qwen-talker-1.7b-customvoice-F32.gguf",
+        "bytes": 7672655136
+      },
+      {
+        "name": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+        "bytes": 1182631296
+      },
+      {
+        "name": "qwen-talker-1.7b-customvoice-Q8_0.gguf",
+        "bytes": 2042834304
+      },
+      {
+        "name": "qwen-talker-1.7b-voicedesign-BF16.gguf",
+        "bytes": 3839585184
+      },
+      {
+        "name": "qwen-talker-1.7b-voicedesign-F32.gguf",
+        "bytes": 7672654656
+      },
+      {
+        "name": "qwen-talker-1.7b-voicedesign-Q4_K_M.gguf",
+        "bytes": 1182630816
+      },
+      {
+        "name": "qwen-talker-1.7b-voicedesign-Q8_0.gguf",
+        "bytes": 2042833824
+      },
+      {
+        "name": "qwen-tokenizer-12hz-BF16.gguf",
+        "bytes": 358980384
+      },
+      {
+        "name": "qwen-tokenizer-12hz-F32.gguf",
+        "bytes": 647263104
+      },
+      {
+        "name": "qwen-tokenizer-12hz-Q4_K_M.gguf",
+        "bytes": 254974752
+      },
+      {
+        "name": "qwen-tokenizer-12hz-Q8_0.gguf",
+        "bytes": 291150624
+      }
+    ]
+  }
+]

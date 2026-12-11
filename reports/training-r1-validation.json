@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "action": "resume",
+      "status": "complete",
+      "job_id": "f014815e0b6d49b88232848aa762a4b9",
+      "error": null
+    },
+    {
+      "action": "export",
+      "status": "complete",
+      "job_id": "eb98ec80eafa48bc8725cad3fc766eeb",
+      "error": null
+    },
+    {
+      "action": "variants",
+      "status": "complete",
+      "job_id": "4fda81d1c8324fb8be233adf721fe739",
+      "error": null
+    }
+  ],
+  "scope": "weights-only warm-start and new versioned export, not from-scratch repeat or quality training",
+  "original_artifacts_unchanged": true,
+  "changed": [],
+  "initial_checkpoint": "outputs/piper-training/smoke.ckpt",
+  "new_checkpoint": "outputs/piper-training/smoke-1796998880533081261.ckpt",
+  "new_model": "outputs/piper-training/pt_BR-lab-smoke-33e8774c3d7c.onnx",
+  "resume_scope": "weights-only warm-start; optimizer and step counter restart, not exact training continuation",
+  "production_quality": false
+}

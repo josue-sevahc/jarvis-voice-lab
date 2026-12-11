@@ -1,0 +1,35 @@
+{
+  "scope": "Python workers deny socket connect; HF offline flags. Host network unchanged. Native syscalls require separate tracing.",
+  "results": [
+    {
+      "model": "sherpa-cadu",
+      "status": "PASS",
+      "path": "outputs/bd2fb4dceb724199a6c93099313b0c02.wav",
+      "rtf": 0.4099401062134956
+    },
+    {
+      "model": "sherpa-miro",
+      "status": "PASS",
+      "path": "outputs/1bc87f22ed84486a99650ab8dd1cbb35.wav",
+      "rtf": 0.4020691252062049
+    },
+    {
+      "model": "sherpa-jeff",
+      "status": "PASS",
+      "path": "outputs/4d299f863d6340048f1447bfad739b0a.wav",
+      "rtf": 0.4321497891752395
+    },
+    {
+      "model": "piper-faber",
+      "status": "PASS",
+      "path": "outputs/fde6774f52eb4ac8a751026a4872199a.wav",
+      "rtf": 0.09383237023412634
+    },
+    {
+      "model": "sherpa-kokoro",
+      "status": "PASS",
+      "path": "outputs/f27cee5e66a0418b968f8373922f670e.wav",
+      "rtf": 1.3480134911448531
+    }
+  ]
+}

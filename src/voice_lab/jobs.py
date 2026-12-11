@@ -1,21 +1,23 @@
 from concurrent.futures import ThreadPoolExecutor
+import os
 import threading
 import time
 import uuid
-from .paths import ROOT,atomic_json,read_json
+from .paths import ROOT,atomic_json,read_json,inside
 from .runtime import runtime,Cancelled
 
 class Jobs:
     def __init__(self):
         self.pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='lab-job')
         self.jobs={};self.events={};self.active=None;self.lock=threading.RLock()
-        for path in (ROOT/'reports/jobs').glob('*.json'):
+        self.directory=inside(os.environ.get('JVL_JOB_AREA','reports/jobs'));self.directory.mkdir(parents=True,exist_ok=True)
+        for path in self.directory.glob('*.json'):
             data=read_json(path)
             if data['status'] in ['queued','running']:
                 data.update(status='interrupted',error='Service restarted; retry explicitly');atomic_json(path,data)
             self.jobs[data['id']]=data
 
-    def persist(self,job):atomic_json(ROOT/'reports/jobs'/f"{job['id']}.json",job)
+    def persist(self,job):atomic_json(self.directory/f"{job['id']}.json",job)
 
     def submit(self,kind,fn):
         with self.lock:
@@ -33,7 +35,7 @@ class Jobs:
                 if event.is_set():raise Cancelled('Cancelled')
                 job.update(status='complete',result=result,progress=100)
             except Cancelled as e:job.update(status='cancelled',error=str(e))
-            except Exception as e:job.update(status='failed',error=f'{type(e).__name__}: {e}')
+            except Exception as e:job.update(status='cancelled' if event.is_set() else 'failed',error=f'{type(e).__name__}: {e}')
             finally:
                 with self.lock:
                     self.active=None;job['finished']=time.time();self.persist(job)

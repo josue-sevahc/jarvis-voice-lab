@@ -1,0 +1,35 @@
+{
+  "status": "SMOKE_AND_MATCHED_REFERENCE_PASS",
+  "code": "coqui-tts 0.28.0 installed successfully in local venv, 12 additional packages, no existing replacements",
+  "official_revision": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77",
+  "official_model_bytes": 1867929118,
+  "weights_upstream_sha256": "c7ea20001c6a0a841c77e252d8409f6a74fb423e79b3206a0771ba5989776187",
+  "download_attempt": "Disk guard:1841MiB available,2081MiB required. config/vocab/speakers downloaded; no partial model left",
+  "loader_source_evidence": "coqui-tts Xtts.load_checkpoint calls init_models, loads full CPU state_dict via get_compatible_checkpoint_state_dict, then load_state_dict without assign=True; no memory-map option in this path",
+  "estimated_load_lower_bound_mb": 3562.792049407959,
+  "estimate_note": "Model tensors plus checkpoint state before copying, excluding Torch/runtime/activations; estimate, not measured peak. Around4GiB free expected; current shared host available around2.3GiB. No unsafe deserialization bypass or no-GPU-only claim.",
+  "current_ram_available_mb": 8396.92578125,
+  "reproduction": [
+    "scripts/prepare_xtts.py",
+    "scripts/xtts_smoke.py"
+  ],
+  "license": "Coqui Public Model License (CPML) weights; inspect usage terms before adoption",
+  "inference_success": true,
+  "historical_status": "NOT_EXECUTED_RESOURCE_GUARD",
+  "latest_evidence": "reports/logs/xtts-r1-smoke.log",
+  "current_memory_note": "R1 RAM increased materially. Prior RAM/disk failures retained as history, not current blanket incompatibility.",
+  "official_weights_verified": true,
+  "evidence": [
+    "reports/xtts.json",
+    "reports/xtts-matched-reference.json",
+    "reports/r1-ui-validation.json"
+  ],
+  "measured_peak_tree_rss_mb": 4091.36,
+  "measured_smoke_rtf": [
+    2.9080890010159144,
+    2.8321222128861523,
+    2.8236766404377853
+  ],
+  "reference_influence_proxy_matches": 2,
+  "installed": true
+}

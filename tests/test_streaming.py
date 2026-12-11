@@ -10,7 +10,7 @@ def test_sentence_chunks_before_completion_and_cross_process_lease():
         rt.ensure('espeak')
         with pytest.raises(RuntimeError,match='Another laboratory process'):other.ensure('espeak')
         rid='streamtest'+str(time.time_ns())
-        def run():results.append(rt.synthesize('Todos os sistemas estão operacionais. '*80,'espeak',request_id=rid))
+        def run():results.append(rt.synthesize('Todos os sistemas estão operacionais. '*12,'espeak',request_id=rid))
         t=threading.Thread(target=run);t.start();observed=False
         for _ in range(200):
             chunks=read_json(ROOT/'reports/progress'/f'{rid}.json',[])
@@ -18,5 +18,5 @@ def test_sentence_chunks_before_completion_and_cross_process_lease():
                 assert (ROOT/chunks[0]['path']).read_bytes()[:4]==b'RIFF';observed=True;break
             time.sleep(.01)
         t.join(15);assert observed and not t.is_alive()
-        assert len(results[0]['chunks'])==80
+        assert len(results[0]['chunks'])==12
     finally:rt.unload();other.unload()

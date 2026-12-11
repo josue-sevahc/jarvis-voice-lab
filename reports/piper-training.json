@@ -1,0 +1,41 @@
+{
+  "status": "TRAINING_SMOKE_PASS",
+  "seconds": 1.269168398983311,
+  "global_step": 4,
+  "manual_optimization_steps_per_batch": 2,
+  "dataset": "synthetic-kokoro",
+  "config_path": "outputs/piper-training/config-1796998878709403741.json",
+  "source_manifest": "datasets/synthetic-kokoro/manifest.json",
+  "config": {
+    "batch_size": 1,
+    "segment_size": 8192,
+    "mos_metric": "none",
+    "learning_rate": 0.0001,
+    "inter_channels": 96,
+    "hidden_channels": 96,
+    "filter_channels": 384,
+    "n_layers": 4,
+    "upsample_initial_channel": 128
+  },
+  "checkpoint": "outputs/piper-training/smoke-1796998880533081261.ckpt",
+  "metrics": {
+    "iters": 1.0,
+    "loss_g": 93.6343002319336,
+    "train_mel": 1.4052517414093018,
+    "train_kl": 28.09313201904297,
+    "train_dur": 1.7850685119628906,
+    "train_fm": 0.03510052710771561,
+    "train_gen": 0.4846726655960083,
+    "train_disc": 0.5797533392906189,
+    "loss_d": 0.5797533392906189,
+    "lr_g": 9.999999747378752e-05,
+    "lr_d": 9.999999747378752e-05
+  },
+  "architecture": "compact resource-bounded VITS",
+  "discriminator_training": "scale discriminator active; five period discriminators frozen/skipped, checkpoint keys preserved",
+  "purpose": "Piper/VITS experimental 4 manual G/D steps; not a quality voice",
+  "production_quality": false,
+  "exported": true,
+  "resumed_from": "outputs/piper-training/smoke.ckpt",
+  "resume_scope": "weights-only warm-start; optimizer and step counter restart, not exact training continuation"
+}

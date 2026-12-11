@@ -1,0 +1,45 @@
+{
+  "areas": {
+    "models": {
+      "logical_bytes": 4334124110,
+      "unique_inode_bytes": 4287918061,
+      "files": 810
+    },
+    "outputs": {
+      "logical_bytes": 1332348293,
+      "unique_inode_bytes": 1143035193,
+      "files": 5994
+    },
+    ".venv": {
+      "logical_bytes": 2488130284,
+      "unique_inode_bytes": 2488130284,
+      "files": 44542
+    },
+    "external": {
+      "logical_bytes": 182098787,
+      "unique_inode_bytes": 182098787,
+      "files": 6076
+    },
+    "datasets": {
+      "logical_bytes": 14610188,
+      "unique_inode_bytes": 14610188,
+      "files": 99
+    },
+    "reports": {
+      "logical_bytes": 7788382,
+      "unique_inode_bytes": 7788382,
+      "files": 1284
+    }
+  },
+  "host_snapshot": {
+    "ram_total_mb": 15272.6875,
+    "ram_available_mb": 7386.515625,
+    "swap_used_mb": 2047.56640625,
+    "disk_free_mb": 1634.578125,
+    "cpu_percent": 10.2,
+    "threads": 12,
+    "rss_mb": 23.09765625
+  },
+  "timestamp": 1796999099.4346507,
+  "scope": "Lab only; hardlink savings reflected, sparse-files/filesystem compression not modeled; initial free8.2GiB"
+}

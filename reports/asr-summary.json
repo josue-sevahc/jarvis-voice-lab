@@ -1,0 +1,282 @@
+[
+  {
+    "model_id": "chatterbox-onnx-q4",
+    "voice": "authorized-reference",
+    "n": 17,
+    "wer": 0.25824175824175827,
+    "cer_mean": 0.1118994450182233,
+    "human_validated": false
+  },
+  {
+    "model_id": "espeak",
+    "voice": "pt-br",
+    "n": 1,
+    "wer": 1.0,
+    "cer_mean": 1.0,
+    "human_validated": false
+  },
+  {
+    "model_id": "fish-speech-1.5-cpu",
+    "voice": "authorized-reference",
+    "n": 4,
+    "wer": 0.875,
+    "cer_mean": 0.2976190476190476,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-native",
+    "voice": "pf_dora",
+    "n": 15,
+    "wer": 0.1511627906976744,
+    "cer_mean": 0.06171082896670922,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-native",
+    "voice": "pm_alex",
+    "n": 16,
+    "wer": 0.08379888268156424,
+    "cer_mean": 0.045211032811982965,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-native",
+    "voice": "pm_santa",
+    "n": 15,
+    "wer": 0.18023255813953487,
+    "cer_mean": 0.09416978739245561,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-onnx-fp32",
+    "voice": "pm_alex",
+    "n": 17,
+    "wer": 0.2676767676767677,
+    "cer_mean": 0.1292927109816757,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-onnx-fp32",
+    "voice": "pm_santa",
+    "n": 15,
+    "wer": 0.19767441860465115,
+    "cer_mean": 0.09611303246960286,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-onnx-int8",
+    "voice": "pm_alex",
+    "n": 15,
+    "wer": 0.12790697674418605,
+    "cer_mean": 0.05914256840531728,
+    "human_validated": false
+  },
+  {
+    "model_id": "kokoro-onnx-int8",
+    "voice": "pm_santa",
+    "n": 15,
+    "wer": 0.21511627906976744,
+    "cer_mean": 0.0980876397879671,
+    "human_validated": false
+  },
+  {
+    "model_id": "openvoice-v2",
+    "voice": "017d570fa14e45ef84e62afddc0c693a",
+    "n": 2,
+    "wer": 0.0,
+    "cer_mean": 0.0,
+    "human_validated": false
+  },
+  {
+    "model_id": "openvoice-v2",
+    "voice": "24288b61968b4b849c17f641937000c5",
+    "n": 2,
+    "wer": 0.0,
+    "cer_mean": 0.0,
+    "human_validated": false
+  },
+  {
+    "model_id": "openvoice-v2",
+    "voice": "7ccfd23c004c4e8abb0f8ba67af3446f",
+    "n": 2,
+    "wer": 0.6,
+    "cer_mean": 0.22594793435200905,
+    "human_validated": false
+  },
+  {
+    "model_id": "openvoice-v2",
+    "voice": "fe2a4618cf3a438f9923f40617085434",
+    "n": 15,
+    "wer": 0.1744186046511628,
+    "cer_mean": 0.05695547371677987,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-cadu",
+    "voice": "cadu",
+    "n": 18,
+    "wer": 0.2028985507246377,
+    "cer_mean": 0.05870870313086793,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-cadu-int8",
+    "voice": "cadu",
+    "n": 15,
+    "wer": 0.27906976744186046,
+    "cer_mean": 0.11994952520105388,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-faber",
+    "voice": "faber",
+    "n": 15,
+    "wer": 0.25,
+    "cer_mean": 0.07185441031897873,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-jeff",
+    "voice": "jeff",
+    "n": 15,
+    "wer": 0.37209302325581395,
+    "cer_mean": 0.14191019559570023,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-jeff-int8",
+    "voice": "jeff",
+    "n": 15,
+    "wer": 0.37790697674418605,
+    "cer_mean": 0.1670293814128285,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-miro-int8",
+    "voice": "miro",
+    "n": 15,
+    "wer": 0.29069767441860467,
+    "cer_mean": 0.12277731197028371,
+    "human_validated": false
+  },
+  {
+    "model_id": "piper-training-int8",
+    "voice": "lab-smoke-untrained",
+    "n": 1,
+    "wer": 1.0,
+    "cer_mean": 1.0,
+    "human_validated": false
+  },
+  {
+    "model_id": "qwen-voicedesign-q4",
+    "voice": "assistant",
+    "n": 2,
+    "wer": 0.75,
+    "cer_mean": 0.2857142857142857,
+    "human_validated": false
+  },
+  {
+    "model_id": "qwen-voicedesign-q4",
+    "voice": "formal",
+    "n": 4,
+    "wer": 0.42857142857142855,
+    "cer_mean": 0.25,
+    "human_validated": false
+  },
+  {
+    "model_id": "qwen3-tts-cpp-q8",
+    "voice": "authorized-reference",
+    "n": 1,
+    "wer": 0.5,
+    "cer_mean": 0.2857142857142857,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-cadu",
+    "voice": "cadu",
+    "n": 15,
+    "wer": 0.20348837209302326,
+    "cer_mean": 0.06136445927239771,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-cadu-fp32",
+    "voice": "cadu",
+    "n": 15,
+    "wer": 0.19186046511627908,
+    "cer_mean": 0.05972009972553072,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-faber-fp32",
+    "voice": "faber",
+    "n": 15,
+    "wer": 0.27906976744186046,
+    "cer_mean": 0.09144990238696107,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-jeff",
+    "voice": "jeff",
+    "n": 15,
+    "wer": 0.37790697674418605,
+    "cer_mean": 0.17720852482544042,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-jeff-fp32",
+    "voice": "jeff",
+    "n": 15,
+    "wer": 0.38372093023255816,
+    "cer_mean": 0.16900238371748924,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-kokoro",
+    "voice": "pf_dora",
+    "n": 15,
+    "wer": 0.12209302325581395,
+    "cer_mean": 0.0340034333874601,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-kokoro",
+    "voice": "pm_alex",
+    "n": 15,
+    "wer": 0.14534883720930233,
+    "cer_mean": 0.06375424323918152,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-kokoro",
+    "voice": "pm_santa",
+    "n": 15,
+    "wer": 0.14534883720930233,
+    "cer_mean": 0.06622714745084105,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-miro",
+    "voice": "miro",
+    "n": 15,
+    "wer": 0.25,
+    "cer_mean": 0.10193153288165477,
+    "human_validated": false
+  },
+  {
+    "model_id": "sherpa-training-smoke",
+    "voice": "lab-smoke-untrained",
+    "n": 1,
+    "wer": 1.0,
+    "cer_mean": 1.0,
+    "human_validated": false
+  },
+  {
+    "model_id": "xtts-v2-cpu",
+    "voice": "authorized-reference",
+    "n": 6,
+    "wer": 0.1111111111111111,
+    "cer_mean": 0.023809523809523808,
+    "human_validated": false
+  }
+]

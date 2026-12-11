@@ -1,0 +1,6 @@
+{
+  "exit_code": 124,
+  "compiler": "clang++ -O0 for generated mul_mm.comp.cpp data only",
+  "source_bytes": 76840781,
+  "rest_of_backend": "GCC -O3 unchanged"
+}

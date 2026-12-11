@@ -1,0 +1,17 @@
+{
+  "active": null,
+  "completed": [
+    {
+      "stage": "fish",
+      "exit_code": 124
+    },
+    {
+      "stage": "native-kokoro",
+      "exit_code": 0
+    },
+    {
+      "stage": "asr",
+      "exit_code": 0
+    }
+  ]
+}

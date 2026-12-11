@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Dashboard live hardware",
+    "Model catalog rendering",
+    "Real synthesis, job progress and WAV retrieval",
+    "Preset persistence",
+    "A/B phrase filter and blinded labels",
+    "Human score persistence (automated test value, not human validation)",
+    "Training screen and unavailable capability disclosure",
+    "Benchmark and JSON/CSV report links",
+    "Mobile responsive dashboard"
+  ],
+  "browser_errors": [],
+  "status": "PASS",
+  "human_listening": false
+}

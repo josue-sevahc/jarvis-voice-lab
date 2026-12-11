@@ -1,0 +1,36 @@
+{
+  "status": "TRAINING_SMOKE_PASS",
+  "seconds": 1.5469258869998157,
+  "global_step": 4,
+  "manual_optimization_steps_per_batch": 2,
+  "config": {
+    "batch_size": 1,
+    "segment_size": 8192,
+    "mos_metric": "none",
+    "learning_rate": 0.0001,
+    "inter_channels": 96,
+    "hidden_channels": 96,
+    "filter_channels": 384,
+    "n_layers": 4,
+    "upsample_initial_channel": 128
+  },
+  "checkpoint": "outputs/piper-training/smoke.ckpt",
+  "metrics": {
+    "iters": 1.0,
+    "loss_g": 117.90292358398438,
+    "train_mel": 1.4623692035675049,
+    "train_kl": 49.625511169433594,
+    "train_dur": 1.6262892484664917,
+    "train_fm": 0.03518079221248627,
+    "train_gen": 0.809325098991394,
+    "train_disc": 0.819662868976593,
+    "loss_d": 0.819662868976593,
+    "lr_g": 9.999999747378752e-05,
+    "lr_d": 9.999999747378752e-05
+  },
+  "architecture": "compact resource-bounded VITS",
+  "discriminator_training": "scale discriminator active; five period discriminators frozen/skipped, checkpoint keys preserved",
+  "purpose": "Piper/VITS from scratch; two batches only, not a fine-tune or quality voice",
+  "production_quality": false,
+  "exported": true
+}

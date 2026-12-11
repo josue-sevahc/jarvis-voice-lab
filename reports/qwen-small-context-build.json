@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "context_tokens": 1024,
+  "default_upstream": 4096,
+  "expected_kv_reduction_fraction": 0.75,
+  "graph_weights_unchanged": true,
+  "source_patch": "Only cache capacity changed; this is not upstream default runtime. Reject input/generation beyond context bound."
+}

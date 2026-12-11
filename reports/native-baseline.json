@@ -1,0 +1,21 @@
+{
+  "runtime": "existing Rust/Sherpa release binary",
+  "binary": "\$JARVIS_ROOT/t/release/deps/jarvis_lib-76a56cada3cd2829",
+  "exit_code": -6,
+  "elapsed_seconds": 0.2545506850001402,
+  "peak_process_rss_mb": 29.15234375,
+  "rows": [],
+  "historical_cadu_rtf": [
+    0.3,
+    0.33
+  ],
+  "historical_miro_rtf": [
+    0.24,
+    0.26
+  ],
+  "scope": "5 upstream phrases × 2 speeds × 3 calls; warm statistic is mean of last 2, not lab median over 45",
+  "workspace_write_scope": "\$PROJECT_ROOT",
+  "sibling_rebuilt": false,
+  "status": "FAILED_BINARY_ABORT",
+  "failure": "pre-existing Rust test binary aborts with free(): invalid pointer before any samples; no current native metric available"
+}

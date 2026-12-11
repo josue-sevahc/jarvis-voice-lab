@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "first10_model_ids": [
+    "chatterbox-onnx-q4",
+    "espeak",
+    "espeak",
+    "fish-speech-1.5-cpu",
+    "fish-speech-1.5-cpu",
+    "kokoro-native",
+    "kokoro-native",
+    "kokoro-native",
+    "kokoro-onnx-fp32",
+    "kokoro-onnx-fp32"
+  ],
+  "all_filtered_ids_preserved": 186,
+  "first_page_cards": 30,
+  "no_generation_or_assessment_edits": true,
+  "browser_errors": [],
+  "mobile_no_overflow": true
+}

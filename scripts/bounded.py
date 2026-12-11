@@ -24,9 +24,19 @@ while process.poll() is None:
     if psutil.virtual_memory().available<a.min_free_mb*2**20:reason='RAM floor'
     if reason:
         import signal
+        # Workers deliberately own sessions; include descendants explicitly.
+        try:descendants=psutil.Process(process.pid).children(recursive=True)
+        except psutil.Error:descendants=[]
+        for child in reversed(descendants):
+            try:child.terminate()
+            except psutil.Error:pass
         os.killpg(process.pid,signal.SIGTERM)
         try:process.wait(timeout=5)
         except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
+        _,alive=psutil.wait_procs(descendants,timeout=2)
+        for child in alive:
+            try:child.kill()
+            except psutil.Error:pass
         break
     time.sleep(.1)
 print(f'BOUNDARY: exit={process.returncode} seconds={time.monotonic()-start:.2f} peak_tree_rss_mb={peak/2**20:.2f} stop={reason}',flush=True)

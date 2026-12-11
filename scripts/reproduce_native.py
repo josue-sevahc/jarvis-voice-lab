@@ -42,4 +42,5 @@ def main():
             'workspace_write_scope':str(ROOT),'sibling_rebuilt':False}
     atomic_json(ROOT/'reports/native-baseline.json',report)
     print('NATIVE',p.returncode,len(rows),'rows',round(peak/2**20),'MB',flush=True)
+    if p.returncode or len(rows)!=20:raise RuntimeError(f'Native baseline failed: exit {p.returncode}, {len(rows)} rows; see {logfile.relative_to(ROOT)}')
 if __name__=='__main__':main()

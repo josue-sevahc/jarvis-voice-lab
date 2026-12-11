@@ -1,0 +1,61 @@
+{
+  "tests_passed": true,
+  "ui_passed": true,
+  "api_passed": true,
+  "jarvis_preserved": true,
+  "jarvis_head": "d1ebc4ca8a7d126f0288d05c89900c289f9cc2ee",
+  "python_client_wav_bytes": 221912,
+  "rust_client_wav_bytes": 116268,
+  "stages": [
+    {
+      "stage": "training-variants",
+      "exit_code": 0
+    },
+    {
+      "stage": "conversion-corpus",
+      "exit_code": 0
+    },
+    {
+      "stage": "asr-additional",
+      "exit_code": 0
+    },
+    {
+      "stage": "asr-analysis",
+      "exit_code": 0
+    },
+    {
+      "stage": "inventory",
+      "exit_code": 0
+    },
+    {
+      "stage": "matrix",
+      "exit_code": 0
+    },
+    {
+      "stage": "candidate-matrix",
+      "exit_code": 0
+    },
+    {
+      "stage": "tests",
+      "exit_code": 0
+    },
+    {
+      "stage": "studio-stop",
+      "exit_code": 0
+    },
+    {
+      "stage": "studio-start",
+      "exit_code": 0
+    },
+    {
+      "stage": "ui",
+      "exit_code": 0
+    },
+    {
+      "stage": "api",
+      "exit_code": 0
+    }
+  ],
+  "human_validated": false,
+  "timestamp": 1796944578.6199005
+}

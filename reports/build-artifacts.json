@@ -1,0 +1,117 @@
+{
+  "kept": [
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml.so",
+      "bytes": 56208,
+      "sha256": "e186723de8e56fae297318a4e1d486dc864c88c80d72e1f86c62f9852a88b913"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-base.so",
+      "bytes": 965992,
+      "sha256": "a5e2f392ca54357f481f52b753b30e719e9c886ab92664e28ba8db395992a4aa"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-vulkan.so",
+      "bytes": 33590752,
+      "sha256": "5b25e6a04246bb772287e3a7c1929646f81cb71911f981f90ff1d668ef3f8c51"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-base.so.1.0.0",
+      "bytes": 965992,
+      "sha256": "a5e2f392ca54357f481f52b753b30e719e9c886ab92664e28ba8db395992a4aa"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml.so.1.0.0",
+      "bytes": 56208,
+      "sha256": "e186723de8e56fae297318a4e1d486dc864c88c80d72e1f86c62f9852a88b913"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-vulkan.so.1",
+      "bytes": 33590752,
+      "sha256": "5b25e6a04246bb772287e3a7c1929646f81cb71911f981f90ff1d668ef3f8c51"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-cpu.so.1",
+      "bytes": 1299968,
+      "sha256": "f70118ccd635296aba309ed80b7159e834d3c5b6302a271aa324ecc1959279ee"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml.so.1",
+      "bytes": 56208,
+      "sha256": "e186723de8e56fae297318a4e1d486dc864c88c80d72e1f86c62f9852a88b913"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-vulkan.so.1.0.0",
+      "bytes": 33590752,
+      "sha256": "5b25e6a04246bb772287e3a7c1929646f81cb71911f981f90ff1d668ef3f8c51"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-cpu.so.1.0.0",
+      "bytes": 1299968,
+      "sha256": "f70118ccd635296aba309ed80b7159e834d3c5b6302a271aa324ecc1959279ee"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/qwen-tts",
+      "bytes": 442504,
+      "sha256": "9328b335491ff11241e9a0c1ee2a3851a139f3bed0905a1138d559d5776e595a"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-base.so.1",
+      "bytes": 965992,
+      "sha256": "a5e2f392ca54357f481f52b753b30e719e9c886ab92664e28ba8db395992a4aa"
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libggml-cpu.so",
+      "bytes": 1299968,
+      "sha256": "f70118ccd635296aba309ed80b7159e834d3c5b6302a271aa324ecc1959279ee"
+    }
+  ],
+  "removed_reproducible_intermediates": [
+    {
+      "path": "external/qwentts.cpp/build-vulkan/cmake_install.cmake",
+      "bytes": 2166
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/compile_commands.json",
+      "bytes": 258659
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libyyjson.a",
+      "bytes": 325266
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/Release",
+      "bytes": 391424
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/libqwen-core.a",
+      "bytes": 632340
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/CMakeCache.txt",
+      "bytes": 31539
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/version.h",
+      "bytes": 57
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/ggml",
+      "bytes": 211290359
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/CMakeFiles",
+      "bytes": 1477650
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/Makefile",
+      "bytes": 21012
+    },
+    {
+      "path": "external/qwentts.cpp/build-vulkan/vendor",
+      "bytes": 3303452
+    }
+  ],
+  "recovered_bytes": 217733924,
+  "reason": "Disk budget for final Fish codec; source and build scripts retained, compute binaries unchanged"
+}

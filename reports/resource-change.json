@@ -1,0 +1,5 @@
+{
+  "timestamp": 1796944233.955879,
+  "available_mb": 9563.68359375,
+  "reason_for_reopening": "Host RAM availability rose from around2.3GiB to around9.4GiB without terminating any user process; actual contradictory evidence to prior budget, retry only memory-limited candidate after current serial validations"
+}

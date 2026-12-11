@@ -26,23 +26,40 @@ def score(expected,actual):
             'numeric_normalization':False,'notes':'Punctuation/case normalized; digits vs words remain different. ASR errors are possible.'}
 
 def main():
+    import fcntl
+    lease=(ROOT/'.cache/runtime.lock').open('a')
+    fcntl.flock(lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
     guard(ram_mb=1200)
     from faster_whisper import WhisperModel
     model=WhisperModel(str(ROOT/'models/faster-whisper-base'),device='cpu',compute_type='int8',cpu_threads=2,num_workers=1,local_files_only=True)
+    from voice_lab.registry.models import catalog
+    unready={m["id"] for m in catalog() if m.get("quality_ready") is False}
     chosen={}
     for path in (ROOT/'outputs').glob('*.json'):
         r=read_json(path)
-        if not r.get('text') or r.get('model_id')=='espeak' or 'test-' in path.name:continue
+        if not r.get('text') or (r.get('model_id')=='espeak' or r.get('model_id') in unready) or 'test-' in path.name:continue
         if r.get('preset')!='original':continue
         # One independent transcription per text, model and voice, not all repeated audio.
-        key=(r['model_id'],r.get('voice',''),r['text'])
+        key=(r['model_id'],r.get('voice',''),r['text'],r.get('reference'),r.get('pronunciation_mode','original'))
         chosen.setdefault(key,(path,r))
-    rows=read_json(ROOT/'reports/asr-rows.json',[]);known={r['path'] for r in rows}
+    rows=read_json(ROOT/'reports/asr-rows.json',[]);known={r['path'] for r in rows if 'error' not in r}
+    # Failed earlier attempts remain auditable but can be retried after a fix.
+    failures=[r for r in rows if 'error' in r]
+    if failures:atomic_json(ROOT/'reports/asr-failed-attempts.json',failures)
+    rows=[r for r in rows if 'error' not in r]
     for path,r in chosen.values():
         if r['path'] in known:continue
         t=time.perf_counter()
         try:
-            segments,info=model.transcribe(str(ROOT/r['path']),language='pt',beam_size=3,vad_filter=False,condition_on_previous_text=False)
+            import soundfile as sf
+            import numpy as np
+            from scipy.signal import resample_poly
+            import math
+            pcm,sr=sf.read(ROOT/r['path'],dtype='float32',always_2d=True)
+            pcm=pcm.mean(axis=1)
+            if sr!=16000:
+                divisor=math.gcd(sr,16000);pcm=resample_poly(pcm,16000//divisor,sr//divisor).astype(np.float32)
+            segments,info=model.transcribe(pcm,language='pt',beam_size=3,vad_filter=False,condition_on_previous_text=False)
             actual=' '.join(s.text.strip() for s in segments)
             result={'path':r['path'],'model_id':r['model_id'],'voice':r.get('voice'),'text':r['text'],'transcript':actual,
                     'asr_seconds':time.perf_counter()-t,'asr_model':'Systran/faster-whisper-base INT8 CPU',**score(r['text'],actual)}

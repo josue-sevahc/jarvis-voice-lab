@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "build": "external/qwentts.cpp/build-vulkan",
+  "jobs": 1,
+  "scope": "No global SDK/install; local compiler/header packages; shader compilation can hit shared RAM floor"
+}

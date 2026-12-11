@@ -1,0 +1,89 @@
+[
+  {
+    "voice": "cadu",
+    "input": "models/piper-cadu/pt_BR-cadu-medium.onnx",
+    "output": "models/piper-cadu/sherpa-fp32.onnx",
+    "graph_sha256": "b6209c9383a033139f8d7ef76d0f5b1fa78444012664817f50c1cb3d22d864c0",
+    "graph_unchanged": true,
+    "inference": {
+      "noise_scale": 0.5,
+      "length_scale": 1.0,
+      "noise_w": 0.333
+    },
+    "unsupported_multiscalar_tokens": {
+      "aɪ": [
+        161
+      ],
+      "aʊ": [
+        162
+      ],
+      "ɔɪ": [
+        163
+      ],
+      "eɪ": [
+        164
+      ],
+      "oʊ": [
+        165
+      ]
+    }
+  },
+  {
+    "voice": "faber",
+    "input": "models/piper-faber/pt_BR-faber-medium.onnx",
+    "output": "models/piper-faber/sherpa-fp32.onnx",
+    "graph_sha256": "954f6bc385abf7bbd18ee0d0f5200886b70e06e6a48c912d843fcade8c7e7304",
+    "graph_unchanged": true,
+    "inference": {
+      "noise_scale": 0.5,
+      "length_scale": 1.0,
+      "noise_w": 0.333
+    },
+    "unsupported_multiscalar_tokens": {
+      "aɪ": [
+        161
+      ],
+      "aʊ": [
+        162
+      ],
+      "ɔɪ": [
+        163
+      ],
+      "eɪ": [
+        164
+      ],
+      "oʊ": [
+        165
+      ]
+    }
+  },
+  {
+    "voice": "jeff",
+    "input": "models/piper-jeff/pt_BR-jeff-medium.onnx",
+    "output": "models/piper-jeff/sherpa-fp32.onnx",
+    "graph_sha256": "10ccac86c9e4134e65118b619c8bc1809890371be3c5462b7aea88d3424d8f0c",
+    "graph_unchanged": true,
+    "inference": {
+      "noise_scale": 0.5,
+      "length_scale": 1.0,
+      "noise_w": 0.333
+    },
+    "unsupported_multiscalar_tokens": {
+      "aɪ": [
+        161
+      ],
+      "aʊ": [
+        162
+      ],
+      "ɔɪ": [
+        163
+      ],
+      "eɪ": [
+        164
+      ],
+      "oʊ": [
+        165
+      ]
+    }
+  }
+]

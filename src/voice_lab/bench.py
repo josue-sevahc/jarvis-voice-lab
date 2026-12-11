@@ -39,6 +39,8 @@ def run(model_id,voice='',threads=2,repetitions=3,limit=0,progress=None,cancel=N
         if len(rows)>=3 and all('error' in row for row in rows[-3:]):break
     summary={'id':bid,'model_id':model_id,'voice':voice,'threads':threads,'repetitions':repetitions,'phrases':len(corpus),
              'started':t,'elapsed_seconds':time.time()-t,'cold':rows[0],**summarize(rows)}
+    from .registry.models import get
+    if get(model_id).get('quality_ready') is False:summary['classification']='PIPELINE_SMOKE_ONLY'
     atomic_json(target/'summary.json',summary)
     fields=sorted({k for r in rows for k,v in r.items() if not isinstance(v,(dict,list))})
     with (target/'rows.csv').open('w') as f:

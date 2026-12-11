@@ -22,12 +22,16 @@ for name in ['cadu','faber','jeff']:
     if not target.exists():onnx.save(model,target)
     after=hashlib.sha256(onnx.load(target).graph.SerializeToString()).hexdigest()
     assert before==after
-    tokens='\n'.join(f'{p} {ids[0]}' for p,ids in config['phoneme_id_map'].items())+'\n'
+    # Sherpa's reader accepts one Unicode scalar per token, matching its
+    # converted releases. Multi-scalar legacy diphthongs are not emitted as
+    # a single unit by the Piper character frontend either.
+    tokens='\n'.join(f'{p} {ids[0]}' for p,ids in config['phoneme_id_map'].items() if len(p)==1)+'\n'
     (base/'tokens.txt').write_text(tokens)
     data.append({**old,'id':'sherpa-'+name+'-fp32','runtime':'sherpa-vits','model':target.name,'config':old['model']+'.json','espeak_data':str(ESPEAK_DATA_DIR),
-                 'source':old['source'],'format':'ONNX FP32; metadata added, graph unchanged'})
+                 'source':old['source'],'format':'ONNX FP32; metadata added, graph unchanged','derived_preparation':'sherpa_metadata'})
     records.append({'voice':name,'input':str(original.relative_to(ROOT)),'output':str(target.relative_to(ROOT)),
-                    'graph_sha256':before,'graph_unchanged':before==after,'inference':config.get('inference',{})})
+                    'graph_sha256':before,'graph_unchanged':before==after,'inference':config.get('inference',{}),
+                    'unsupported_multiscalar_tokens':{p:ids for p,ids in config['phoneme_id_map'].items() if len(p)!=1}})
 atomic_json(ROOT/'benchmarks/catalog.json',list({m['id']:m for m in data}.values()))
 atomic_json(ROOT/'reports/runtime-comparison-provenance.json',records)
 print(records)

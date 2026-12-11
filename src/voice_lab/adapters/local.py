@@ -11,7 +11,10 @@ class LocalEngine:
         self.threads=threads
         self.kind=model['runtime']
         base=Path(model['path'])
-        if self.kind=='kokoro-native':
+        if self.kind=='xtts':
+            from .xtts import XttsCPU
+            self.model=XttsCPU(model,threads)
+        elif self.kind=='kokoro-native':
             import torch
             torch.set_num_threads(threads);torch.set_num_interop_threads(1)
             from kokoro import KModel,KPipeline
@@ -28,11 +31,11 @@ class LocalEngine:
             if self.kind=='sherpa-vits':
                 config_path=base/model.get('config',model['model']+'.json')
                 inference=json.loads(config_path.read_text()).get('inference',{}) if config_path.exists() else {}
-                voice=s.OfflineTtsVitsModelConfig(model=str(base/model['model']),tokens=str(base/'tokens.txt'),data_dir=model.get('espeak_data',str(base/'espeak-ng-data')),
+                voice=s.OfflineTtsVitsModelConfig(model=str(base/model['model']),tokens=str(base/model.get('tokens','tokens.txt')),data_dir=model.get('espeak_data',str(base/'espeak-ng-data')),
                     noise_scale=inference.get('noise_scale',.667),noise_scale_w=inference.get('noise_w',.8),length_scale=inference.get('length_scale',1.0))
                 config=s.OfflineTtsModelConfig(vits=voice,num_threads=threads,provider='cpu')
             else:
-                voice=s.OfflineTtsKokoroModelConfig(model=str(base/model['model']),voices=str(base/'voices.bin'),tokens=str(base/'tokens.txt'),data_dir=str(base/'espeak-ng-data'),lang='pt-br')
+                voice=s.OfflineTtsKokoroModelConfig(model=str(base/model['model']),voices=str(base/'voices.bin'),tokens=str(base/model.get('tokens','tokens.txt')),data_dir=str(base/'espeak-ng-data'),lang='pt-br')
                 config=s.OfflineTtsModelConfig(kokoro=voice,num_threads=threads,provider='cpu')
             self.model=s.OfflineTts(s.OfflineTtsConfig(model=config,max_num_sentences=1))
         elif self.kind=='piper':
@@ -59,7 +62,10 @@ class LocalEngine:
 
     def synthesize(self,text,voice,speed,path,reference=None):
         if voice not in self.spec['voices']: raise ValueError('Voice does not belong to selected model')
-        if self.kind=='kokoro-native':
+        if self.kind=='xtts':
+            if speed!=1:raise ValueError('XTTS adapter currently validates speed1 only; use reversible DSP tempo for experiments')
+            x,sr=self.model.synthesize(text,reference)
+        elif self.kind=='kokoro-native':
             import torch
             with torch.inference_mode():
                 chunks=list(self.model(text,voice=self.styles[voice],speed=speed))

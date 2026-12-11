@@ -1,0 +1,702 @@
+{
+  "repository": "https://github.com/josue-sevahc/OpenJarvis",
+  "commit": "a5d7e75c56eef882298f54b265cb41f2fe0561cf",
+  "expected_commit": "a5d7e75c56eef882298f54b265cb41f2fe0561cf",
+  "license": "Apache-2.0",
+  "notice_present": false,
+  "files": [
+    {
+      "path": "src/openjarvis/speech/tts.py",
+      "present": true,
+      "sha256": "075bbd6caf2881970569db52d031316417e4872e0121b59d9827c8427934536d",
+      "lines": 53,
+      "classes": [
+        "TTSResult",
+        "TTSBackend"
+      ],
+      "public_functions": [],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 1,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "src/openjarvis/speech/kokoro_tts.py",
+      "present": true,
+      "sha256": "ae7226cb6664e17f6b30a0ab0de4c7f47b02f0554d5adedf736d9b830e6f8f0e",
+      "lines": 349,
+      "classes": [
+        "KokoroTTSBackend"
+      ],
+      "public_functions": [],
+      "signals": {
+        "RLock": 2,
+        "OrderedDict": 3,
+        "warm": 0,
+        "cache": 8,
+        "cancel": 0,
+        "health": 2,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "src/openjarvis/speech/_tts_discovery.py",
+      "present": true,
+      "sha256": "6408f11c787a3fbf107eb2c10a6fb89dd87fb9c0f486008203f2e339d4d913d6",
+      "lines": 88,
+      "classes": [],
+      "public_functions": [
+        "default_voice_for",
+        "get_tts_backend",
+        "voice_preferences"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 2,
+        "openai": 2,
+        "cartesia": 2,
+        "elevenlabs": 3
+      }
+    },
+    {
+      "path": "src/openjarvis/speech/faster_whisper.py",
+      "present": true,
+      "sha256": "04d3ba91be59356614e86afac1de58e3dca009f5680729bfb9d58c6ab8729271",
+      "lines": 186,
+      "classes": [
+        "FasterWhisperBackend"
+      ],
+      "public_functions": [],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 2,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "src/openjarvis/speech/voice_io.py",
+      "present": true,
+      "sha256": "d027457b15d21a005e238e18daef97d16916d00a17b8b906c7ef8ce0138cba1a",
+      "lines": 150,
+      "classes": [],
+      "public_functions": [
+        "record_until_silence",
+        "play_audio_file",
+        "play_wav"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "src/openjarvis/core/registry.py",
+      "present": true,
+      "sha256": "0c30b38fa49457a48d0c4ca4e9ab70a1fe1eb7230416d4b29a015dec06ead925",
+      "lines": 189,
+      "classes": [
+        "RegistryBase",
+        "ModelRegistry",
+        "EngineRegistry",
+        "MemoryRegistry",
+        "FactStoreRegistry",
+        "AgentRegistry",
+        "ToolRegistry",
+        "RouterPolicyRegistry",
+        "BenchmarkRegistry",
+        "ChannelRegistry",
+        "LearningRegistry",
+        "SkillRegistry",
+        "SpeechRegistry",
+        "CompressionRegistry",
+        "TTSRegistry",
+        "ConnectorRegistry",
+        "MinerRegistry"
+      ],
+      "public_functions": [],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "src/openjarvis/cli/_voice_chat.py",
+      "present": true,
+      "sha256": "6b74c3dd78d8336333350f3ff4817bd3a2e77a2ab90cb81ae78d3e42060cd621",
+      "lines": 398,
+      "classes": [
+        "VoiceSession"
+      ],
+      "public_functions": [
+        "read_voice_input",
+        "record_voice",
+        "speak"
+      ],
+      "signals": {
+        "RLock": 2,
+        "OrderedDict": 0,
+        "warm": 9,
+        "cache": 2,
+        "cancel": 9,
+        "health": 5,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "src/openjarvis/tools/text_to_speech.py",
+      "present": true,
+      "sha256": "696731f566b851426809d2e75e44ebfaa8b34b12e3334bf15c508a0f60ed688d",
+      "lines": 147,
+      "classes": [
+        "TextToSpeechTool"
+      ],
+      "public_functions": [],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 3,
+        "cartesia": 2,
+        "elevenlabs": 1
+      }
+    },
+    {
+      "path": "src/openjarvis/telemetry/instrumented_engine.py",
+      "present": true,
+      "sha256": "ad6ce60f4a7fa34520d4177621767876be7600e9951cb45a34bb7e345fe6427c",
+      "lines": 661,
+      "classes": [
+        "InstrumentedEngine"
+      ],
+      "public_functions": [],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 2,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "docs/user-guide/benchmarks.md",
+      "present": true,
+      "sha256": "36a58ceb551de5e49906b4d326bf6ca55017ff37732ecd638310802799b163f4",
+      "lines": 337
+    },
+    {
+      "path": "tests/server/test_speech_routes.py",
+      "present": true,
+      "sha256": "0786821131a16443b05b71bbb9b4e1c3bdf261d0acc229c473d082e877388860",
+      "lines": 419,
+      "classes": [
+        "LegacyBackend"
+      ],
+      "public_functions": [
+        "mock_speech_backend",
+        "app_with_speech",
+        "client",
+        "test_transcribe_endpoint",
+        "test_transcribe_endpoint_offloads_backend_work",
+        "test_transcribe_endpoint_forwards_hotwords",
+        "test_transcribe_endpoint_ignores_hotwords_for_legacy_backend",
+        "test_transcribe_endpoint_surfaces_backend_error",
+        "test_transcribe_no_file",
+        "test_health_endpoint",
+        "test_health_endpoint_includes_unavailable_reason",
+        "test_health_no_backend",
+        "mock_tts_backend",
+        "test_synthesize_returns_wav",
+        "test_synthesize_honours_request_overrides",
+        "test_synthesize_rejects_empty_text",
+        "test_synthesize_rejects_oversized_text",
+        "test_synthesize_without_backend_returns_501",
+        "test_synthesize_surfaces_backend_failure",
+        "test_synthesize_offloads_backend_work",
+        "test_tts_health_reports_backend",
+        "test_tts_health_without_backend",
+        "test_tts_health_retries_after_unavailable",
+        "test_concurrent_tts_health_requests_share_resolution",
+        "test_concurrent_unavailable_probes_share_attempt_then_retry",
+        "test_invalid_synthesis_does_not_load_tts_backend",
+        "test_voice_id_not_reused_across_backends"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 21,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_faster_whisper.py",
+      "present": true,
+      "sha256": "198e6acaf97fdb57cec04ae349876d8cf7e562e5052bac86b2b39895530e446d",
+      "lines": 240,
+      "classes": [],
+      "public_functions": [
+        "test_faster_whisper_backend_registers",
+        "test_faster_whisper_transcribe",
+        "test_faster_whisper_transcribe_temp_file_reopenable_and_removed",
+        "test_faster_whisper_transcribe_removes_temp_file_on_error",
+        "test_faster_whisper_falls_back_from_unsupported_float16",
+        "test_faster_whisper_missing_dependency_hint_uses_desktop_extra",
+        "test_faster_whisper_health_no_model",
+        "test_faster_whisper_health_captures_load_error",
+        "test_faster_whisper_supported_formats",
+        "test_faster_whisper_hotwords_enable_vad_filter",
+        "test_faster_whisper_older_model_accepts_audio_without_unsupported_hint",
+        "test_faster_whisper_without_hotwords_keeps_defaults"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 4,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/__init__.py",
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "classes": [],
+      "public_functions": [],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_openai_whisper.py",
+      "present": true,
+      "sha256": "b69b6b29318d94220627f2d35b60286a2eb3740a03b4f432b91a66184badfd03",
+      "lines": 63,
+      "classes": [],
+      "public_functions": [
+        "test_openai_whisper_registers",
+        "test_openai_whisper_transcribe",
+        "test_openai_whisper_health",
+        "test_openai_whisper_health_no_key"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 4,
+        "openai": 15,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_elevenlabs_credentials.py",
+      "present": true,
+      "sha256": "c272336161f2b9853e7342564c2d808c0982dfbadebbe77df8c0312ce58b4512",
+      "lines": 140,
+      "classes": [],
+      "public_functions": [
+        "test_key_whitespace_is_normalized_before_request",
+        "test_whitespace_only_key_is_unconfigured",
+        "test_invalid_key_is_rejected_without_revealing_it",
+        "test_request_errors_do_not_reveal_keys",
+        "test_status_errors_keep_status_without_provider_body",
+        "test_invalid_voice_response_hides_provider_diagnostics",
+        "test_malformed_voice_entries_are_rejected"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 1,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 11
+      }
+    },
+    {
+      "path": "tests/speech/test_config.py",
+      "present": true,
+      "sha256": "413c31862d2cf8a60ff530a4337268f40291f3d813ba9d8850cdfb33d8527c18",
+      "lines": 26,
+      "classes": [],
+      "public_functions": [
+        "test_speech_config_defaults",
+        "test_jarvis_config_has_speech",
+        "test_jarvis_system_has_speech_backend"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_voice_io.py",
+      "present": true,
+      "sha256": "09dd03a0728d708230a40358c91eb566588ad3833c12839305e57b2abafc5620",
+      "lines": 105,
+      "classes": [
+        "_FakeStream"
+      ],
+      "public_functions": [
+        "test_initial_silence_stops_at_startup_timeout",
+        "test_post_speech_uses_normal_silence_window",
+        "test_play_audio_file_uses_the_decoded_sample_rate",
+        "test_play_audio_file_does_not_treat_decode_failures_as_raw_pcm",
+        "test_play_audio_file_stops_on_failure_or_interrupt"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_elevenlabs_error_propagation.py",
+      "present": true,
+      "sha256": "7d54d881e762bc6104bcca85ef1982beb9a669e6ea342fd852e3c8a7d25d3feb",
+      "lines": 136,
+      "classes": [
+        "SpeechAgent",
+        "UnreadableAudio",
+        "BrokenStream"
+      ],
+      "public_functions": [
+        "test_tool_events_and_persisted_trace_keep_credentials_private",
+        "test_audio_read_failure_has_a_safe_logged_traceback",
+        "test_httpx_transport_failures_do_not_escape_with_credentials"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 7
+      }
+    },
+    {
+      "path": "tests/speech/test_voice_selection.py",
+      "present": true,
+      "sha256": "6efc67cc0e12b87685ff213b3aae6f5139132c3b4d00571cce1a473926952b27",
+      "lines": 157,
+      "classes": [
+        "_Speech",
+        "_Config",
+        "_Backend",
+        "_Console",
+        "HealthyBackend",
+        "Backend",
+        "Console"
+      ],
+      "public_functions": [
+        "test_configured_voice_used_for_its_own_backend",
+        "test_kokoro_voice_never_leaks_to_other_backends",
+        "test_openai_fallback_gets_a_voice_openai_accepts",
+        "test_cartesia_voice_routes_back_to_cartesia_only",
+        "test_elevenlabs_fallback_uses_george_replacement",
+        "test_zero_speed_is_not_silently_rewritten",
+        "test_warning_emitted_once_per_backend",
+        "test_configured_backend_is_tried_before_healthy_fallbacks",
+        "test_synthesis_failure_falls_back_without_retrying_or_leaking_voice"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 3,
+        "openai": 11,
+        "cartesia": 8,
+        "elevenlabs": 2
+      }
+    },
+    {
+      "path": "tests/speech/test_voice_streaming.py",
+      "present": true,
+      "sha256": "81ca99e35204fd5c356cdc0bd42b09906847629e61fc7710c3f323bec97366c5",
+      "lines": 347,
+      "classes": [
+        "_Speech",
+        "_Config",
+        "_Console",
+        "_Backend",
+        "SttBackend",
+        "BlockingBackend",
+        "TrackingBackend",
+        "BusyBackend",
+        "BusyBackend"
+      ],
+      "public_functions": [
+        "test_split_merges_short_fragments_into_the_next_sentence",
+        "test_split_keeps_text_without_sentence_breaks_whole",
+        "test_speak_plays_every_chunk_in_order",
+        "test_speak_stops_without_fallback_when_a_later_chunk_fails",
+        "test_warm_up_loads_stt_model_and_local_tts_voice",
+        "test_warm_up_never_calls_billed_tts_backends",
+        "test_playback_failure_cancels_remaining_synthesis",
+        "test_prefetch_is_limited_to_one_pending_chunk",
+        "test_next_reply_waits_for_an_inflight_request_from_a_failed_reply",
+        "test_cancelled_generation_exits_while_another_request_owns_the_slot"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 5,
+        "cache": 0,
+        "cancel": 10,
+        "health": 0,
+        "openai": 1,
+        "cartesia": 1,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_deepgram.py",
+      "present": true,
+      "sha256": "1b8eeb3a2e485f5af0fa1b95f6cf7476af004e8be5499632bc3143547cf8ab30",
+      "lines": 61,
+      "classes": [],
+      "public_functions": [
+        "test_deepgram_registers",
+        "test_deepgram_transcribe",
+        "test_deepgram_health",
+        "test_deepgram_health_no_key"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 4,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_discovery.py",
+      "present": true,
+      "sha256": "e5b18c682bcad89f2e31626c75cec3ba79b5878ce9f4f155077f99631f7e8f66",
+      "lines": 104,
+      "classes": [],
+      "public_functions": [
+        "test_get_speech_backend_explicit",
+        "test_get_speech_backend_returns_none_if_nothing_available",
+        "test_auto_discovery_priority",
+        "test_auto_discovery_skips_unhealthy_backend",
+        "test_auto_discovery_continues_when_health_check_raises",
+        "test_explicit_unhealthy_backend_is_unavailable"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 20,
+        "openai": 4,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    },
+    {
+      "path": "tests/speech/test_tts_backends.py",
+      "present": true,
+      "sha256": "533fcc034decfac16cd641c3c6ca11ca44afdfd24ea06c60205e25a6bda77f84",
+      "lines": 978,
+      "classes": [
+        "_FakeKModel",
+        "_Resp",
+        "FakeKPipeline",
+        "FakeKModel",
+        "FakeKModel",
+        "FakeKPipeline",
+        "FakeKModel",
+        "FakeKPipeline",
+        "FakeKModel",
+        "FakeKPipeline",
+        "FakeKModel",
+        "FakeKPipeline",
+        "FakeKModel",
+        "FakeKPipeline",
+        "FakeKModel",
+        "FakeKPipeline",
+        "Finder",
+        "FakeKPipeline",
+        "SlowModel",
+        "FakeKPipeline"
+      ],
+      "public_functions": [
+        "test_tts_result_dataclass",
+        "test_tts_result_save",
+        "test_cartesia_registered",
+        "test_cartesia_synthesize",
+        "test_cartesia_default_model_is_current",
+        "test_cartesia_model_env_override",
+        "test_cartesia_request_sends_current_model_and_api_version",
+        "test_kokoro_registered",
+        "test_kokoro_health_false_without_package",
+        "test_kokoro_lang_for_voice_mandarin",
+        "test_kokoro_lang_for_voice_english_and_other_languages",
+        "test_kokoro_lang_for_voice_unknown_falls_back_to_english",
+        "test_kokoro_available_voices_includes_mandarin_and_english",
+        "test_kokoro_missing_chinese_deps_gives_actionable_error",
+        "test_kokoro_pipeline_cached_per_language",
+        "test_kokoro_passes_repo_id_explicitly",
+        "test_kokoro_pipeline_cache_is_thread_safe",
+        "test_kokoro_pipeline_cache_evicts_lru_and_cleans_up",
+        "test_kokoro_pipeline_cache_size_must_be_positive",
+        "test_kokoro_synthesize_routes_voice_to_correct_language",
+        "test_kokoro_reuses_model_and_honors_path_and_device",
+        "test_kokoro_tolerates_unloadable_spacy_for_non_english_voices",
+        "test_kokoro_degraded_import_gives_actionable_english_error",
+        "test_kokoro_restores_spacy_after_non_import_error",
+        "test_kokoro_fallback_does_not_publish_spacy_to_other_threads",
+        "test_concurrent_kokoro_imports_do_not_leave_a_fake_spacy_module",
+        "test_kokoro_preserves_healthy_spacy_when_another_dependency_is_missing",
+        "test_kokoro_health_and_pipeline_share_one_model",
+        "test_kokoro_unloadable_spacy_stub_is_removed_if_kokoro_still_fails",
+        "test_kokoro_missing_package_leaves_spacy_alone",
+        "test_kokoro_health_does_not_build_english_pipeline",
+        "test_openai_tts_registered",
+        "test_openai_tts_synthesize",
+        "test_elevenlabs_registered",
+        "test_elevenlabs_health_requires_key",
+        "test_elevenlabs_default_uses_george_replacement",
+        "test_elevenlabs_synthesize_mp3",
+        "test_elevenlabs_synthesize_wav_wraps_pcm",
+        "test_elevenlabs_ignores_kokoro_voice_ids",
+        "test_elevenlabs_explicit_voice_takes_precedence",
+        "test_elevenlabs_speed_is_clamped",
+        "test_elevenlabs_missing_key_raises"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 10,
+        "cancel": 0,
+        "health": 19,
+        "openai": 10,
+        "cartesia": 17,
+        "elevenlabs": 34
+      }
+    },
+    {
+      "path": "tests/speech/test_stubs.py",
+      "present": true,
+      "sha256": "1a82901da1328ce5e27886993230ccab51f7c6448b911f2173362a96dfda932a",
+      "lines": 32,
+      "classes": [],
+      "public_functions": [
+        "test_transcription_result",
+        "test_segment",
+        "test_speech_backend_is_abstract"
+      ],
+      "signals": {
+        "RLock": 0,
+        "OrderedDict": 0,
+        "warm": 0,
+        "cache": 0,
+        "cancel": 0,
+        "health": 0,
+        "openai": 0,
+        "cartesia": 0,
+        "elevenlabs": 0
+      }
+    }
+  ],
+  "reused_code": [
+    "src/openjarvis/speech/tts.py"
+  ],
+  "adapted_concepts": [
+    "registry",
+    "lazy loading",
+    "bounded model cache",
+    "inference lock",
+    "sentence segmentation",
+    "telemetry"
+  ],
+  "cloud_fallback_imported": false
+}

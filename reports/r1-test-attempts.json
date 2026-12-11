@@ -1,0 +1,20 @@
+[
+  {
+    "status": "PASS",
+    "tests": 17,
+    "stage": "before latest training parameterization"
+  },
+  {
+    "status": "FAIL",
+    "passed": 12,
+    "failed": 5,
+    "cause": "Suite accidentally launched while browser owned neural lease; lock rejected all competing workers. No concurrent neural inference ran. Repeat serially after browser exit.",
+    "log": "reports/logs/r1-pytest-final.log"
+  },
+  {
+    "status": "PASS",
+    "tests": 18,
+    "stage": "serial final source, browser afterwards",
+    "log": "reports/logs/r1-pytest-serial.log"
+  }
+]

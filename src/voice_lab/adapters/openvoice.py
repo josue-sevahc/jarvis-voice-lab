@@ -11,9 +11,14 @@ class OpenVoiceConverter:
         import torch
         torch.set_num_threads(threads);torch.set_num_interop_threads(1)
         sys.path.insert(0,str(ROOT/'external/OpenVoice'))
-        from openvoice.api import ToneColorConverter
+        from openvoice.api import ToneColorConverter,OpenVoiceBaseClass
         base=Path(model['path'])
-        self.converter=ToneColorConverter(str(base/'converter/config.json'),device='cpu',enable_watermark=False)
+        # Pinned upstream forwards enable_watermark to a base that rejects it.
+        # Initialize that same base explicitly; do not download wavmark weights.
+        self.converter=ToneColorConverter.__new__(ToneColorConverter)
+        OpenVoiceBaseClass.__init__(self.converter,str(base/'converter/config.json'),device='cpu')
+        self.converter.watermark_model=None
+        self.converter.version=getattr(self.converter.hps,'_version_','v1')
         state=torch.load(base/'converter/checkpoint.pth',map_location='cpu',weights_only=True)
         missing,unexpected=self.converter.model.load_state_dict(state['model'],strict=False)
         if missing or unexpected:raise ValueError(f'Checkpoint keys differ: {missing}, {unexpected}')

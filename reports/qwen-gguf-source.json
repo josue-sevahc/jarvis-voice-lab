@@ -1,0 +1,47 @@
+{
+  "repo": "TeALO/qwen3-tts-gguf",
+  "revision": "ee2fe152f14b4ec8b06c393969c3416246366833",
+  "license": "apache-2.0",
+  "files": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "970c57770f060715dc9acc8adadaba3142e10c52",
+      "size": 1706
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "cb6f75e1b0fd65fc0e9a61f7cacbdd4b7035fe40",
+      "size": 1816
+    },
+    {
+      "rfilename": "qwen3-tts-0.6b-q8_0.gguf",
+      "blobId": "6bd63a3fdc62fd9dc753c9f23b9666357cf6eb52",
+      "size": 1342925920,
+      "lfs": {
+        "sha256": "c6ed09d25e6ce06d5804233fcce3f0c62661cc12ab5549bc25edf3d61f0dd4f8",
+        "size": 1342925920,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "qwen3-tts-1.7b-q8_0.gguf",
+      "blobId": "c6684487c8c33a63d3dd56562ebe462f598800d5",
+      "size": 2456624224,
+      "lfs": {
+        "sha256": "7ee60a8ef92bb05d8f74192adc4a077594d30b00f929694ebc944eaa7f6dfbbc",
+        "size": 2456624224,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "qwen3-tts-tokenizer-f16.gguf",
+      "blobId": "079e6bf02024cf4e4969afc1be1bf93286d6f187",
+      "size": 273327360,
+      "lfs": {
+        "sha256": "ce396a0115b9e86c15c6a135c519952e3fcc7aaab91802fff0173d75f027eabb",
+        "size": 273327360,
+        "pointerSize": 134
+      }
+    }
+  ]
+}

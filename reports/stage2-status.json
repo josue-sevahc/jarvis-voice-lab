@@ -1,0 +1,35 @@
+{
+  "active": null,
+  "completed": [
+    {
+      "stage": "finalists",
+      "exit_code": 0,
+      "log": "reports/logs/stage2-finalists.log"
+    },
+    {
+      "stage": "native",
+      "exit_code": 0,
+      "log": "reports/logs/stage2-native.log"
+    },
+    {
+      "stage": "openvoice",
+      "exit_code": 1,
+      "log": "reports/logs/stage2-openvoice.log"
+    },
+    {
+      "stage": "chatterbox",
+      "exit_code": 0,
+      "log": "reports/logs/stage2-chatterbox.log"
+    },
+    {
+      "stage": "qwen",
+      "exit_code": 0,
+      "log": "reports/logs/stage2-qwen.log"
+    },
+    {
+      "stage": "piper-training",
+      "exit_code": 1,
+      "log": "reports/logs/stage2-piper-training.log"
+    }
+  ]
+}

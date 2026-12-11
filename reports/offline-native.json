@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "internet_transmission_syscalls": [],
+  "socket_creation_syscalls": [
+    "1098534 socket(AF_INET6, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 4"
+  ],
+  "trace": "reports/logs/offline-network.strace",
+  "scope": "Piper Cadu CPU actual worker and descendants, load plus one dynamic synthesis; not a universal proof for every candidate",
+  "stderr": ""
+}

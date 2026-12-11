@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -42,6 +43,8 @@ class Synthesis(BaseModel):
     segment:bool=True
     pause_ms:int=Field(default=120,ge=0,le=2000)
     reference:str|None=None
+    pronunciation_mode:str="original"
+    seed:int=Field(default=42,ge=0,le=2147483647)
 
 class Benchmark(BaseModel):
     model_id:str='sherpa-cadu'
@@ -54,11 +57,17 @@ class Benchmark(BaseModel):
 @app.get('/')
 def home():return FileResponse(ROOT/'studio/index.html')
 
+@app.get('/studio/r1.js')
+def studio_extension():return FileResponse(ROOT/'studio/r1.js',media_type='application/javascript')
+
 @app.get('/health')
 def health():return {'status':'ok',**runtime.health(),'resources':snapshot(),'network_required':False}
 
 @app.get('/hardware')
 def hardware():return {'static':read_json(ROOT/'reports/hardware.json',{}),'live':snapshot()}
+
+@app.get('/mission')
+def mission():return read_json(ROOT/'reports/progress.json',{'percent':0,'basis':'Checkpoint unavailable'})
 
 @app.get('/models')
 def models():return listing()
@@ -69,7 +78,7 @@ def voices():return [{'model_id':m['id'],'voice':v,'installed':m['installed']} f
 @app.post('/models/{model_id}/prepare',status_code=202)
 def model_prepare(model_id:str):
     get(model_id)
-    return jobs.submit('prepare',lambda p,c:prepare(model_id))
+    return jobs.submit('prepare',lambda p,c:prepare(model_id,cancel_event=c))
 
 @app.post('/models/{model_id}/load',status_code=202)
 def model_load(model_id:str):
@@ -87,6 +96,23 @@ def synthesize(body:Synthesis):
     get(body.model_id)
     return jobs.submit('synthesize',lambda p,c:runtime.synthesize(**body.model_dump(),request_id=c.job_id,cancel_event=c))
 
+class Design(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    text:str=Field(min_length=1,max_length=600)
+    style:str='formal'
+    device:str='CPU'
+    description:str|None=Field(default=None,max_length=1000)
+
+@app.post('/design',status_code=202)
+def voice_design(body:Design):
+    from .design import generate,STYLES
+    available={r['device'] for r in read_json(ROOT/'reports/voice-design.json',{}).get('rows',[])}
+    if not (ROOT/'models/qwen-voicedesign/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf').is_file():raise ValueError('Voice Design weights retired for disk; prepare known artifacts first')
+    if body.device not in available or body.style not in STYLES:raise ValueError('Choose a validated device and style')
+    def work(p,c):
+        runtime.unload();return generate(**body.model_dump(),cancel_event=c)
+    return jobs.submit('voice-design',work)
+
 @app.post('/batch',status_code=202)
 def batch(body:list[Synthesis]):
     if not 1<=len(body)<=50:raise ValueError('Batch size 1–50')
@@ -94,7 +120,7 @@ def batch(body:list[Synthesis]):
         result=[]
         for i,item in enumerate(body):
             if c.is_set():break
-            result.append(runtime.synthesize(**item.model_dump()));p(i+1,len(body))
+            result.append(runtime.synthesize(**item.model_dump(),cancel_event=c));p(i+1,len(body))
         return result
     return jobs.submit('batch',work)
 
@@ -116,7 +142,7 @@ class Conversion(BaseModel):
 def convert(body:Conversion):
     from .references import authorized
     inside(body.source,'outputs');authorized(body.reference)
-    return jobs.submit('convert',lambda p,c:runtime.convert(**body.model_dump()))
+    return jobs.submit('convert',lambda p,c:runtime.convert(**body.model_dump(),cancel_event=c))
 
 @app.get('/jobs/{jid}')
 def job(jid:str):
@@ -133,12 +159,36 @@ def job_chunks(jid:str):
 def cancel(jid:str):return jobs.cancel(jid)
 
 @app.get('/results')
-def results(limit:int=2000):
-    if not 1<=limit<=5000:raise ValueError('Result limit 1–5000')
-    return [read_json(p) for p in sorted((ROOT/'outputs').glob('*.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:limit]]
+def results(limit:int=5000):
+    from .recordings import listing as recording_list
+    if not 1<=limit<=10000:raise ValueError('Result limit 1–10000')
+    return recording_list()[:limit]
+
+@app.get('/phrases')
+def corpus_phrases():
+    from .recordings import phrases
+    return phrases()
+
+@app.get('/pronunciation')
+def pronunciation_dictionary():
+    from .pronunciation import dictionary
+    return dictionary()
+
+@app.post('/pronunciation')
+def pronunciation_save(body:dict):
+    from .pronunciation import save
+    return save(body)
+
+@app.post('/pronunciation/preview')
+def pronunciation_preview(body:dict):
+    from .pronunciation import transform
+    text=body.get('text','')
+    if not isinstance(text,str) or not 1<=len(text)<=12000:raise ValueError('Text 1–12000 required')
+    return transform(text,body.get('mode','normalized'),body.get('model_id',''))
 
 @app.get('/reports')
 def reports():return {'benchmarks':summaries(),'research':read_json(ROOT/'reports/candidate-research.json',[]),'ranking':read_json(ROOT/'reports/ranking.json',{}),
+                     'feasibility':read_json(ROOT/'reports/candidate-matrix.json',[]),
                      'intelligibility':read_json(ROOT/'reports/asr-summary.json',[]),'training':read_json(ROOT/'reports/piper-training.json',{}),'conversion':read_json(ROOT/'reports/openvoice.json',{})}
 
 @app.get('/files/{path:path}')
@@ -174,33 +224,82 @@ async def upload(file:UploadFile=File(...),rights:str=Form(...),consent:bool=For
 def dataset(body:dict):
     return jobs.submit('dataset',lambda p,c:prepare_dataset(body.get('items',[]),body.get('name','demo')))
 
+@app.post('/references/segment')
+def segment_reference(body:dict):
+    from .references import segment_reference as segment
+    return segment(body.get('reference',''),float(body.get('start',0)),float(body.get('end',0)),body.get('text',''),bool(body.get('normalize',False)))
+
+@app.post('/references/transcribe',status_code=202)
+def reference_transcribe(body:dict):
+    from .transcription import propose
+    from .references import authorized
+    ref=body.get('reference','');authorized(ref)
+    return jobs.submit('transcription',lambda p,c:propose(ref,c))
+
+@app.post('/training/run',status_code=202)
+def training_run(body:dict):
+    from .training import run_action
+    action=body.get('action')
+    if action not in ['smoke','resume','export','variants']:raise ValueError('Unknown fixed training action')
+    return jobs.submit('training-'+action,lambda p,c:run_action(action,c,p,body.get('dataset','synthetic-kokoro'),body.get('steps',4)))
+
 @app.get('/datasets')
 def datasets():return [{'path':str(p.parent.relative_to(ROOT)),**read_json(p)} for p in (ROOT/'datasets').glob('*/manifest.json')]
 
 @app.get('/training-state')
 def training_state():
     logs={}
-    for name in ['stage2-piper-training.log','piper-export.log','monotonic-build.log']:
+    for name in ['training-ui-smoke.log','training-ui-resume.log','training-ui-export.log','training-ui-variants.log','stage2-piper-training.log','phase3-training.log','training-retry.log','piper-export.log','monotonic-build.log']:
         path=ROOT/'reports/logs'/name
         if path.exists():
             with path.open('rb') as f:
                 f.seek(max(0,path.stat().st_size-6000));logs[name]=f.read().decode('utf-8',errors='replace')
-    return {'result':read_json(ROOT/'reports/piper-training.json',{}),'export':read_json(ROOT/'reports/piper-export.json',{}),'logs':logs}
+    return {'result':read_json(ROOT/'reports/piper-training.json',{}),'export':read_json(ROOT/'reports/piper-export.json',{}),'logs':logs,
+            'experiments':[{'path':str(p.parent.relative_to(ROOT)),**read_json(p)} for p in (ROOT/'outputs').glob('piper-training*/training.json')]}
 
 @app.post('/ratings/{rid}')
 def rate(rid:str,body:dict):
-    inside(ROOT/'outputs'/f'{rid}.json','outputs')
-    if not rid.isalnum() or not (ROOT/'outputs'/f'{rid}.json').exists():raise ValueError('Unknown result')
-    if not isinstance(body.get('score'),int) or not 1<=body['score']<=5:raise ValueError('Score 1–5 required')
-    data=read_json(ROOT/'reports/ratings.json',{})
-    data[rid]={'score':body['score'],'favorite':bool(body.get('favorite')),'finalist':bool(body.get('finalist')),'notes':str(body.get('notes',''))[:2000]}
-    atomic_json(ROOT/'reports/ratings.json',data);return data[rid]
+    from .evaluations import update
+    return update(rid,body)
 
 @app.get('/ratings')
-def ratings():return read_json(ROOT/'reports/ratings.json',{})
+def ratings():
+    from .evaluations import load
+    return load()
+
+@app.get('/evaluation-markers')
+def evaluation_markers():
+    from .evaluations import MARKERS
+    return MARKERS
+
+@app.get('/export/evaluations')
+def export_evaluations(format:str='json'):
+    from .reporting import export
+    from fastapi.responses import Response
+    data=export(format)
+    return Response(data,media_type='text/csv' if format=='csv' else 'application/json',headers={'Content-Disposition':f'attachment; filename="voice-evaluations.{format}"'})
+
+@app.get('/human-reports')
+def human_reports():
+    from .reporting import consolidate
+    return consolidate()
+
+@app.get('/experiments')
+def experiments():return [read_json(p) for p in (ROOT/'.private/experiments').glob('*.json')]
+
+@app.post('/experiments')
+def save_experiment(body:dict):
+    name=body.get('name','').strip()
+    if not 1<=len(name)<=100:raise ValueError('Experiment name required')
+    ids=body.get('result_ids',[])
+    if not ids or len(ids)>100 or any(not re.fullmatch(r'[A-Za-z0-9_-]{1,96}',i) or not (ROOT/'outputs'/f'{i}.json').exists() for i in ids):raise ValueError('Valid result IDs required')
+    rows=[read_json(ROOT/'outputs'/f'{i}.json') for i in ids]
+    rid=uuid.uuid4().hex
+    result={'id':rid,'name':name,'results':rows,'schema_version':1,'reproduce':'Parameters retained per result; original authorized references must remain local. No inherited assessment.'}
+    atomic_json(ROOT/'.private/experiments'/f'{rid}.json',result);return result
 
 @app.get('/capabilities')
 def capabilities():return {'tts':True,'dsp':True,'batch':True,'benchmark':True,'reference_import':True,'dataset_preparation':True,
-    'voice_design':{'supported':False,'reason':'No validated local voice-design engine yet'},
-    'training':{'supported':False,'reason':'Dataset preparation available. Bounded experimental training is run by scripts/train_piper.py; state/export/logs shown below, no unrestricted browser training launcher.'},
+    'voice_design':{'supported':bool(read_json(ROOT/'reports/voice-design.json',{}).get('rows')) and (ROOT/'models/qwen-voicedesign/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf').is_file(),'devices':sorted({r['device'] for r in read_json(ROOT/'reports/voice-design.json',{}).get('rows',[])}),'reason':'CPU/Vulkan validated; weights may be retired for serial storage. Prepare with scripts/prepare_extras.py voice-design before generation. Original fictional voice, not reference cloning.'},
+    'training':{'supported':True,'reason':'Fixed guarded CPU actions: compact smoke, checkpoint warm-start, ONNX export and INT8/Sherpa checks. No quality voice claim; current RAM/disk guards apply.'},
     'voice_conversion':{'supported':(ROOT/'models/OpenVoiceV2/converter/checkpoint.pth').exists() and (ROOT/'reports/openvoice.json').exists(),'reason':'OpenVoice V2 requires installed checkpoint, dependencies, authorized reference and validated smoke'}}

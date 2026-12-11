@@ -1,0 +1,162 @@
+[
+  {
+    "candidate": "Piper Cadu/Jeff/Faber",
+    "code": "piper-tts1.9",
+    "weights": "Official original FP32",
+    "license": "GPL runtime; individual model/data terms",
+    "status": "BENCHMARK_PASS",
+    "evidence": "reports/raw; finalist-experiments.json",
+    "notes": "15 phrases x3; finalist Cadu x10. Graph-matched runtime comparisons distinct from converted INT8.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Sherpa Cadu/Miro/Jeff",
+    "code": "sherpa1.13.8",
+    "weights": "Official converted INT8, Cadu/Miro read-only installed",
+    "license": "Apache runtime; Miro conflicting NC/ND vs NC/SA gate",
+    "status": "BENCHMARK_PASS",
+    "evidence": "reports/raw",
+    "notes": "Latest2.0.4 frontend failed and was pinned back; historical Rust separate. Miro license gate.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Kokoro Sherpa/direct ONNX/native",
+    "code": "sherpa1.13.8,kokoro-onnx0.6.1,kokoro0.9.4",
+    "weights": "Kokoro82M: INT8/FP32/PyTorch",
+    "license": "Apache2 weights, wrappers/dependencies separately",
+    "status": "BENCHMARK_PASS",
+    "evidence": "reports/raw",
+    "notes": "Alex/Santa/Dora native and Sherpa x45; direct ONNX Alex/Santa x45. Different representations not equivalent weights.",
+    "human_validated": false
+  },
+  {
+    "candidate": "DSP presets",
+    "code": "FFmpeg rubberband",
+    "weights": "No learned weights",
+    "license": "FFmpeg/dependency build terms",
+    "status": "PASS",
+    "evidence": "reports/finalist-experiments.json",
+    "notes": "Six non-original presets x3 measured DSP transforms; source reused only to isolate DSP. No fake TTS speedup.",
+    "human_validated": false
+  },
+  {
+    "candidate": "OpenVoice V2",
+    "code": "Pinned official PyTorch source",
+    "weights": "Official V2 converter",
+    "license": "MIT + authorized reference",
+    "status": "PASS",
+    "evidence": "reports/openvoice.json; conversion-benchmark.json",
+    "notes": "Six initial conversions plus principal corpus when available; conditioning cache measured, source TTS excluded from conversion RTF.",
+    "human_validated": false
+  },
+  {
+    "candidate": "RVC / Applio",
+    "code": "Selected maintained Applio3.7.2",
+    "weights": "No authorized identity-specific trained model",
+    "license": "MIT code; voice model rights separate",
+    "status": "NOT_EXECUTED_REQUIRED_ARTIFACT",
+    "evidence": "reports/candidate-research.json",
+    "notes": "RVC is not zero-shot; did not execute unknown community voice pickle or claim no-CPU incompatibility.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Chatterbox multilingual ONNX",
+    "code": "Local ORT autoregressive adapter",
+    "weights": "Official community mixed ONNX Q4",
+    "license": "MIT weights/card",
+    "status": "BENCHMARK_PASS",
+    "evidence": "reports/chatterbox.json",
+    "notes": "3 real smokes +45 warm corpus samples. No equivalence to PT-BR V3 fine-tune.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Chatterbox PT-BR V3",
+    "code": "Official Resemble variant researched",
+    "weights": "T3 ~2GB +S3gen ~1GB +companions",
+    "license": "MIT",
+    "status": "NOT_EXECUTED_RESOURCE_BUDGET",
+    "evidence": "reports/candidate-research.json",
+    "notes": "Retained prepared Chatterbox multilingual ONNX and tested real reference conditioning. Additional PT-BR V3 weights~3GB do not fit the remaining serial storage budget; not equivalent variants.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Fish Speech1.5",
+    "code": "Official v1.5.1 tag",
+    "weights": "Official1.5 LM+Firefly codec",
+    "license": "Code Apache2, weights CC-BY-NC-SA4",
+    "status": "SMOKE_PASS",
+    "evidence": "reports/fish-attempts.json; logs/final-fish.log; logs/fish-optimized.log",
+    "notes": "Three BF16 smokes RTF42–59; R1 FP32 CPU three smokes RTF7.7–8.1, no compile. Valid audio and metadata preserved; weights retired/recoverable to admit serial XTTS. Not S2-Pro.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Fish S2-Pro/current",
+    "code": "Current official source researched",
+    "weights": "10.26GB weights",
+    "license": "See current card",
+    "status": "INVIABLE_CURRENT_STORAGE",
+    "evidence": "reports/candidate-research.json",
+    "notes": "Weights alone exceed initial8.2GiB free disk; older1.5 alternative evaluated instead.",
+    "human_validated": false
+  },
+  {
+    "candidate": "XTTS v2",
+    "code": "Maintained coqui-tts0.28 installed",
+    "weights": "Official pinned model1.87GB, installed local CPU adapter",
+    "license": "CPML weights",
+    "status": "SMOKE_PASS",
+    "evidence": "reports/xtts-feasibility.json",
+    "notes": "Three actual CPU smokes after torchcodec/six preparation. Persistent worker adapter and matched authorized references in R1; CPML is a separate license gate. Prior disk/RAM failures retained as history.",
+    "human_validated": false
+  },
+  {
+    "candidate": "F5-TTS Cataldir PT-BR",
+    "code": "Official requested fork researched",
+    "weights": "Referenced checkpoint HTTP401",
+    "license": "Unverified inaccessible checkpoint terms",
+    "status": "NOT_EXECUTED_INACCESSIBLE_WEIGHTS",
+    "evidence": "reports/candidate-research.json",
+    "notes": "Source and README do not replace accessible trained weights; no fabricated result.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Qwen3-TTS0.6B Q8 GGUF",
+    "code": "predict-woo CPU C++",
+    "weights": "Pinned TeALO GGUF +tokenizer",
+    "license": "Apache2 weights, MIT runtime",
+    "status": "SMOKE_PASS",
+    "evidence": "reports/qwen.json",
+    "notes": "Three authorized-reference clones. Cold CLI totals include load, not a warm persistent benchmark; weights retired/recoverable.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Qwen VoiceDesign1.7B Q4",
+    "code": "Serveurperso C++ CPU/Vulkan compiled",
+    "weights": "Pinned VoiceDesignQ4 +tokenizerQ4; successful R1 then retired/recoverable",
+    "license": "Apache2 weights, MIT runtime",
+    "status": "SMOKE_PASS",
+    "evidence": "reports/voice-design-feasibility.json",
+    "notes": "R1 CPU and Vulkan real complete WAV with confirmed EOS after increased RAM; weights retired to prioritize installed reference cloning. Original fictional voice by description; local context1024+codec streaming. Cold CLI load included; no persistent warm or GPU speedup claim.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Piper custom training",
+    "code": "Official upstream VITS training/export + lab compact config",
+    "weights": "Locally trained synthetic authorized demonstration",
+    "license": "Data provenance and upstream runtime terms",
+    "status": "PIPELINE_SMOKE_PASS",
+    "evidence": "reports/piper-training.json; piper-export.json; piper-variants.json",
+    "notes": "Real G/D steps, checkpoint, ONNX export and inference. Not quality voice, not convergence, excluded from ranking/ASR.",
+    "human_validated": false
+  },
+  {
+    "candidate": "Existing JARVIS native Rust baseline",
+    "code": "Pre-existing test binary, read-only",
+    "weights": "Existing installed Cadu/Miro",
+    "license": "Existing project/runtime terms",
+    "status": "FAILED_BINARY_ABORT",
+    "evidence": "reports/native-baseline.json",
+    "notes": "free(): invalid pointer before samples. No new native baseline metric; source/build unchanged.",
+    "human_validated": false
+  }
+]

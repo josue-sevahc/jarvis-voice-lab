@@ -1,0 +1,53 @@
+{
+  "active": null,
+  "completed": [
+    {
+      "stage": "training-variants",
+      "exit_code": 0
+    },
+    {
+      "stage": "conversion-corpus",
+      "exit_code": 0
+    },
+    {
+      "stage": "asr-additional",
+      "exit_code": 0
+    },
+    {
+      "stage": "asr-analysis",
+      "exit_code": 0
+    },
+    {
+      "stage": "inventory",
+      "exit_code": 0
+    },
+    {
+      "stage": "matrix",
+      "exit_code": 0
+    },
+    {
+      "stage": "candidate-matrix",
+      "exit_code": 0
+    },
+    {
+      "stage": "tests",
+      "exit_code": 0
+    },
+    {
+      "stage": "studio-stop",
+      "exit_code": 0
+    },
+    {
+      "stage": "studio-start",
+      "exit_code": 0
+    },
+    {
+      "stage": "ui",
+      "exit_code": 0
+    },
+    {
+      "stage": "api",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+    "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+    "bytes": 132353410,
+    "reason": "Verified extracted model present; recreateable archive removed for host disk reserve"
+  },
+  {
+    "path": "models/vits-piper-pt_BR-jeff-medium-int8.tar.bz2",
+    "sha256": "21a8883f9662c784dd5653fd9d5cb9aaae2551c70e16854e81ff4a9c96470e6a",
+    "bytes": 21211448,
+    "reason": "Verified extracted model present; recreateable archive removed for host disk reserve"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "status": "SMOKE_PASS_CPU_AND_VULKAN_AFTER_RAM_CHANGE",
+  "compiled_cpu_and_vulkan": true,
+  "vulkan_device_recognized": "AMD Radeon Graphics (RADV RENOIR), UMA, fp16, no matrix cores",
+  "weights": "Qwen1.7B VoiceDesign Q4K_M plus codecQ4",
+  "attempts": [
+    {
+      "device": "CPU",
+      "runtime": "upstream 4096 context",
+      "status": "STOPPED_RAM_FLOOR",
+      "peak_tree_rss_mb": 2111.4,
+      "seconds": 8.28
+    },
+    {
+      "device": "Vulkan0",
+      "runtime": "upstream 4096 context",
+      "status": "STOPPED_RAM_FLOOR",
+      "peak_tree_rss_mb": 598.12,
+      "seconds": 7.79,
+      "note": "GPU shared UMA allocations are not captured by RSS; no successful audio or GPU speedup claim"
+    },
+    {
+      "device": "CPU",
+      "runtime": "context1024",
+      "status": "STOPPED_RAM_FLOOR",
+      "peak_tree_rss_mb": 2019.53,
+      "seconds": 9.65,
+      "notes": "30 frames reached EOS; codec completion not reached, no complete WAV"
+    },
+    {
+      "device": "CPU",
+      "runtime": "context1024 streamed codec",
+      "status": "STOPPED_RAM_FLOOR",
+      "peak_tree_rss_mb": 2032.0,
+      "seconds": 7.67
+    }
+  ],
+  "audio_complete": false,
+  "conclusion": "Current shared RAM budget insufficient; CPU generated tokens and confirmed EOS once but complete decode failed. No successful voice design or GPU speedup claim. Retest only with more free RAM or a validated smaller model; source patches and exact commands preserved.",
+  "historical_status": "NOT_COMPLETED_RESOURCE_GUARD",
+  "latest_evidence": "reports/voice-design.json",
+  "prior_attempts_preserved": true,
+  "context_variant": "1024 KV, streamed codec; model weights unchanged",
+  "human_validated": false
+}

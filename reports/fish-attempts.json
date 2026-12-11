@@ -1,0 +1,10 @@
+[
+  {
+    "status": "STOPPED_RAM_FLOOR",
+    "seconds": 11.84,
+    "peak_tree_rss_mb": 1784.6,
+    "phase": "codec loaded with all checkpoint keys matched; first reference encoding did not complete",
+    "reference_seconds": 2.9573696145124715,
+    "next_change": "select shortest authorized demonstration clip, not repeat the same conditioning size"
+  }
+]

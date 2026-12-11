@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": [
+    "strategy-specific parameters enabled only where applied",
+    "installed XTTS selectable as conditioned TTS",
+    "retired VoiceDesign disabled",
+    "prepared dataset and bounded steps selectable",
+    "mobile390px no horizontal page overflow",
+    "comparison screenshots"
+  ],
+  "browser_errors": [],
+  "no_generation_or_assessment_edits": true
+}

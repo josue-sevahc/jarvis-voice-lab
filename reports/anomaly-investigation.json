@@ -1,0 +1,73 @@
+{
+  "long_recordings": [
+    {
+      "id": "streamtest1796919765558216178",
+      "model_id": "espeak",
+      "voice": "pt-br",
+      "duration_seconds": 229.79020408163265,
+      "input_sentences": 80,
+      "identical_sentence_count": 80,
+      "chunks": 80,
+      "sum_chunk_seconds_plus_pauses": 229.79020408163265,
+      "concat_difference_seconds": 0.0,
+      "input_excerpt": "Todos os sistemas estão operacionais. Todos os sistemas estão operacionais. Todos os sistemas estão operaciona",
+      "full_input_metadata": "outputs/streamtest1796919765558216178.json",
+      "transcript": null,
+      "cause": "Repeated input in explicit streaming stress-test; engine receives repetition. No evidence of neural degeneration.",
+      "classification": "DIAGNOSTIC_INPUT_REPETITION",
+      "preserved": true
+    },
+    {
+      "id": "streamtest1796944517403741632",
+      "model_id": "espeak",
+      "voice": "pt-br",
+      "duration_seconds": 229.79020408163265,
+      "input_sentences": 80,
+      "identical_sentence_count": 80,
+      "chunks": 80,
+      "sum_chunk_seconds_plus_pauses": 229.79020408163265,
+      "concat_difference_seconds": 0.0,
+      "input_excerpt": "Todos os sistemas estão operacionais. Todos os sistemas estão operacionais. Todos os sistemas estão operaciona",
+      "full_input_metadata": "outputs/streamtest1796944517403741632.json",
+      "transcript": null,
+      "cause": "Repeated input in explicit streaming stress-test; engine receives repetition. No evidence of neural degeneration.",
+      "classification": "DIAGNOSTIC_INPUT_REPETITION",
+      "preserved": true
+    },
+    {
+      "id": "streamtest1796942631130315702",
+      "model_id": "espeak",
+      "voice": "pt-br",
+      "duration_seconds": 229.79020408163265,
+      "input_sentences": 80,
+      "identical_sentence_count": 80,
+      "chunks": 80,
+      "sum_chunk_seconds_plus_pauses": 229.79020408163265,
+      "concat_difference_seconds": 0.0,
+      "input_excerpt": "Todos os sistemas estão operacionais. Todos os sistemas estão operacionais. Todos os sistemas estão operaciona",
+      "full_input_metadata": "outputs/streamtest1796942631130315702.json",
+      "transcript": null,
+      "cause": "Repeated input in explicit streaming stress-test; engine receives repetition. No evidence of neural degeneration.",
+      "classification": "DIAGNOSTIC_INPUT_REPETITION",
+      "preserved": true
+    },
+    {
+      "id": "streamtest1796919734976033462",
+      "model_id": "espeak",
+      "voice": "pt-br",
+      "duration_seconds": 229.91818594104308,
+      "input_sentences": 80,
+      "identical_sentence_count": 80,
+      "chunks": 81,
+      "sum_chunk_seconds_plus_pauses": 229.91818594104308,
+      "concat_difference_seconds": 0.0,
+      "input_excerpt": "Todos os sistemas estão operacionais. Todos os sistemas estão operacionais. Todos os sistemas estão operaciona",
+      "full_input_metadata": "outputs/streamtest1796919734976033462.json",
+      "transcript": "",
+      "cause": "Repeated input in explicit streaming stress-test; engine receives repetition. No evidence of neural degeneration.",
+      "classification": "DIAGNOSTIC_INPUT_REPETITION",
+      "preserved": true
+    }
+  ],
+  "policy": "Keep all WAVs, IDs and ratings. Automatic flags never create human markers. Duration thresholds scale with input words and speed. ASR proxy is fallible."
+}

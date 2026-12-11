@@ -1,0 +1,113 @@
+{
+  "id": "openvoice-v2-conversion-2t-db46902f",
+  "model_id": "openvoice-v2",
+  "voice": "authorized-reference (conversion only)",
+  "threads": 2,
+  "repetitions": 3,
+  "phrases": 15,
+  "cold": {
+    "conditioning_seconds": 0.17697967600543052,
+    "conversion_seconds": 1.1409845710149966,
+    "source_cache": {
+      "hit": false,
+      "seconds": 0.16526122501818463,
+      "key": "b32ee4eed25b6f332dfcaaa1dde0616366067623be22b5b8c89c50a13c2b9f80"
+    },
+    "reference_cache": {
+      "hit": false,
+      "seconds": 0.01088532799622044,
+      "key": "dac5120c783bc1784b878b8799c91bc64a6e5aa8835b933a3b4e1a0496bae2e5"
+    },
+    "watermark": false,
+    "checkpoint_sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e",
+    "duration_seconds": 2.2755555555555556,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.82708740234375,
+    "clipping_fraction": 0.0,
+    "rms": 0.11886937916278839,
+    "finite": true,
+    "worker_peak_rss_mb": 727.3046875,
+    "worker_cpu_lifetime_seconds": 6.43,
+    "runtime_tree_peak_rss_mb": 832.48046875,
+    "worker_cpu_seconds": 2.3899999999999997,
+    "worker_cpu_percent_one_core": 180.67702763214965,
+    "swap_delta_mb": -0.0859375,
+    "request_seconds": 1.3229383620200679,
+    "id": "25ac2504c69042cf8509f85205c8aef6",
+    "path": "outputs/25ac2504c69042cf8509f85205c8aef6.wav",
+    "raw_path": "outputs/8f82167369ff44438b6d8957ed0eb013.wav",
+    "model_id": "openvoice-v2",
+    "voice": "fe2a4618cf3a438f9923f40617085434",
+    "preset": "original",
+    "text": "Às suas ordens, senhor.",
+    "reference": "references/fe2a4618cf3a438f9923f40617085434.wav",
+    "cold": true,
+    "load_seconds": 4.458272579009645,
+    "rtf": 0.5014092353093247,
+    "total_seconds": 5.854306425026152,
+    "first_audio_seconds": 1.3179642470204271,
+    "timestamp": 1796944343.1390421,
+    "audio_cache": false,
+    "phrase_index": 0,
+    "repetition": -1,
+    "metric_scope": "conversion_only",
+    "source_generation_included": false
+  },
+  "elapsed_seconds": 136.68349361419678,
+  "metric_scope": "conversion_only",
+  "source_generation_included": false,
+  "conditioning_cache": "Source miss/hit varies; reference already cached from earlier smokes. No output audio cache.",
+  "n": 45,
+  "failures": 0,
+  "human_validated": false,
+  "rtf": {
+    "median": 0.46403312555901444,
+    "p95": 0.606337023963276,
+    "min": 0.4409130363297903,
+    "max": 0.6447487377446778,
+    "stdev": 0.04566700442668176,
+    "n": 45
+  },
+  "first_audio_seconds": {
+    "median": 2.0364885720191523,
+    "p95": 11.885231960634675,
+    "min": 1.0520066729513928,
+    "max": 14.058124633971602,
+    "stdev": 3.065248102832284,
+    "n": 45
+  },
+  "worker_peak_rss_mb": {
+    "median": 988.70703125,
+    "p95": 1303.3859374999997,
+    "min": 764.56640625,
+    "max": 1351.54296875,
+    "stdev": 145.30650312897396,
+    "n": 45
+  },
+  "runtime_tree_peak_rss_mb": {
+    "median": 1094.0234375,
+    "p95": 1408.7765624999997,
+    "min": 869.765625,
+    "max": 1456.9375,
+    "stdev": 145.3645543349282,
+    "n": 45
+  },
+  "worker_cpu_seconds": {
+    "median": 3.990000000000002,
+    "p95": 22.40199999999996,
+    "min": 2.039999999999999,
+    "max": 26.269999999999982,
+    "stdev": 5.735181942989423,
+    "n": 45
+  },
+  "total_seconds": {
+    "median": 2.0390369030064903,
+    "p95": 11.889921916020077,
+    "min": 1.0544665699708275,
+    "max": 14.065639955049846,
+    "stdev": 3.0658218708283957,
+    "n": 45
+  },
+  "classification": "EXPERIMENTAL"
+}

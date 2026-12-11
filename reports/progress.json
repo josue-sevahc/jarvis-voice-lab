@@ -1,0 +1,184 @@
+{
+  "mission": "JVL-01R1",
+  "percent": 100,
+  "technical_criteria_passed": 27,
+  "technical_criteria_total": 27,
+  "basis": "Percentual de critérios técnicos comprovados, sem estimativa de tempo. Homologação humana e prontidão de integração aparecem separadas; nenhum código foi integrado ao JARVIS.",
+  "dimensions": {
+    "Implementação técnica": {
+      "passed": 8,
+      "total": 8,
+      "percent": 100,
+      "status": "verificado",
+      "criteria": [
+        {
+          "criterion": "comparação por frase/modelo",
+          "pass": true
+        },
+        {
+          "criterion": "observações e marcadores",
+          "pass": true
+        },
+        {
+          "criterion": "fluxo de clonagem",
+          "pass": true
+        },
+        {
+          "criterion": "dicionário de pronúncia",
+          "pass": true
+        },
+        {
+          "criterion": "corpus e treinamento controlado",
+          "pass": true
+        },
+        {
+          "criterion": "relatórios e exportação",
+          "pass": true
+        },
+        {
+          "criterion": "relatório consolidado R1",
+          "pass": true
+        },
+        {
+          "criterion": "inventário final",
+          "pass": true
+        }
+      ]
+    },
+    "Validação automatizada": {
+      "passed": 7,
+      "total": 7,
+      "percent": 100,
+      "status": "verificado",
+      "criteria": [
+        {
+          "criterion": "testes",
+          "pass": true
+        },
+        {
+          "criterion": "navegador",
+          "pass": true
+        },
+        {
+          "criterion": "reinicialização",
+          "pass": true
+        },
+        {
+          "criterion": "recuperação",
+          "pass": true
+        },
+        {
+          "criterion": "inferência offline",
+          "pass": true
+        },
+        {
+          "criterion": "avaliações preservadas",
+          "pass": true
+        },
+        {
+          "criterion": "áudios preservados",
+          "pass": true
+        }
+      ]
+    },
+    "Experimentos executados": {
+      "passed": 4,
+      "total": 4,
+      "percent": 100,
+      "status": "verificado",
+      "criteria": [
+        {
+          "criterion": "baterias originais",
+          "pass": true
+        },
+        {
+          "criterion": "referências pareadas",
+          "pass": true
+        },
+        {
+          "criterion": "pronúncia demonstrada",
+          "pass": true
+        },
+        {
+          "criterion": "anomalias investigadas",
+          "pass": true
+        }
+      ]
+    },
+    "Clonagem funcional": {
+      "passed": 4,
+      "total": 4,
+      "percent": 100,
+      "status": "verificado",
+      "criteria": [
+        {
+          "criterion": "OpenVoice local",
+          "pass": true
+        },
+        {
+          "criterion": "Chatterbox local",
+          "pass": true
+        },
+        {
+          "criterion": "duas referências",
+          "pass": true
+        },
+        {
+          "criterion": "influência medida",
+          "pass": true
+        }
+      ]
+    },
+    "Treinamento experimental": {
+      "passed": 4,
+      "total": 4,
+      "percent": 100,
+      "status": "verificado",
+      "criteria": [
+        {
+          "criterion": "pipeline e smoke",
+          "pass": true
+        },
+        {
+          "criterion": "exportação ONNX",
+          "pass": true
+        },
+        {
+          "criterion": "INT8/Sherpa",
+          "pass": true
+        },
+        {
+          "criterion": "jornada de corpus",
+          "pass": true
+        }
+      ]
+    },
+    "Prontidão para integração": {
+      "passed": 2,
+      "total": 3,
+      "percent": 67,
+      "status": "pendente",
+      "criteria": [
+        {
+          "criterion": "contrato Python/Rust",
+          "pass": true
+        },
+        {
+          "criterion": "JARVIS intacto",
+          "pass": true
+        },
+        {
+          "criterion": "qualidade final aprovada pelo titular",
+          "pass": false
+        }
+      ]
+    },
+    "Homologação humana": {
+      "passed": 53,
+      "total": null,
+      "percent": null,
+      "status": "EM_ANDAMENTO; 53 avaliações iniciais preservadas. Não inferir aprovação final de notas parciais."
+    }
+  },
+  "closure": "TECHNICALLY_COMPLETE"
+}

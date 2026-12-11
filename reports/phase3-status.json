@@ -1,0 +1,30 @@
+{
+  "active": null,
+  "completed": [
+    {
+      "stage": "training",
+      "exit_code": 1,
+      "log": "reports/logs/phase3-training.log"
+    },
+    {
+      "stage": "export",
+      "exit_code": 1,
+      "log": "reports/logs/phase3-export.log"
+    },
+    {
+      "stage": "additional-bench",
+      "exit_code": 124,
+      "log": "reports/logs/phase3-additional-bench.log"
+    },
+    {
+      "stage": "asr",
+      "exit_code": 1,
+      "log": "reports/logs/phase3-asr.log"
+    },
+    {
+      "stage": "offline",
+      "exit_code": 0,
+      "log": "reports/logs/phase3-offline.log"
+    }
+  ]
+}

@@ -442,7 +442,8 @@
     ],
     "estimated_mb": 100,
     "config": "pt_BR-cadu-medium.onnx.json",
-    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data",
+    "derived_preparation": "sherpa_metadata"
   },
   {
     "id": "sherpa-faber-fp32",
@@ -480,7 +481,8 @@
     ],
     "estimated_mb": 100,
     "config": "pt_BR-faber-medium.onnx.json",
-    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data",
+    "derived_preparation": "sherpa_metadata"
   },
   {
     "id": "sherpa-jeff-fp32",
@@ -518,7 +520,8 @@
     ],
     "estimated_mb": 100,
     "config": "pt_BR-jeff-medium.onnx.json",
-    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data",
+    "derived_preparation": "sherpa_metadata"
   },
   {
     "id": "chatterbox-onnx-q4",
@@ -630,5 +633,128 @@
         "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/voices/pf_dora.pt"
       }
     ]
+  },
+  {
+    "id": "piper-training-smoke",
+    "runtime": "piper",
+    "path": "\$PROJECT_ROOT/outputs/piper-training",
+    "model": "pt_BR-lab-smoke.onnx",
+    "voices": {
+      "lab-smoke-untrained": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Locally trained on licensed synthetic demonstration corpus; NOT quality voice",
+    "source": "local experiment reports/piper-training.json",
+    "files": [],
+    "estimated_mb": 0,
+    "quality_ready": false,
+    "preparation": "local-training"
+  },
+  {
+    "id": "piper-training-int8",
+    "runtime": "piper",
+    "path": "\$PROJECT_ROOT/outputs/piper-training",
+    "model": "pt_BR-lab-smoke.int8.onnx",
+    "voices": {
+      "lab-smoke-untrained": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX INT8 MatMul/Gemm only; experimental trained smoke",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Locally trained on licensed synthetic demonstration corpus; NOT quality voice",
+    "source": "local experiment reports/piper-training.json",
+    "files": [],
+    "estimated_mb": 0,
+    "quality_ready": false,
+    "preparation": "local-training"
+  },
+  {
+    "id": "sherpa-training-smoke",
+    "runtime": "sherpa-vits",
+    "path": "\$PROJECT_ROOT/outputs/piper-training",
+    "model": "sherpa-training.onnx",
+    "voices": {
+      "lab-smoke-untrained": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "ONNX FP32 + Sherpa metadata",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts"
+    ],
+    "license": "Locally trained on licensed synthetic demonstration corpus; NOT quality voice",
+    "source": "local experiment reports/piper-training.json",
+    "files": [],
+    "estimated_mb": 0,
+    "quality_ready": false,
+    "preparation": "local-training",
+    "config": "pt_BR-lab-smoke.onnx.json",
+    "espeak_data": "\$PROJECT_ROOT/.venv/lib/python3.12/site-packages/piper_tts/espeak-ng-data"
+  },
+  {
+    "id": "xtts-v2-cpu",
+    "runtime": "xtts",
+    "path": "\$PROJECT_ROOT/models/xtts-v2",
+    "model": "model.pth",
+    "voices": {
+      "authorized-reference": 0
+    },
+    "languages": [
+      "pt-BR"
+    ],
+    "format": "PyTorch FP32 CPU",
+    "devices": [
+      "cpu"
+    ],
+    "capabilities": [
+      "tts",
+      "clone"
+    ],
+    "license": "Coqui Public Model License (CPML) weights; code MPL-2.0; authorized reference required",
+    "source": "https://huggingface.co/coqui/XTTS-v2/tree/6c2b0d75eae4b7047358e3b6bd9325f857d43f77",
+    "files": [
+      {
+        "name": "config.json",
+        "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/config.json",
+        "sha256": null
+      },
+      {
+        "name": "vocab.json",
+        "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/vocab.json",
+        "sha256": null
+      },
+      {
+        "name": "speakers_xtts.pth",
+        "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/speakers_xtts.pth",
+        "sha256": "f0f6137c19a4eab0cbbe4c99b5babacf68b1746e50da90807708c10e645b943b"
+      },
+      {
+        "name": "model.pth",
+        "url": "https://huggingface.co/coqui/XTTS-v2/resolve/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/model.pth",
+        "sha256": "c7ea20001c6a0a841c77e252d8409f6a74fb423e79b3206a0771ba5989776187"
+      }
+    ],
+    "estimated_mb": 1800,
+    "load_ram_mb": 4800
   }
 ]
