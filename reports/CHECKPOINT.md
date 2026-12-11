@@ -18,6 +18,12 @@
 - Um motor neural por vez; trava `.cache/runtime.lock`, baseline CPU, guardas RAM/disco/timeouts. Principal :8765 ocioso; teste :8766 encerrado. A análise separada atingiu 843MiB em 4,6s. Cinco WAVs novos reais, sem reconstruir corpus/baterias.
 - BLOCKED opcionais: F5 checkpoint inacessível; RVC sem modelo de identidade autorizado; variantes grandes sem espaço. Fish/VoiceDesign pesos retirados recuperáveis; não restaurar. Binário Rust externo FAIL histórico, fora do escopo de alteração. Treinamento demonstra pipeline, não voz homologada. Homologação humana PENDING.
 
+## JVL-01R4 — 2026-12-11
+- Primeira bateria controlada pronta em `reports/JVL-01R4_CONTROLLED_VALIDATION.md`, estado `HUMAN_VALIDATION_READY`.
+- Referência própria autorizada `31f531adb220454a95825ebd78f0e2bc`, SHA `c411f69d...f76c9`, sem clipping.
+- Quatro novas saídas: Piper `31be7073...`, XTTS `340b2416...`, Chatterbox `ec8262bc...`, Piper→OpenVoice `9cce2496...` com tau 0,3.
+- Nenhuma alteração funcional; avaliações 53/53 preservadas. Segunda bateria somente após seleção humana de até dois finalistas.
+
 ## Arquivos alterados R2
 `src/voice_lab/{references,api,runtime}.py`, `studio/{index.html,r1.js}`, `tests/test_reference_import.py`, `scripts/{ui_r1_check,ui_r2_check,r2_reference_analysis,r2_finalize}.py`, isolamento de presets em `tests/test_core.py`; docs e evidências R2, este checkpoint.
 
