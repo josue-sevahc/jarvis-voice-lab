@@ -60,7 +60,7 @@ class LocalEngine:
             import phonemizer
             self.environment['phonemizer_module']=getattr(phonemizer,'__version__','unknown')
 
-    def synthesize(self,text,voice,speed,path,reference=None):
+    def synthesize(self,text,voice,speed,path,reference=None,generation_controls=None):
         if voice not in self.spec['voices']: raise ValueError('Voice does not belong to selected model')
         if self.kind=='xtts':
             if speed!=1:raise ValueError('XTTS adapter currently validates speed1 only; use reversible DSP tempo for experiments')
@@ -71,7 +71,9 @@ class LocalEngine:
                 chunks=list(self.model(text,voice=self.styles[voice],speed=speed))
             x=np.concatenate([c.audio.detach().cpu().numpy() for c in chunks]);sr=24000
         elif self.kind=='chatterbox-onnx':
-            x,sr=self.model.synthesize(text,reference)
+            allowed={'seed','temperature','top_p','top_k','repetition_penalty','exaggeration'}
+            controls={k:v for k,v in (generation_controls or {}).items() if k in allowed}
+            x,sr=self.model.synthesize(text,reference,**controls)
         elif self.kind.startswith('sherpa'):
             a=self.model.generate(text,sid=self.spec['voices'][voice],speed=speed)
             x,sr=a.samples,a.sample_rate

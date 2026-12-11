@@ -1,0 +1,59 @@
+{
+  "mission": "JVL-01R5B",
+  "scope": "R5A human pronunciation reconciliation; no inference",
+  "source_report": "reports/JVL-01R5A_PTBR_PRONUNCIATION.md",
+  "historical_data_changed": false,
+  "historical_notes_changed": false,
+  "reference": {
+    "id": "31f531adb220454a95825ebd78f0e2bc",
+    "path": "references/31f531adb220454a95825ebd78f0e2bc.wav",
+    "sha256_reported": "c411f69d979c84b13140992587b92062a5b9d1ce7b6172d3c07f6c381a8f76c9",
+    "sha256_manifest": "c411f69d979c84b13140992587b92062a5b9d1ce7b6172d3c07f6c381a8f76c9",
+    "sha256_measured": "c411f69d979c84b13140992587b92062a5b9d1ce7b6172d3c07f6c381a8f76c9"
+  },
+  "identifier_finding": "The two records use the same legacy experiment name but distinct experiment IDs, result IDs and texts. Result JSONs identify the reference by path and voice label; reference_sha256 is absent in these historical JSONs. The manifest/audio SHA matches R5A/R4.",
+  "identity_naturalness_intelligibility_pronunciation_separation": "Historical overall scores and notes are preserved; no dimension score was inferred. New dimensions remain pending human scoring.",
+  "records": [
+    {
+      "experiment_id": "07daf70ec172440cb1dc2d1c50366360",
+      "legacy_name": "R5_CB_Pronuncia_02",
+      "disambiguated_name": "R5_CB_Pronuncia_02 · controle sem terminação ÃO · 916a781d",
+      "result_id": "916a781d2b6f49019640f2bdac3ae861",
+      "text": "Bom dia, senhor. Todos os sistemas operam normalmente. Como posso ajudá-lo hoje?",
+      "model_id": "chatterbox-onnx-q4",
+      "voice_label": "authorized-reference",
+      "reference_path": "references/31f531adb220454a95825ebd78f0e2bc.wav",
+      "reference_id_from_path": "31f531adb220454a95825ebd78f0e2bc",
+      "reference_sha256_in_result": null,
+      "reference_sha256_manifest": "c411f69d979c84b13140992587b92062a5b9d1ce7b6172d3c07f6c381a8f76c9",
+      "human_assessment_preserved": {
+        "score": 5
+      },
+      "diagnostic_expected_human_result": "5/5",
+      "diagnostic_observation": null,
+      "dimension_scores": {},
+      "audio_path": "outputs/916a781d2b6f49019640f2bdac3ae861.wav"
+    },
+    {
+      "experiment_id": "8c9e9ec758c04ae89fcc3475a6f241ed",
+      "legacy_name": "R5_CB_Pronuncia_02",
+      "disambiguated_name": "R5_CB_Pronuncia_02 · amostra com sons nasais / terminação ÃO · 779bf26d",
+      "result_id": "779bf26d0f414c59b3d6f7e3034f8d44",
+      "text": "Não há falhas. Os sistemas estão em operação. A conexão está disponível. A execução foi concluída com precisão.",
+      "model_id": "chatterbox-onnx-q4",
+      "voice_label": "authorized-reference",
+      "reference_path": "references/31f531adb220454a95825ebd78f0e2bc.wav",
+      "reference_id_from_path": "31f531adb220454a95825ebd78f0e2bc",
+      "reference_sha256_in_result": null,
+      "reference_sha256_manifest": "c411f69d979c84b13140992587b92062a5b9d1ce7b6172d3c07f6c381a8f76c9",
+      "human_assessment_preserved": {
+        "score": 4,
+        "notes": "O não e estão passa bem, mas os demais ão ficam estranhos."
+      },
+      "diagnostic_expected_human_result": "4/5",
+      "diagnostic_observation": "O não e estão passa bem, mas os demais ão ficam estranhos.",
+      "dimension_scores": {},
+      "audio_path": "outputs/779bf26d0f414c59b3d6f7e3034f8d44.wav"
+    }
+  ]
+}

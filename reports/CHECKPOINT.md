@@ -35,3 +35,10 @@
 - Análise existente: `rtk proxy .venv/bin/python scripts/bounded.py --seconds 120 -- .venv/bin/python scripts/r2_reference_analysis.py`.
 - Regressão quando houver nova alteração: `rtk proxy .venv/bin/python -m pytest -q --basetemp=.private/pytest-r2-temp`.
 - Preservação: `rtk proxy .venv/bin/python scripts/preservation_audit.py`. Indicadores: `rtk proxy .venv/bin/python scripts/r2_finalize.py` (não executar apenas r1_progress, que gera visão histórica R1).
+
+## JVL-01R5B — 2026-12-11
+- R5A reconciliada sem reauditoria: os experimentos `07daf70e...`/áudio `916a781d...` e `8c9e9ec7...`/áudio `779bf26d...` tinham o mesmo nome legado, mas textos/IDs distintos. Notas 5/5 e 4/5 preservadas; nenhuma dimensão humana foi inferida.
+- Implementados controles Chatterbox efetivos: seed condicionado a sampling, temperature, top-p, top-k, repetition penalty, exaggeration, threads/segmentação; CFG explicitamente não suportado. Defaults baseline: seed42, 2t, greedy, top-p1, top-k0, penalty1,2, exaggeration0,5.
+- Seis inferências R5B sequenciais concluídas em `reports/JVL-01R5B_BENCHMARK.json`; todos EOS. Melhor medida técnica: 6 threads, RTF 6,358; RSS ~1,91–1,98 GiB. Amostras e parâmetros estão nos JSONs de saída e aguardam escuta humana.
+- Relatório: `reports/JVL-01R5B_OPTIMIZATION.md`; reconciliação: `reports/JVL-01R5B_RECONCILIATION.json`. V3 PT-BR permanece candidato futuro; sem downloads/treino/integração JARVIS.
+- Verificação: R5B controls/tokenization 7 PASS; core/R1 16 PASS; JS e compileall PASS. Serviço deve terminar saudável em `127.0.0.1:8765`.

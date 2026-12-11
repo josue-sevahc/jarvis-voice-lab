@@ -16,10 +16,12 @@ MARKERS = ['Ruído', 'Robotização', 'Pronúncia PT-BR', 'Pronúncia em inglês
 def update(rid, patch):
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,96}', rid) or not (ROOT/'outputs'/f'{rid}.json').is_file():
         raise ValueError('Unknown result')
-    if set(patch)-{'score','favorite','finalist','notes','markers'}:raise ValueError('Unknown assessment field')
+    if set(patch)-{'score','favorite','finalist','notes','markers','pronunciation_score','voice_identity_score','naturalness_score','intelligibility_score'}:raise ValueError('Unknown assessment field')
     if 'score' in patch and (type(patch['score']) is not int or not 1<=patch['score']<=5):raise ValueError('Score 1–5 required')
     if 'notes' in patch and (not isinstance(patch['notes'],str) or len(patch['notes'])>8000):raise ValueError('Notes require at most 8000 characters')
     if 'markers' in patch and (not isinstance(patch['markers'],list) or any(m not in MARKERS for m in patch['markers'])):raise ValueError('Invalid qualitative marker')
+    for k in ['pronunciation_score','voice_identity_score','naturalness_score','intelligibility_score']:
+        if k in patch and (type(patch[k]) is not int or not 1<=patch[k]<=5):raise ValueError(f'{k} must be 1–5')
     for k in ['favorite','finalist']:
         if k in patch and type(patch[k]) is not bool:raise ValueError('Boolean required')
     with (ROOT/'reports/ratings.lock').open('a') as lock:

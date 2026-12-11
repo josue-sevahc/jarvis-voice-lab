@@ -27,15 +27,23 @@ def main():
                     from .processing.dsp import analyze
                     out=inside(msg['path'],'outputs');out.parent.mkdir(parents=True,exist_ok=True)
                     parts=[p.strip() for p in (re.split(r'(?<=[.!?])\s+',msg['text']) if msg.get('segment',True) else [msg['text']]) if p.strip()]
-                    t=time.perf_counter(); first=None; arrays=[]; chunks=[]; conditioning_segments=[]
+                    t=time.perf_counter(); first=None; arrays=[]; chunks=[]; conditioning_segments=[];segment_timings=[]
                     for i,part in enumerate(parts):
                         path=out.with_name(out.stem+f'.chunk{i}.wav')
-                        engine.synthesize(part,msg['voice'],msg['speed'],path,msg.get('reference'))
+                        segment_start=time.perf_counter()
+                        engine.synthesize(part,msg['voice'],msg['speed'],path,msg.get('reference'),msg.get('parameters',{}))
+                        segment_elapsed=time.perf_counter()-segment_start
                         segment_conditioning=getattr(engine.model,'last',{})
                         if segment_conditioning.get('language_id'):
                             conditioning_segments.append(segment_conditioning.copy())
                         if first is None: first=time.perf_counter()-t
                         x,sr=sf.read(path,dtype='float32');arrays.append(x)
+                        segment_timings.append({'index':i,'text':part,'generation_seconds':segment_elapsed,
+                                                'audio_duration_seconds':len(x)/sr,
+                                                'conditioning_cache_hit':segment_conditioning.get('conditioning_cache_hit'),
+                                                'conditioning_seconds':segment_conditioning.get('conditioning_seconds'),
+                                                'generated_tokens':segment_conditioning.get('generated_tokens'),
+                                                'eos':segment_conditioning.get('stopped')})
                         chunks.append(str(path))
                         if msg.get('emit_chunks'):
                             sys.__stdout__.write(json.dumps({'event':'chunk','path':str(path),'index':i,'elapsed_seconds':time.perf_counter()-t})+'\n');sys.__stdout__.flush()
@@ -47,7 +55,9 @@ def main():
                     conditioning=getattr(engine.model,'last',{})
                     if conditioning_segments:
                         conditioning={**conditioning,'segments':conditioning_segments}
-                    result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,'chunks':chunks,
+                    result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,
+                            'first_chunk_available_seconds':first,'first_playback_seconds':None,'chunks':chunks,
+                            'segment_timings':segment_timings,
                             'conditioning':conditioning,'engine_environment':engine.environment}
                 elif msg['op']=='convert':
                     from .processing.dsp import analyze

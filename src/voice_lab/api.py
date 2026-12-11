@@ -51,6 +51,11 @@ class Synthesis(BaseModel):
     reference:str|None=None
     pronunciation_mode:str="original"
     seed:int=Field(default=42,ge=0,le=2147483647)
+    temperature:float|None=Field(default=None,ge=0,le=2)
+    top_p:float|None=Field(default=None,gt=0,le=1)
+    top_k:int|None=Field(default=None,ge=0,le=1000)
+    repetition_penalty:float|None=Field(default=None,ge=1,le=3)
+    exaggeration:float|None=Field(default=None,ge=0,le=1)
 
 class Benchmark(BaseModel):
     model_id:str='sherpa-cadu'
@@ -100,6 +105,10 @@ def model_unload(model_id:str):
 @app.post('/synthesize',status_code=202)
 def synthesize(body:Synthesis):
     get(body.model_id)
+    from .controls import controls_for_model,normalize_controls
+    requested={k:v for k,v in body.model_dump().items() if k in ['temperature','top_p','top_k','repetition_penalty','exaggeration'] and v is not None}
+    if controls_for_model(body.model_id)['seed']['supported']:requested['seed']=body.seed
+    normalize_controls(body.model_id,requested)
     return jobs.submit('synthesize',lambda p,c:runtime.synthesize(**body.model_dump(),request_id=c.job_id,cancel_event=c))
 
 class Design(BaseModel):
@@ -297,7 +306,10 @@ def human_reports():
     return consolidate()
 
 @app.get('/experiments')
-def experiments():return [read_json(p) for p in (ROOT/'.private/experiments').glob('*.json')]
+def experiments():
+    reconciliation=read_json(ROOT/'reports/JVL-01R5B_RECONCILIATION.json',{}).get('records',[])
+    labels={row['experiment_id']:row['disambiguated_name'] for row in reconciliation}
+    return [{**read_json(p),'display_name':labels.get(p.stem,read_json(p).get('name'))} for p in (ROOT/'.private/experiments').glob('*.json')]
 
 @app.post('/experiments')
 def save_experiment(body:dict):
@@ -315,3 +327,8 @@ def capabilities():return {'tts':True,'dsp':True,'batch':True,'benchmark':True,'
     'voice_design':{'supported':bool(read_json(ROOT/'reports/voice-design.json',{}).get('rows')) and (ROOT/'models/qwen-voicedesign/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf').is_file(),'devices':sorted({r['device'] for r in read_json(ROOT/'reports/voice-design.json',{}).get('rows',[])}),'reason':'CPU/Vulkan validated; weights may be retired for serial storage. Prepare with scripts/prepare_extras.py voice-design before generation. Original fictional voice, not reference cloning.'},
     'training':{'supported':True,'reason':'Fixed guarded CPU actions: compact smoke, checkpoint warm-start, ONNX export and INT8/Sherpa checks. No quality voice claim; current RAM/disk guards apply.'},
     'voice_conversion':{'supported':(ROOT/'models/OpenVoiceV2/converter/checkpoint.pth').exists() and (ROOT/'reports/openvoice.json').exists(),'reason':'OpenVoice V2 requires installed checkpoint, dependencies, authorized reference and validated smoke'}}
+
+@app.get('/controls/{model_id}')
+def inference_controls(model_id:str):
+    from .controls import controls_for_model
+    return controls_for_model(model_id)

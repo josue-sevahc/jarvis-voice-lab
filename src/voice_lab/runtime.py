@@ -1,4 +1,5 @@
 import atexit
+import hashlib
 import fcntl
 import json
 import os
@@ -15,6 +16,7 @@ from .hardware import guard, snapshot
 from .paths import ROOT, inside, atomic_json,read_json
 from .registry.models import get, installed
 from .processing.dsp import process
+from .controls import controls_for_model,normalize_controls
 
 class Cancelled(RuntimeError): pass
 
@@ -113,13 +115,19 @@ class Runtime:
         except Exception:self.unload();raise
         return True
 
-    def synthesize(self,text,model_id='sherpa-cadu',voice='',threads=2,speed=1,preset='original',custom=None,segment=True,pause_ms=120,request_id=None,reference=None,cancel_event=None,pronunciation_mode="original",seed=42):
+    def synthesize(self,text,model_id='sherpa-cadu',voice='',threads=2,speed=1,preset='original',custom=None,segment=True,pause_ms=120,request_id=None,reference=None,cancel_event=None,pronunciation_mode="original",seed=42,temperature=None,top_p=None,top_k=None,repetition_penalty=None,exaggeration=None):
         if not isinstance(text,str) or not text.strip() or len(text)>12000:raise ValueError('Text must contain 1–12000 characters')
         if not 0.7<=speed<=1.4:raise ValueError('Speed must be between 0.7 and 1.4')
         if not 0<=pause_ms<=2000:raise ValueError('Invalid pause duration')
         from .pronunciation import transform
         pronunciation=transform(text,pronunciation_mode,model_id)
         engine_text=pronunciation['engine_text']
+        matrix=controls_for_model(model_id)
+        requested={'threads':threads,'segment':segment,'pause_ms':pause_ms}
+        if matrix['seed']['supported']:requested['seed']=seed
+        for name,value in {'temperature':temperature,'top_p':top_p,'top_k':top_k,'repetition_penalty':repetition_penalty,'exaggeration':exaggeration}.items():
+            if value is not None:requested[name]=value
+        effective_parameters=normalize_controls(model_id,requested)
         if reference:
             from .references import authorized
             reference=str(authorized(reference)[0])
@@ -135,20 +143,28 @@ class Runtime:
             atomic_json(self.progress_path,[])
             path=ROOT/'outputs'/f'{rid}.wav'
             try:
-                r=self.request({'op':'synthesize','text':engine_text,'seed':seed,'voice':voice,'speed':speed,'path':str(path),'segment':segment,'pause_ms':pause_ms,'reference':reference,'emit_chunks':True})
+                r=self.request({'op':'synthesize','text':engine_text,'seed':seed,'voice':voice,'speed':speed,'path':str(path),
+                                'segment':segment,'pause_ms':pause_ms,'reference':reference,'emit_chunks':True,'parameters':effective_parameters})
                 raw=str(path.relative_to(ROOT));dsp={'dsp_seconds':0}
                 if preset!='original' or custom is not None:
                     path=path.with_stem(path.stem+'-'+preset)
                     dsp=process(ROOT/raw,path,preset,custom)
                 r['chunks']=[str(inside(p,'outputs').relative_to(ROOT)) for p in r['chunks']]
+                conditioning_meta=r.get('conditioning',{})
+                last_segment=(conditioning_meta.get('segments') or [conditioning_meta])[-1]
                 result={**r,**dsp,'path':str(path.relative_to(ROOT)),'raw_path':raw,'text':text,'id':rid,
                         'model_id':model_id,'voice':voice,'threads':threads,'speed':speed,'preset':preset,
                         **pronunciation,'seed':seed,'reference':str(Path(reference).relative_to(ROOT)) if reference else None,'custom':custom,'pause_ms':pause_ms,'segment':segment,
                         'cold':cold,'load_seconds':self.load_seconds if cold else 0,'total_seconds':time.perf_counter()-t,
                         'ram_initial_mb':before['ram_available_mb'],'rtf':r['synthesis_seconds']/r['duration_seconds'],
                         'cold_rtf':(time.perf_counter()-t)/r['duration_seconds'] if cold else None,
-                        'first_audio_including_load_seconds':(time.perf_counter()-t-r['synthesis_seconds'])+r['first_audio_seconds'],
-                        'timestamp':time.time(),'device':'cpu','audio_cache':False,'version':1}
+                        'first_audio_including_load_seconds':(time.perf_counter()-t-r['synthesis_seconds'])+r['first_chunk_available_seconds'],
+                        'effective_parameters':effective_parameters,'parameter_support':matrix,
+                        'conditioning_seconds':last_segment.get('conditioning_seconds'),'eos':last_segment.get('stopped'),
+                        'generated_tokens':last_segment.get('generated_tokens'),
+                        'audio_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+                        'parameters_sha256':hashlib.sha256(json.dumps(effective_parameters,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+                        'timestamp':time.time(),'device':'cpu','audio_cache':False,'cache_hit':False,'version':2}
                 from .anomalies import scan
                 result['anomalies']=scan(result)['flags']
                 atomic_json(ROOT/'outputs'/f'{rid}.json',result)
