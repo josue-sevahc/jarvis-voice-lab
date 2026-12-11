@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "controlled_variables": {
+    "source": "outputs/93fb7ae6a48449cc84cdf354c933c71e.wav",
+    "text": "O relatório de diagnóstico está pronto para revisão, senhor.",
+    "seed": 42,
+    "tau": 0.3,
+    "threads": 2
+  },
+  "different_pcm": true,
+  "pcm_rmse": 0.1926577389240265,
+  "reference_cosine": 0.7135050892829895,
+  "rows": [
+    {
+      "id": "b72cedb71b0549eab7fd1cf86cefe3eb",
+      "path": "outputs/b72cedb71b0549eab7fd1cf86cefe3eb.wav",
+      "reference": "references/edb5ab2e81ed453ab3b6c9a4192ea14f.wav",
+      "pcm_sha256": "eaf69290ee9c5ed53e56c441a8f238ac4020542b5e3b04cc69cd597966e24972",
+      "duration_seconds": 3.842902494331066,
+      "target_cosines": [
+        0.7876991629600525,
+        0.5164925456047058
+      ],
+      "selected_reference_preferred": true
+    },
+    {
+      "id": "09641332fe644ed1829f630636420eaa",
+      "path": "outputs/09641332fe644ed1829f630636420eaa.wav",
+      "reference": "references/bc147d9e4ee84917a75d2f04e7a5dc2f.wav",
+      "pcm_sha256": "210aed68e5a3ec5c2965090eba5648cdf6c1b675aa4fffa8fa06adfa8d8d890a",
+      "duration_seconds": 3.842902494331066,
+      "target_cosines": [
+        0.6288665533065796,
+        0.6531389951705933
+      ],
+      "selected_reference_preferred": true
+    }
+  ],
+  "interpretation": "Different authorized MP3 conditioning, same source PCM/text/seed/tau. Converter embeddings are a biased acoustic proxy, not human identity or quality approval.",
+  "human_homologated": false
+}

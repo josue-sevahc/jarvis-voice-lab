@@ -1,9 +1,9 @@
 {
-  "mission": "JVL-01R1",
+  "mission": "JVL-01R1 / JVL-01R2",
   "percent": 100,
-  "technical_criteria_passed": 27,
-  "technical_criteria_total": 27,
-  "basis": "Percentual de critérios técnicos comprovados, sem estimativa de tempo. Homologação humana e prontidão de integração aparecem separadas; nenhum código foi integrado ao JARVIS.",
+  "technical_criteria_passed": 32,
+  "technical_criteria_total": 32,
+  "basis": "Percentual de critérios técnicos comprovados, sem estimativa de tempo. Homologação humana e prontidão de integração aparecem separadas; nenhum código foi integrado ao JARVIS. R2: cinco critérios adicionais com evidência; os candidatos opcionais bloqueados estão classificados no relatório e não contam como sucesso.",
   "dimensions": {
     "Implementação técnica": {
       "passed": 8,
@@ -178,6 +178,34 @@
       "total": null,
       "percent": null,
       "status": "EM_ANDAMENTO; 53 avaliações iniciais preservadas. Não inferir aprovação final de notas parciais."
+    },
+    "Correções e validação R2": {
+      "passed": 5,
+      "total": 5,
+      "percent": 100,
+      "status": "verificado",
+      "criteria": [
+        {
+          "criterion": "autorização e formatos",
+          "pass": true
+        },
+        {
+          "criterion": "importação MP3 e jornada real CPU offline",
+          "pass": true
+        },
+        {
+          "criterion": "influência de duas referências em texto novo",
+          "pass": true
+        },
+        {
+          "criterion": "recuperação e avaliações pela interface",
+          "pass": true
+        },
+        {
+          "criterion": "regressão integrada e preservação",
+          "pass": true
+        }
+      ]
     }
   },
   "closure": "TECHNICALLY_COMPLETE"

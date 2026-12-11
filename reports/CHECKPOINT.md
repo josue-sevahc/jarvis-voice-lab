@@ -1,59 +1,31 @@
-# JVL-01 checkpoint — resumed 2026-12-10
+# JVL-01R2 — checkpoint canônico · 2026-12-11
 
-Estimated technical progress: 84% (not elapsed time; excludes later human approval and JARVIS integration). See reports/progress.json. Studio running localhost:8765, owned PID reports/server.pid, scripts/studio.py manages only this lab service. Source changes after start may require managed restart. Do not run multiple neural workers; API unload before CLI experiments.
+## Estado atual
+- R1 consolidada em commit local `5d528f0`; evidências históricas em `reports/FINAL_REPORT_R1.md` e `r1-validation.json`. Não repetir corpus/benchmarks válidos.
+- P0 importação: PASS. Causa reproduzida: `len(rights.strip())<8` rejeitava “Própria” (6 caracteres), mensagem confundia origem e consentimento. FormData/checkbox funcionavam.
+- Correção: quatro categorias, detalhes condicionais, consentimento explícito estrito, NFC/espaços/aliases de origem própria, erros PT-BR por campo; compatibilidade API/CLI anterior mantida. Documentação, categoria e integridade persistidas.
+- API: PASS 39 testes direcionados, incluindo MP3/WAV e outros 22 contêineres. RAW e SD2 precisam metadados externos/resource fork, já não eram importáveis como upload autônomo.
+- Navegador CPU/offline: PASS `reports/r2-validation.json`. Dois MP3 sintéticos autorizados, texto NOVO idêntico, Piper→OpenVoice real, escuta referência/base/resultado, WAV/config, notas/marcadores/pontuação ISOLADOS, filtros frase/modelo, reinício e recuperação pela interface.
+- Compatibilidade de estratégia e recuperação de experimentos salvos pela UI: PASS. Modelos convencionais não são oferecidos como clonagem condicionada.
+- R1 PASS reutilizado: Comparison Lab, observações/marcadores, anomalias (entrada de streamtest repetida 80x, áudios preservados), pronúncia opcional, Training Lab limitado real/exportações, Reports/rankings. Evidências `r1-validation.json`, `training-r1-validation.json`, `offline-cloning-r1.json`, `cloning-r1.json`, `xtts-matched-reference.json`.
+- R2 PASS: análise controlada com PCM base idêntico, referência selecionada preferida 2/2 e WAVs distintos (`r2-influence.json`); regressão integrada 57 PASS; última bateria direcionada 40 PASS; 11 critérios de navegador PASS; JavaScript PASS; preservação 53/53 avaliações e 4150/4150 WAVs.
+- Serviço principal reiniciado com código R2 em http://127.0.0.1:8765, ocioso e local; Chromium real confirmou Dashboard R2, formulário próprio condicional, Voice Studio compartilhado e referências/experimentos recuperados (`r2-service.json`).
+- Indicadores: 32/32 critérios técnicos verificados, sem atribuir aprovação humana nem sucesso aos candidatos bloqueados. `r2-final-status.json` e `FINAL_REPORT_R2.md`. Código R2 em commit local `5850835`; consolidação R1 `5d528f0`. Evidências/docs em commit final seguinte; consultar `rtk git log -3 --oneline`.
 
-## Completed functional evidence
+## Preservação / limites
+- 53 avaliações iniciais e 4150 WAVs: backup `.private/jvl01r1-initial`; nunca limpar/sobrescrever. Avaliações de navegador em `.private/browser-r2`, nenhum valor artificial em produção.
+- Fixtures: Kokoro Alex/Dora autorizadas existentes; derivados MP3 e novos WAVs locais ignorados por Git. Não há referência pessoal importada pela automação.
+- Um motor neural por vez; trava `.cache/runtime.lock`, baseline CPU, guardas RAM/disco/timeouts. Principal :8765 ocioso; teste :8766 encerrado. A análise separada atingiu 843MiB em 4,6s. Cinco WAVs novos reais, sem reconstruir corpus/baterias.
+- BLOCKED opcionais: F5 checkpoint inacessível; RVC sem modelo de identidade autorizado; variantes grandes sem espaço. Fish/VoiceDesign pesos retirados recuperáveis; não restaurar. Binário Rust externo FAIL histórico, fora do escopo de alteração. Treinamento demonstra pipeline, não voz homologada. Homologação humana PENDING.
 
-Studio/API/CLI, guarded registry/downloads, persistent lazy runtime, raw sentence streaming, cancellation/recovery, DSP presets, references with consent/integrity, datasets, Python and Rust HTTP clients generate real WAVs, actual OpenJarvis TTSBackend subclass with WAV/MP3 conversion. UI real Chromium PASS and tests 10/10 after recent changes. No human voice ratings exist; automation fixture values must be cleaned at finalization.
+## Arquivos alterados R2
+`src/voice_lab/{references,api,runtime}.py`, `studio/{index.html,r1.js}`, `tests/test_reference_import.py`, `scripts/{ui_r1_check,ui_r2_check,r2_reference_analysis,r2_finalize}.py`, isolamento de presets em `tests/test_core.py`; docs e evidências R2, este checkpoint.
 
-Principal benchmarks: 6 Piper/Sherpa configs, 7 Kokoro Sherpa/direct ONNX voice/runtime configs, Chatterbox ONNX Q4 each 45 warm samples. Thread tuning Cadu 1/2/4/6, finalist 150 warm samples. Cadu FP32 6t median RTF .0335; p95 first native WAV block .2015 s; peak worker RSS 427 MiB, idle CPU0%, worker PID gone after unload. Matched INT8 Piper ~.063 vs Sherpa .255-.320; matched FP32 Sherpa .093-.099 vs Piper .054-.056 (host load varies). No audio reuse as inference cache.
-
-OpenVoice fixed upstream constructor mismatch: explicit base init disables optional watermark weights. Six real conversions PASS, RTF .50-.64, conditioning cache exercised. Qwen predict-woo GGUF Q8 CPU three authorized-reference clone smokes PASS; warm repeated cold CLI totals~7.6s (not persistent warm metrics). Q8 weights hash-verified and retired for disk; audio/metrics preserved; scripts/prepare_extras.py retired-qwen can restore. Chatterbox multilingual ONNX Q4 (not PT-BR V3) 45 warm samples PASS, median RTF4.17, OFFLINE_BATCH.
-
-Piper compact VITS training PASS: default medium blocked by shared RAM. Compact hidden/inter96 filter384 four layers, G and scale discriminator update, five period discriminators frozen/skipped but checkpoint keys preserved. Four manual optimization steps (two batches), not quality training. Real checkpoint outputs/piper-training/smoke.ckpt; official ONNX export PASS and finite nonempty Piper inference PASS. reports/piper-training.json and piper-export.json. Exclude this untrained voice from ASR/ranking; very loud/unintelligible demonstration only.
-
-Native pre-existing Rust binary aborts free(): invalid pointer before generating any sample (exit-6). reports/native-baseline.json corrected; historical native .25-.33 is not a new measurement. No sibling rebuild/change. Python Sherpa benchmarks valid. Offline Python socket denial five models PASS, native strace Piper load+synth PASS: no connect/send Internet calls; one loopback bind from import infrastructure, no transmission.
-
-## Current work / pitfalls
-
-ASR scripts/evaluate_asr.py RUNNING, log reports/logs/asr-final.log, resumable per-audio rows reports/asr-rows.json. Faster-whisper base CT2 requires vocabulary.txt (downloaded). PyAV19 incompatible metadata_errors kw: now decode PCM via soundfile + scipy resample16000 and pass numpy directly. Failed attempts in asr-failed-attempts.json. Digits vs words not normalized; no naturalness claim. All unique model/voice/text selected (~308), not every repeated audio.
-
-Kokoro native first attempt partial 11 rows then watchdog RAM stop; source adapter works, should finish 3x15 for Alex/Santa/Dora after ASR/build serially, skipping all completed matched graphs. scripts/phase3_bench.py skips completed n>=45. Partial native evidence retained. Stage3 status failures precede later fixes; read candidate-specific latest reports rather than interpreting launch exit0 as success.
-
-Vulkan SDK local only external/vulkan-sdk via apt download + dpkg-deb -x (no sudo/global install). Configure PASS. Build GNU -O3 generated 73MB SPIR-V array mul_mm.comp.cpp consumes~1.9GB and hits700MB RAM floor. scripts/compile_large_shader.py attempts clang -O0 for generated data only (check latest log before retry); ordinary backend GCC -O3 unchanged. scripts/build_qwen.py reproduces CPU/Vulkan configure/build. Need finish bounded shader workaround or fall back CPU build, not assume GPU unsupported. Two compile attempts interrupted by shared RAM. Current ASR/build avoid neural overlap.
-
-New official downloads RUNNING: scripts/prepare_extras.py voice-design (Serveurperso Qwen1.7B Q4 +tokenizerQ4 ~1.34GiB) and fish (official Fish1.5 ~1.37GiB). Pinned refs in additional-candidates.json. Concurrent older downloader versions may overwrite manifest; regenerate full artifact hash inventory/provenance after completion and reconcile extras. New download() merges manifests under flock. Disk ~1.4GiB remaining with .part files; check df before further artifacts.
-
-Fish inference script scripts/fish_smoke.py prepared but NOT RUN. Official v1.5.1 source import works. CPU bfloat16 no compile, authorized synthetic ref soundfile→codec prompt, 3 short generations, max120 tokens; reject cap rather than claim complete audio. Guard2600MB initial. Current S2Pro10.26GB does not fit; do not conflate 1.5 with current model. VoiceDesign CLI wrapper not yet implemented; source tools/qwen-tts.cpp supports --device CPU/Vulkan0, --lang Portuguese, --instruct, --max-new, --seed42; target text via stdin. Must test bounded, record EOS/truncation and real audio, expose only if real validated.
-
-Do not rerun full primary batteries. Remaining: ASR completion, bounded native Kokoro/Fish/VoiceDesign, optional training model quantization+Sherpa compatibility, artifacts/license registry, final matrix/ranking and samples, human validation guide, final UI/tests/offline, environment lock, sibling head/status preservation, local commits and clean tree. All model/audio/data files excluded Git. Human identity and future JARVIS integration are later gates.
-
-
-## Follow-up progress 88%
-
-Vulkan compilation succeeded: reports/vulkan-build.json exit0, binary and shared libs external/qwentts.cpp/build-vulkan. Generated shader C++ compile rule overridden by scripts/patch_shader_rule.py -> embed_shader.py verifies all541 SPIR-V buffers, emits same global symbols via .incbin, peak43MiB. Old compile_large_shader.py is an abandoned failed approach, retained log; use build_qwen.py with patch_shader_rule. After linking,208MiB build intermediates retired; sources, binaries, libs and report kept. Context1024 variant manually links retained GGML libs; explicit pipeline source capacity patch, weights unchanged.
-
-VoiceDesign Q4: four bounded CPU/Vulkan attempts stopped at700MiB free RAM floor. CPU context1024 reached EOS30 frames but not complete codec/WAV; streaming codec also stopped. No completed Voice Design audio. reports/voice-design-feasibility.json and attempts. Weights retired/hash/source recorded; restore via prepare_extras.py voice-design only after ensuring more RAM/disk. No more retries without meaningful resource change.
-
-Fish first attempt loaded codec all keys matched, stopped during reference conditioning at1784MiB RSS. Weights+codec complete. scripts/fish_smoke.py now picks shortest authorized clip>=2sec and codec bfloat16 autocast, LM bfloat16, no compile. A final optimized retry is queued by scripts/after_serial.py after complete_serial finishes; session17877. Avoid parallel neural engines. It may hit guard again; report honestly, no endless retries.
-
-scripts/complete_serial.py session49215: Fish first124, native Kokoro currently Alex45warm PASS; Santa/Dora running. Then ASR resumes from209successful rows (~308+native total). Watch reports/final-stages.json and reports/logs/final-*.log. asr-final earlier watchdog RAM stop; transcripts persisted. asr_analysis.py will align saved transcripts after completion, reporting omissions/insertions/substitutions/repeated bigrams/technical/numeric flags without second inference.
-
-scripts/quantize_training.py prepared but NOT RUN; wait for queued Fish to finish, then dynamic MatMul/Gemm INT8 + official-trained graph Sherpa compatibility tests, all flagged quality_readyFalse. Native training smoke hidden from normal Studio/benchmark choices and excluded from ranking. Runtime.convert now preserves text from DSP-suffixed WAV metadata.
-
-Final report builders scripts/final_report.py and make_executive_report.py created, not final validation yet. Do not run final status100 generator before final checks. Remaining: complete serial queue + optimizedFish, trainingvariants, reconcile/hash artifacts, final UI/APIbatch+conversion tests, ASRanalysis and matrix, environment/source revisions, sibling readonly head/status compare, final-validation.json, exact reports/commands, local commits and clean tree. README and licensing/training/human validation docs written. Ratings/preset automation fixtures were cleaned but final UI/tests will create fixtures again—remove those before delivery. Models/audio excluded Git. No human ratings or auditory approval.
-
-
-## JVL-01R1 superseding checkpoint
-Human homologation has started: 53 initial assessments, backed up byte-for-byte in .private/jvl01r1-initial. This invalidates all earlier statements that no human ratings exist. NEVER bulk-clear ratings, presets, datasets, or outputs. final_validation_queue.py bulk cleanup removed. No old audio/IDs may be changed. Hash manifest covers4150WAVs and metadata snapshot1527. Tests must use isolated assessment persistence, never production values.
-R1 implemented modules evaluations (partial merge+flock+private history), recordings (stable exact-whitespace/NFC text hash phrase IDs), pronunciation opt-in dictionary, reporting private evidence, anomaly incremental scan. Four long streamtest WAVs ~230s: repeated INPUT80times; one81chunk includes trailing whitespace segment. All concatenation lengths exactly match. No neural degeneration evidence. Preserve and flag, do not delete. Six matched Alex/Dora authorized synthetic reference experiments PASS: Piper+OpenVoice2, Kokoro+OpenVoice2, Chatterbox2; converter-embedding proxy is not human identity approval.
-Current R1 UI extension studio/r1.js + API modifications NOT YET validated. Training fixed-action launcher + review/segmentation added; checkpoint warm-start explicitly weights-only, not exact optimizer resume. Current disk~500MiB, training launch guard650MiB may block; existing smoke/export/INT8/Sherpa evidence retained. VoiceDesign restored after RAM change; bounded CPU retry in reports/logs/voicedesign-r1-cpu.log. No second neural engine concurrently. Need pronunciation demo, R1 real browser/tests offline/restart/export, preservation audit, objective progress, reports, coherent local commits. Do not commit human scores/notes/private files.
-
-
-## R1 final consolidation in progress
-
-Mandatory UI E2E passed on isolated assessments/jobs, including actual OpenVoice and dynamic XTTS, reference validation, PCM playback exclusivity/sequencing, notes/markers, JSON/CSV, restart/recovery, ASR corpus proposal and segment. Latest real suite18PASS; latest browser evidence r1-ui-validation.json. XTTS official model installed: three smokes RTF2.82–2.91 peak4091MiB, two matched reference adapter samples2/2target embedding preferences. All6originalmatched +2XTTS valid, no human identity claim. VoiceDesign CPU/Vulkan completed6shortWAVs (including browser custom description), weights then retired/recoverable to prioritize R1 cloning and leave disk; caps/UI disable newdesign generation until known preparation. FishFP32three smokes7.7–8.1RTF vsBF16~42–59, weights retired/recoverable.
-
-Training evolution actual controlled API PASS: four-step weights-only warm-start, new checkpoint, versioned ONNX, INT8/Sherpa inference, all original checkpoint/graphs/configs unchanged. New model entries private, not in tracked catalog. DataModule config and Sherpa token paths are revision-specific. Not quality training.
-
-All heavy queues finished. ASR closure resumes only new IDs; last browser XTTS sentence WER0proxy. Core preservation audit53/53values and4150WAV hashes PASS. Dependency check195packages PASS, torchcodec1.0/six1.17 added to localvenv/lock; uv cache configured local. Artifact inventory updated with trained exports. Remaining: lightweight final UI parameter-state/screenshot, final test/audit/source docs, matrices/report, commits and clean Git. Do not launch neural jobs concurrently.
+## Próxima ação e comandos
+- Nenhuma implementação obrigatória pendente. Próxima ação: homologação auditiva pelo titular em `docs/HUMAN_VALIDATION.md`; nova referência pessoal só mediante importação consciente/autorizada na UI. Não gerar pontuações pelo titular.
+- Estado/commits: `rtk git status --short`; `rtk git log -3 --oneline`.
+- Iniciar: `rtk proxy .venv/bin/python scripts/studio.py start`; abrir http://127.0.0.1:8765. Reiniciar apenas com `... stop` / `... start`.
+- Se necessário, retomar E2E sem repetir inferências: `rtk proxy .venv/bin/python scripts/ui_r2_check.py`.
+- Análise existente: `rtk proxy .venv/bin/python scripts/bounded.py --seconds 120 -- .venv/bin/python scripts/r2_reference_analysis.py`.
+- Regressão quando houver nova alteração: `rtk proxy .venv/bin/python -m pytest -q --basetemp=.private/pytest-r2-temp`.
+- Preservação: `rtk proxy .venv/bin/python scripts/preservation_audit.py`. Indicadores: `rtk proxy .venv/bin/python scripts/r2_finalize.py` (não executar apenas r1_progress, que gera visão histórica R1).

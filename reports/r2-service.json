@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:8765",
+  "loaded": null,
+  "local_only": true,
+  "r2_dashboard": true,
+  "cloning_own_voice_conditional_form": true,
+  "voice_studio_shared_form": true,
+  "saved_references_and_experiments_recovered": true,
+  "human_assessments_unchanged": true,
+  "source": "managed production restart + real Chromium check; no neural inference or production scoring"
+}

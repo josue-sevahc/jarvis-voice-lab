@@ -51,3 +51,15 @@ Benchmarks persist their own rows JSON/CSV and summary, with sample counts and p
 - `POST /training/run`: action smoke/resume/export/variants, dataset validado e steps4–8; comandos fixos, subprocesso limitado, logs, guarda de recursos e cancelamento. Resume é warm-start de pesos, não restauro do otimizador.
 
 Os testes de navegador sobem serviço separado em127.0.0.1:8766 com avaliação em `.private/browser-r1/ratings.json`; o serviço do titular segue em8765. Não execute avaliações automatizadas na persistência real.
+
+
+## JVL-01R2 — importação corrigida
+
+`POST /references` recebe multipart: `file`, `source_kind`, `rights`, `consent` e `transcript`.
+`source_kind`: `own_voice` (detalhes opcionais), `third_party` (titular/registro da autorização), `licensed` (origem/licença que autoriza o uso), `synthetic` (gerador/origem/direitos). Para as três últimas, `rights` é obrigatório. Consentimento explícito permanece obrigatório para todas. Não é uma verificação automática da licença declarada.
+FormData envia `consent=true|false`; strings falsas nunca concedem autorização. Campos são normalizados em NFC e espaços. O cliente antigo continua aceito: `rights=Própria` identifica voz própria; outras descrições legadas exigem ao menos oito caracteres (erro específico agora comunicado). Novos formulários usam as categorias.
+
+Erros 400 retornam `detail` e `errors` por campo (`file`, `source_kind`, `rights`, `consent`), em PT-BR. Arquivo excedendo o limite HTTP retorna 413 com erro de `file`. A interface mostra cada erro ao lado do controle correspondente.
+MP3 é detectado pelo conteúdo, mesmo no arquivo temporário `.wav`. A versão instalada libsndfile 1.2.2 importa MP3/WAV/FLAC/OGG/AIFF/AU/CAF e outros contêineres autodescritivos testados. RAW sem metadados e SD2 sem resource fork não são uploads autônomos compatíveis. Áudio: 1–120 s, ≤40 MB, ≤8 canais, finito e não silencioso; saída mono PCM16 WAV. Registro inclui categoria, direitos, consentimento booleano, formato de entrada, transcrição e SHA-256. Segmentos herdam a categoria.
+
+`GET /experiments` permite recuperação pelo Voice Cloning Lab após reinício. Configuração JSON e WAVs individuais podem ser exportados. `POST /convert` aceita também `seed` (padrão 42); novas saídas registram threads, tau e seed.
