@@ -27,10 +27,13 @@ def main():
                     from .processing.dsp import analyze
                     out=inside(msg['path'],'outputs');out.parent.mkdir(parents=True,exist_ok=True)
                     parts=[p.strip() for p in (re.split(r'(?<=[.!?])\s+',msg['text']) if msg.get('segment',True) else [msg['text']]) if p.strip()]
-                    t=time.perf_counter(); first=None; arrays=[]; chunks=[]
+                    t=time.perf_counter(); first=None; arrays=[]; chunks=[]; conditioning_segments=[]
                     for i,part in enumerate(parts):
                         path=out.with_name(out.stem+f'.chunk{i}.wav')
                         engine.synthesize(part,msg['voice'],msg['speed'],path,msg.get('reference'))
+                        segment_conditioning=getattr(engine.model,'last',{})
+                        if segment_conditioning.get('language_id'):
+                            conditioning_segments.append(segment_conditioning.copy())
                         if first is None: first=time.perf_counter()-t
                         x,sr=sf.read(path,dtype='float32');arrays.append(x)
                         chunks.append(str(path))
@@ -41,8 +44,11 @@ def main():
                         import os
                         out.unlink(missing_ok=True);os.link(chunks[0],out)
                     else:sf.write(out,np.concatenate(arrays),sr,subtype='PCM_16')
+                    conditioning=getattr(engine.model,'last',{})
+                    if conditioning_segments:
+                        conditioning={**conditioning,'segments':conditioning_segments}
                     result={**analyze(out),'synthesis_seconds':time.perf_counter()-t,'first_audio_seconds':first,'chunks':chunks,
-                            'conditioning':getattr(engine.model,'last',{}),'engine_environment':engine.environment}
+                            'conditioning':conditioning,'engine_environment':engine.environment}
                 elif msg['op']=='convert':
                     from .processing.dsp import analyze
                     source=inside(msg['source'],'outputs');reference=inside(msg['reference'],'references');target=inside(msg['path'],'outputs')
