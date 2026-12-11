@@ -179,7 +179,7 @@ class Runtime:
             try:
                 r=self.request({'op':'convert','seed':seed,'source':str(source),'reference':str(reference),'path':str(target),'tau':tau},timeout=240)
                 result={**r,'id':rid,'path':str(target.relative_to(ROOT)),'raw_path':str(source.relative_to(ROOT)),
-                        'model_id':'openvoice-v2','voice':authorization['id'],'preset':'original','text':metadata.get('text','Conversão autorizada'),
+                        'model_id':'openvoice-v2','voice':authorization['id'],'threads':threads,'preset':'original','text':metadata.get('text','Conversão autorizada'),
                         'reference':str(reference.relative_to(ROOT)),'reference_sha256':authorization['sha256'],'source_id':metadata.get('id'),'source_model_id':metadata.get('model_id'),'seed':seed,'tau':tau,'synthesis_type':'voice-conversion','original_text':metadata.get('original_text',metadata.get('text','Conversão autorizada')),'engine_text':metadata.get('engine_text',metadata.get('text','Conversão autorizada')),'cold':cold,'load_seconds':self.load_seconds if cold else 0,
                         'rtf':r['conversion_seconds']/r['duration_seconds'],'total_seconds':time.perf_counter()-t,
                         'first_audio_seconds':r['conversion_seconds']+r['conditioning_seconds'],'timestamp':time.time(),'audio_cache':False}

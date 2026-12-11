@@ -36,7 +36,9 @@ def test_traversal_and_symlink(tmp_path):
         with pytest.raises(ValueError):inside(link/'secret.wav','outputs')
     finally:link.unlink()
 
-def test_real_ffmpeg_formants_speed_and_presets(sample):
+def test_real_ffmpeg_formants_speed_and_presets(sample,monkeypatch):
+    from voice_lab.processing import dsp
+    monkeypatch.setattr(dsp,'ROOT',ROOT/'.private/test-presets'/uuid.uuid4().hex)
     out=sample.with_stem(sample.stem+'-dsp')
     try:
         r=process(sample,out,'deep');assert r['dsp_seconds']>0

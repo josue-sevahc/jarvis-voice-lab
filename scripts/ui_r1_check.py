@@ -78,7 +78,7 @@ def main():
             ref=read_json(ROOT/'reports/cloning-r1.json')['references'][1]
             page.get_by_text('Importação, autorização e validação técnica',exact=True).click()
             page.locator('#referencefile').set_input_files(str(ROOT/ref['path']))
-            page.fill('#rights','Authorized local synthetic Kokoro Dora reference, Apache-2.0; automated workflow test')
+            page.select_option('#source-kind','synthetic');page.fill('#rights','Authorized local synthetic Kokoro Dora reference, Apache-2.0; automated workflow test')
             page.fill('#transcript','Todos os sistemas estão operacionais.');page.check('#consent');page.click('#upload');page.locator('#cl-ref').wait_for();page.wait_for_timeout(700)
             refs=request('/references');newref=next(r for r in refs if r['rights'].startswith('Authorized local synthetic Kokoro Dora reference'))
             page.select_option('#cl-ref',newref['path']);page.select_option('#cl-model','piper-cadu');page.select_option('#cl-strategy','tts-convert')

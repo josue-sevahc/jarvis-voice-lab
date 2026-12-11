@@ -14,7 +14,7 @@ from .runtime import runtime
 from .jobs import jobs
 from .bench import run,summaries
 from .processing.dsp import presets,save_preset
-from .references import import_reference,list_references,prepare_dataset
+from .references import import_reference,list_references,prepare_dataset,ReferenceValidationError,reference_authorization
 
 app=FastAPI(title='JARVIS Voice Lab',version='0.1.0')
 
@@ -25,11 +25,17 @@ async def local_only(request:Request,call_next):
     origin=request.headers.get('origin')
     if origin and (urlparse(origin).hostname not in ['127.0.0.1','localhost'] or urlparse(origin).netloc != request.headers.get('host')):
         return JSONResponse({'detail':'Cross-origin operations denied'},403)
-    if int(request.headers.get('content-length','0'))>42*2**20:return JSONResponse({'detail':'Request too large'},413)
+    if int(request.headers.get('content-length','0'))>42*2**20:
+        if request.url.path=='/references':return JSONResponse({'detail':'O áudio deve ter no máximo 40 MB.','errors':{'file':'O áudio deve ter no máximo 40 MB.'}},413)
+        return JSONResponse({'detail':'Request too large'},413)
     return await call_next(request)
 
 @app.exception_handler(ValueError)
 async def bad_input(request,exc):return JSONResponse({'detail':str(exc)},400)
+
+@app.exception_handler(ReferenceValidationError)
+async def bad_reference(request,exc):
+    return JSONResponse({'detail':str(exc),'errors':exc.errors},400)
 
 class Synthesis(BaseModel):
     model_config=ConfigDict(extra='forbid')
@@ -137,6 +143,7 @@ class Conversion(BaseModel):
     reference:str
     threads:int=Field(default=2,ge=1,le=6)
     tau:float=Field(default=.3,ge=.1,le=.5)
+    seed:int=Field(default=42,ge=0,le=2147483647)
 
 @app.post('/convert',status_code=202)
 def convert(body:Conversion):
@@ -208,16 +215,21 @@ def put_preset(name:str,config:dict):save_preset(name,config);return presets()
 def refs():return list_references()
 
 @app.post('/references')
-async def upload(file:UploadFile=File(...),rights:str=Form(...),consent:bool=Form(False),transcript:str=Form('')):
+async def upload(file:UploadFile|None=File(None),rights:str=Form(''),consent:str=Form('false'),transcript:str=Form(''),source_kind:str=Form('')):
+    errors={}
+    try:reference_authorization(rights,consent,source_kind)
+    except ReferenceValidationError as exc:errors.update(exc.errors)
+    if file is None:errors['file']='Selecione um arquivo de áudio autorizado.'
+    if errors:raise ReferenceValidationError(errors)
     temp=ROOT/'references'/f'.upload-{uuid.uuid4().hex}.wav'
     try:
         n=0
         with temp.open('wb') as f:
             while chunk:=await file.read(2**20):
                 n+=len(chunk)
-                if n>40*2**20:raise ValueError('Maximum upload size 40 MB')
+                if n>40*2**20:raise ReferenceValidationError({'file':'O áudio deve ter no máximo 40 MB.'})
                 f.write(chunk)
-        return import_reference(temp,rights,consent,transcript)
+        return import_reference(temp,rights,consent,transcript,source_kind=source_kind)
     finally:temp.unlink(missing_ok=True)
 
 @app.post('/datasets/prepare',status_code=202)
