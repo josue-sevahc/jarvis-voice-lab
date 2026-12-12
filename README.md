@@ -1,5 +1,7 @@
 # JARVIS Voice Lab
 
+Recovery and continuity: see `docs/RECOVERY.md`, `docs/CHECKPOINT.md`, and `reports/JVL-01R6_REPRODUCIBILITY_RECOVERY.md`. Run `./scripts/doctor.sh` before resuming experiments; private audio, models and evaluations are never published.
+
 Laboratório independente, offline após preparação, com Studio local, Piper/Sherpa/Kokoro, DSP, comparação A/B, referências autorizadas, benchmarks e experimentos de conversão/clonagem/treinamento. O projeto JARVIS irmão não é modificado. Ranking técnico provisório: ouvir e homologar antes de adoção.
 
 Workspace: `\$PROJECT_ROOT`.

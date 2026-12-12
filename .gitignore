@@ -37,4 +37,7 @@ reports/pronunciation.json
 
 reports/final-git-state.json
 
+# Private recovery exports (never publish)
+backups/
+
 reports/jarvis-status-before.txt
