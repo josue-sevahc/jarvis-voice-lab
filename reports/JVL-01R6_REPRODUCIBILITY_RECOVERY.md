@@ -4,7 +4,7 @@ Date: 2026-12-11. Scope: preservation, public-repository preparation and recover
 
 ## Status
 
-`RECOVERY_PARTIAL`, `PUBLICATION_READY` pending final local review, `REMOTE_CLONE_PENDING`. Full recovery is partial because only ~1.1 GiB was free while `outputs/` is ~1.2 GiB and `models/` ~4.0 GiB. The private export contains critical metadata/references and output checksums, not a duplicate of every WAV or model.
+`RECOVERY_PARTIAL`, `PUBLICATION_BLOCKED`, `REMOTE_CLONE_PENDING`. Full recovery is partial because only ~1.1 GiB was free while `outputs/` is ~1.2 GiB and `models/` ~4.0 GiB. The private export contains critical metadata/references and output checksums, not a duplicate of every WAV or model.
 
 ## Reconciled state
 
@@ -21,7 +21,7 @@ Run `python scripts/backup.py` to create a timestamped private export under `.pr
 
 ## Publication audit
 
-The ignore rules exclude `.venv`, models, references, datasets, outputs, private reports, jobs, logs and caches. Historical commits were inspected at R4/R5B and contain code/reports only according to the current tracked tree; private material remains outside refs. License attribution remains a human decision; no project license was added.
+The ignore rules exclude `.venv`, models, references, datasets, outputs, private reports, jobs, logs and caches. Historical commits were inspected at R4/R5B and contain code/reports only according to the current tracked tree; private material remains outside refs. License attribution remains a human decision; no project license was added. The audit found pre-existing absolute personal paths in tracked historical catalogs/reports; publication is blocked until those paths are sanitized in a separately reviewed commit.
 
 ## Verification record
 
