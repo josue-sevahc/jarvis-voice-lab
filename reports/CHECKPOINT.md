@@ -42,3 +42,9 @@
 - Seis inferências R5B sequenciais concluídas em `reports/JVL-01R5B_BENCHMARK.json`; todos EOS. Melhor medida técnica: 6 threads, RTF 6,358; RSS ~1,91–1,98 GiB. Amostras e parâmetros estão nos JSONs de saída e aguardam escuta humana.
 - Relatório: `reports/JVL-01R5B_OPTIMIZATION.md`; reconciliação: `reports/JVL-01R5B_RECONCILIATION.json`. V3 PT-BR permanece candidato futuro; sem downloads/treino/integração JARVIS.
 - Verificação: R5B controls/tokenization 7 PASS; core/R1 16 PASS; JS e compileall PASS. Serviço deve terminar saudável em `127.0.0.1:8765`.
+
+## JVL-01R8 — 2026-12-12
+- Arquivamento local verificado após correção do manifesto R6: `SHA256SUMS` portátil, `SHA256SUMS.original` preservado, 76/76 checksums verificados por restore em `/tmp`.
+- Reconciliados os inventários: 44 referências no backup R6 (30 atuais + 14 privadas/fixtures) versus 30 referências no workspace R7. Preservados 60 assessments, 4.150 WAVs históricos e checkpoints customizados Piper.
+- Auditoria pública continua `PUBLICATION_BLOCKED`: 38 caminhos absolutos em 8 arquivos históricos rastreados. Nenhum áudio/peso/referência/banco privado está rastreado; nenhuma licença foi atribuída.
+- Estados finais: `ARCHIVAL_VERIFIED`, `EXTERNAL_BACKUP_PENDING`, `FULL_RECOVERY_UNVERIFIED`. Não houve push, Actions, geração, treino ou reinstalação pesada.
